@@ -1,0 +1,281 @@
+# Product Requirements Document (PRD) — AI Engineering (`PRD_AE.md`)
+
+**ID Tim Capstone:** A26-CS011 (Asah 2026 led by Dicoding supported by GoTo)  
+**Mitra UMKM:** Tongkrongan Hiroo (Kuliner F&B — Owner: Faiz)  
+**Dokumen Acuan Tim:** [team_project_plan.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/context/team_project_plan.md) & [checklist_tech_stack_worksheet_capstone.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/context/checklist_tech_stack_worksheet_capstone.md)  
+**Versi:** 1.0 (Selaras Serah Terima Data `DS_CAPSTONE` & Codebase `tongkrongan-hiroo-pos`)  
+**Tanggal:** 30 November 2026  
+
+---
+
+## 1. Ringkasan Eksekutif & Batasan Ruang Lingkup
+
+Dokumen ini adalah **Product Requirements Document (PRD) khusus jalur AI Engineering (AE)** untuk proyek *Sistem Manajemen Pesanan, Keuangan, dan Stok Barang Berbasis Web pada Tongkrongan Hiroo*. Sesuai instruksi pada [team_project_plan.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/context/team_project_plan.md), dokumen ini hanya mengatur **fitur yang dibangun oleh AI Engineer** — mencakup pengembangan **Model Prediksi ML (Predictive AI)**, **Fitur Generative AI (Insight & Rekomendasi Bundling)**, **REST API Serving (FastAPI)**, serta **kontrak integrasinya ke Backend Express & Dashboard Owner**.
+
+### 1.1 Masalah yang Diselesaikan oleh Fitur AI
+Berdasarkan wawancara pemilik UMKM, pencatatan transaksi manual Tongkrongan Hiroo rawan tercecer pada jam ramai (terutama malam minggu *live music*, dengan selisih kas lisan sekitar Rp600.000/malam yang belum terverifikasi data). Setelah transaksi mulai tercatat rapi oleh sistem POS dan diolah oleh Data Science (DS), Owner membutuhkan dukungan keputusan cepat di luar jam operasional kasir untuk:
+1. Memperkirakan kebutuhan porsi per menu pada hari-hari berikutnya (*demand forecasting* / tren menu populer) guna membantu persiapan stok.
+2. Membaca ringkasan kondisi penjualan tanpa harus menganalisis tabel mentah secara manual.
+3. Mendapatkan ide promo *bundling* terukur untuk menggerakkan menu yang lambat laku (*slow-moving*) bersama menu populer (*hero*), tanpa mengarang angka atau melanggar batasan data usaha.
+
+### 1.2 Pembagian Peran AI Engineer (Kerja Paralel)
+| Sub-Role | Fokus Tanggung Jawab | Keluaran Utama |
+|---|---|---|
+| **AE-1: Predictive AI (ML Engineer)** | *Preprocessing*, *feature engineering* anti-leakage, pelatihan & komparasi minimal 2 model vs *baseline*, evaluasi metrik uji, ekspor artefak model & modul inferensi terstruktur. | Model terlatih (`.joblib`/modul prediksi) + JSON prediksi porsi per menu (`menu_forecasts`) + tabel perbandingan model untuk `README.md`. |
+| **AE-2: Generative AI & Integration Lead** | Integrasi API LLM *proprietary* (Gemini API + fallback), *prompt engineering*, *guardrails* angka & non-HPP, *caching* & *cooldown*, layanan REST API **FastAPI** gabungan AE (`ae_api`), serta integrasi ke Express & React Dashboard Owner. | Endpoint FastAPI (`/ai/forecast`, `/ai/insights`, `/ai/bundling`), dokumentasi Swagger/OpenAPI, kontrak JSON, dan konektor ke `tongkrongan-hiroo-pos`. |
+
+### 1.3 Batasan Keras & Hal di Luar Ruang Lingkup (*Out of Scope*)
+1. **Isolasi dari Jalur Kasir:** Fitur ML dan Gen AI **bukan** fitur kasir, **hanya** untuk peran `owner`, dan kegagalan/latensi layanan AI **dilarang keras** memengaruhi transaksi kasir (`orders`, `payments`, `shifts`).
+2. **Status *Read-Only* Direktori DS:** Folder `DS_CAPSTONE/` dan `hiroo_ds_capstone/` berstatus *read-only* bagi AE. Seluruh kode ML, Gen AI, dan `ae_api` ditempatkan di folder kerja AE terpisah.
+3. **Kejujuran Sumber Data:** Data bawaan dari `DS_CAPSTONE` saat ini berstatus sintetis (`data_source = "synthetic_csv"` atau `"synthetic_db"`, `is_synthetic = true`). AI dilarang mengklaim hasil analisis/prediksi sebagai kinerja bisnis nyata Hiroo.
+4. **Larangan Klaim HPP / Margin / Laba Bersih:** Database `tongkrongan_hiroo_pos` tidak memiliki tabel bahan baku, resep (BOM), maupun HPP/COGS. Semua rekomendasi promo dan bundling **hanya** menggunakan harga jual resmi (`menus.price` dalam IDR) dan volume penjualan (`units_sold`).
+5. **Di Luar Lingkup Proyek Tim:** Pemantauan stok bahan baku jarak jauh, manajemen stok/rekap gudang bulanan, sistem antrean otomatis, manajemen meja, pencatatan pengeluaran operasional, integrasi pembayaran QRIS otomatis, integrasi POS pihak ketiga, dan penggunaan data pribadi pelanggan.
+
+---
+
+## 2. Pemetaan Sumber Data & Insight dari Tim Data Science (`DS_CAPSTONE`)
+
+Berdasarkan serah terima terbaru di [DS_CAPSTONE/README.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/DS_CAPSTONE/README.md), tim DS telah mengganti dataset publik Kaggle lama dengan **dataset sintetis POS-native** yang strukturnya 100% selaras dengan backup MySQL `tongkrongan_hiroo_pos` (`2026-11-21`).
+
+### 2.1 Kondisi & Statistik Data Serah Terima DS Saat Ini
+- **Katalog Menu (`DS_CAPSTONE/data/catalog/menus.csv`):** `13` menu awal (`id = 1..13`, `code = KOP-01..MAK-02`), `4` kategori (`Kopi`, `Non-Kopi`, `Cemilan`, `Makanan`), rentang harga `Rp5.000`–`Rp25.000` (`IDR`).
+- **Periode Data Demo (`DS_CAPSTONE/data/demo/metadata.json`):** `2026-08-01` s/d `2026-11-29` (`121` hari), `seed=42`, `4.558` order input → `4.304` order valid terbayar (`254` order `cancelled`/`pending_payment` disaring).
+- **Ringkasan KPI Demo (`DS_CAPSTONE/outputs/demo/kpi_reference.json`):**
+  - Total pemasukan sintetis: `Rp127.112.000` (`8.012` unit terjual, `AOV = Rp29.533,46`).
+  - Rincian bayar (`payment_reference.csv`): `cash` (`2.374` transaksi / `Rp70.285.000`) dan `qris` (`1.930` transaksi / `Rp56.827.000`).
+  - Top menu demo (`menu_reference.csv`): `Es Kopi Susu Hiroo` (`1.314` unit / `Rp23.652.000`); volume terendah: `Nasi Ayam Katsu Sambal` (`333` unit / `Rp8.325.000`) dan `Mie Goreng Spesial Hiroo` (`371` unit).
+- **Layanan Live DS API (`DS_CAPSTONE/ds_api/`):** FastAPI berjalan di `http://127.0.0.1:8000` dengan autentikasi header `x-service-key` (`DS_API_KEY`) dan 3 mode (`demo_csv`, `demo_db`, `actual_db`):
+  - `GET /analytics/dashboard?start_date=...&end_date=...`
+  - `GET /analytics/daily-report?business_date=...`
+  - `GET /analytics/menu-daily?start_date=...&end_date=...`
+
+### 2.2 File Masukan Resmi untuk AI Engineering
+| Jalur AE | Sumber Statis (Mode CSV Demo) | Sumber Live (Mode DB Demo / Aktual) | Field Kunci yang Tersedia |
+|---|---|---|---|
+| **Predictive AI (AE-1)** | `outputs/demo/menu_daily_reference.csv` (`1.573` baris), `data/demo/events.csv`, `data/demo/metadata.json` | `GET /analytics/menu-daily` + query metadata katalog `menus` | `date`, `menu_id`, `name`, `category`, `units_sold`, `revenue`, `data_source`, `is_live_music` |
+| **Generative AI (AE-2)** | `outputs/demo/kpi_reference.json`, `daily_reference.csv`, `menu_reference.csv`, `payment_reference.csv` | `GET /analytics/dashboard` (+ output JSON dari AE-1) | `kpi`, `daily`, `menus`, `payments`, `quality`, `period`, `data_source`, `is_synthetic`, `has_data` |
+
+### 2.3 Aturan Metodologi & Kepatuhan Data DS yang Wajib Dipatuhi AE
+Mengacu pada [DATA_DICTIONARY.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/DS_CAPSTONE/docs/DATA_DICTIONARY.md) dan [METODOLOGI.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/DS_CAPSTONE/docs/METODOLOGI.md):
+1. **Gunakan `menu_id` sebagai kunci stabil:** Jangan menjadikan nama menu sebagai *primary key* karena nama dapat berubah oleh Owner. Jangan meng-*hardcode* jumlah menu tetap `13` (desain harus tetap berjalan dinamis jika tim FS menambah menu atau menyinkronkan katalog lengkap).
+2. **Penanganan `is_live_music = null`:** Pada mode database (`demo_db` / `actual_db`), tabel `events` belum tersedia di skema MySQL POS sehingga `is_live_music` bernilai `null`. Nilai `null` berarti **tidak diketahui** dan **tidak boleh dianggap `0`**. Pipeline ML harus menangani nilai `null` secara eksplisit (misal kategori `"unknown"` atau fallback fitur kalender `day_of_week`).
+3. **Arti *zero-fill* pada `menu_daily_reference.csv`:** Nilai `units_sold = 0` hanya menandakan tidak ada order valid pada rentang query, bukan bukti kafe buka atau menu tersedia. Saat terhubung ke DB POS nyata nanti, wajib perhatikan `menus.is_active = 1`, `menus.is_available = 1`, dan tanggal operasional dari `shifts.business_date`.
+4. **Anti-Leakage Keras:** Dilarang menggunakan `revenue` hari target (maupun agregat global masa depan) sebagai fitur untuk memprediksi `units_sold` hari target. Semua fitur *lag*, *rolling*, dan statistik agregat hanya boleh dihitung dari data historis masa lalu (`shift(1)` / sebelum *cutoff*).
+5. **Validasi Kondisi Kosong & Error:** Jika `has_data = false`, kembalikan respons informatif tanpa mengarang angka; jika koneksi ke DS API gagal (`503`), kembalikan pesan status layanan tidak tersedia — jangan diam-diam mengganti data nyata dengan dummy.
+
+---
+
+## 3. Arsitektur & Keselarasan dengan Codebase `tongkrongan-hiroo-pos`
+
+### 3.1 Kondisi Codebase Fullstack Saat Ini
+Berdasarkan audit repositori `tongkrongan-hiroo-pos/`:
+- **Frontend (`client/`):** React `19` + Vite `8` + TypeScript + Tailwind CSS `4` di `http://localhost:3000`. Vite mem-proxy `/api` dan `/uploads` ke backend Express (`http://localhost:4000`). Panel Owner sudah memiliki tab `laporan` (`OwnerReportsView.tsx`) dan lapisan HTTP terpusat di [client/src/lib/api.ts](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo-pos/client/src/lib/api.ts).
+- **Backend (`server/`):** Node.js ESM + Express `4.21` di `http://localhost:4000`, autentikasi JWT `httpOnly` cookie (`hiroo_token`, 12 jam) dengan `requireAuth` & `requireRole('owner')` di [auth.js](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo-pos/server/src/middleware/auth.js). Format respons standar Express: `{ "success": true, "data": ... }` atau `{ "success": false, "message": "..." }`.
+- **Database (`database/`):** MySQL 8 (`tongkrongan_hiroo_pos`) dengan 7 tabel (`roles`, `users`, `menus`, `shifts`, `orders`, `order_items`, `payments`). Belum ada tabel khusus AI (`ai_forecasts` / `ai_insights`). Kategori menu pada `menus.category` menggunakan `ENUM('Kopi', 'Non-Kopi', 'Makanan', 'Cemilan')`.
+- **Catatan Status Branch FS:** Branch `main` saat ini baru memuat modul `auth` & `health`, sementara modul `shifts/orders/payments` berada di `origin/dwi/shift-orders-payment` dan modul `menus/reports/users` berada di `origin/ilham/modul-menu-laporan`. Oleh karena itu, integrasi AI dirancang **terpisah (*decoupled*)** melalui proxy Express (`/api/ai/*`) mengikuti pola [express-analytics.mjs](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/DS_CAPSTONE/examples/express-analytics.mjs), tanpa mengganggu kode transaksi kasir.
+
+### 3.2 Topologi Layanan End-to-End
+```text
+[React Client :3000 (OwnerReportsView)]
+        │  (cookie httpOnly hiroo_token)
+        ▼
+[Express Backend :4000] ──► requireAuth + requireRole('owner') + validasi input
+   ├──► /api/analytics/*  ──(x-service-key)──► [DS FastAPI :8000 (DS_CAPSTONE/ds_api)]
+   └──► /api/ai/*         ──(x-service-key)──► [AE FastAPI :8001 (ae_api: ML + Gen AI)]
+                                                   ├── 1. Ambil data agregat/harian dari DS API (atau outputs/demo)
+                                                   ├── 2. Inferensi Model ML (AE-1)
+                                                   └── 3. LLM Gemini + Guardrails + Cache + Fallback (AE-2)
+```
+
+> **Keputusan Arsitektur Kunci:** Layanan **ML (AE-1)** dan **Gen AI (AE-2)** digabung dalam **1 aplikasi FastAPI (`ae_api`)** di port `8001` (atau host online gratis bersama saat *deploy*) agar tim Fullstack cukup mengonfigurasi satu `AE_API_URL` + satu `AE_API_KEY` dan mengurangi kegagalan jaringan antar-servis.
+
+---
+
+## 4. Kesesuaian Checklist Tech Stack Asah 2026 (`context/checklist_tech_stack_worksheet_capstone.md`)
+
+### 4.1 Main Quest (Wajib — Target Status `TRUE` 100%)
+| No | Kriteria Main Quest Gen AI / AE | Pemenuhan dalam Sistem | Penanggung Jawab |
+|---|---|---|---|
+| **MQ-1** | Menjelaskan permasalahan yang diselesaikan oleh model di `README.md`. | Dokumentasikan masalah selisih pencatatan & kebutuhan estimasi stok/strategi promo Owner Tongkrongan Hiroo. | AE-1 & AE-2 |
+| **MQ-2** | Membangun model AI yang disesuaikan dengan keadaan data dari tim DS. | Model prediksi dilatih pada `DS_CAPSTONE/outputs/demo/menu_daily_reference.csv` (+ `events.csv`) dengan `menu_id`, `IDR`, dan label `is_synthetic`. | AE-1 |
+| **MQ-3** | Menerapkan tahapan *preprocessing* data sebelum digunakan model AI. | Parsing tanggal, pengurutan kronologis per `menu_id`, pembuatan fitur *lag*/*rolling* anti-leakage (`shift(1)`), penanganan `is_live_music = null`, dan validasi tipe/skala. | AE-1 |
+| **MQ-4** | Mencantumkan sumber setiap dataset, API, library, atau data yang digunakan di `README.md`. | Daftar lengkap: `DS_CAPSTONE` (data sintetis POS-native), Google Gemini API (atau provider LLM terpilih), `scikit-learn`/`pandas`/`fastapi`/`uvicorn`/`google-genai`. | AE-1 & AE-2 |
+| **MQ-5** | Membangun fitur tambahan Generative AI yang memanfaatkan API model *proprietary* (ChatGPT, Gemini, dll). | Endpoint Gen AI **wajib memanggil API LLM nyata** (mis. Gemini API) dengan *structured JSON output*; template statis hanya dipakai sebagai *fallback* saat API gagal/limit. | AE-2 |
+| **MQ-6** | Membandingkan minimal 2 model atau konfigurasi dengan metrik yang sama, menuliskan tabel perbandingan & alasan pemilihan model terbaik di `README.md`. | Evaluasi minimal 2 model ML (mis. Ridge Regression vs Random Forest / LightGBM / Gradient Boosting) + *baseline* 7-day moving average memakai MAE, RMSE, dan WAPE pada split kronologis. | AE-1 |
+| **MQ-7** | Bekerja sama dengan tim Fullstack mengembangkan REST API menggunakan FastAPI atau Flask untuk *serving* model AI secara online bagi backend aplikasi. | Service `ae_api` berbasis **FastAPI**, terhubung dengan `server/` Express via `/api/ai/*` (`x-service-key`), dan di-deploy online agar dapat diakses backend FS. | AE-2 + FS |
+
+### 4.2 Side Quest yang Dipilih & Realistis (Nilai Tambah)
+Berdasarkan lingkup `team_project_plan.md` dan checklist Side Quest di worksheet:
+- **SQ-1 (Kontrak & Dokumentasi API):** Kontrak API disepakati bersama DS & FS sebelum integrasi; dokumentasi interaktif otomatis tersedia di Swagger UI (`/docs`) & OpenAPI FastAPI.
+- **SQ-2 (Prompt Terstruktur & Keandalan LLM):** System prompt terstruktur (*few-shot* / skema JSON ketat), validasi input invalid (`400`/`422`), penanganan timeout/kuota API LLM (`fallback_template` + status terlabel jelas).
+- **SQ-3 (Arsitektur Aman & Persistensi Opsional):** Layanan Gen AI diakses lewat Backend Express (bukan langsung dari React); dukungan *caching* hasil insight (dan opsional penyimpanan riwayat insight di backend/DB bila disetujui tim FS).
+- **Di Luar Prioritas MVP (Opsional Lanjutan jika waktu tersisa):** Chatbot RAG (ChromaDB/FAISS + klasifikasi 4 intent + 10 uji *out-of-scope*), klasifikasi sentimen ulasan, dan integrasi WhatsApp/Telegram tidak menjadi syarat utama karena tidak tercantum pada alur Dashboard Owner di `team_project_plan.md`.
+
+---
+
+## 5. Persyaratan Fungsional (Functional Requirements)
+
+### 5.1 Modul Predictive AI (`AE-1`)
+- **FR-AE-01 — *Data Loading & Preprocessing*:** Sistem mampu membaca `menu_daily_reference.csv` + `events.csv` (atau respons `GET /analytics/menu-daily`) serta menangani nilai `is_live_music = null` tanpa mengonversinya menjadi `0` secara diam-diam.
+- **FR-AE-02 — Pembuatan Fitur Anti-Leakage:** Fitur kalender (`day_of_week`, `is_weekend`, `month`) dan fitur historis (`lag_1`, `lag_7`, `lag_14`, `rolling_mean_7`, `rolling_mean_14`) wajib dihitung per `menu_id` dengan *shift* minimal 1 hari ke belakang dan pemisahan data latih/uji secara kronologis (*time-based split*, bukan acak).
+- **FR-AE-03 — Komparasi Model & Evaluasi Terukur:** Melatih dan membandingkan minimal 2 model/konfigurasi terhadap *baseline* sederhana (mis. *7-day moving average*) dengan metrik `MAE (porsi)`, `RMSE (porsi)`, dan `WAPE (%)` pada data uji yang disisihkan.
+- **FR-AE-04 — Inferensi Multi-Hari Dinamis:** Menyediakan fungsi/endpoint prediksi permintaan `N` hari ke depan (`N = 1..14`, default `7`) untuk seluruh menu aktif atau berdasarkan `menu_id`. Nilai prediksi wajib `>= 0.0`, bertipe numerik Python standar (tanpa `NaN`/`Infinity`), dan total multi-hari dihitung dari penjumlahan angka mentah sebelum pembulatan tampilan.
+- **FR-AE-05 — Validasi Kunci Menu Ketat:** Lookup `menu_id` atau `menu_code` wajib menolak tipe `boolean` (`True`/`False`) dan mengembalikan HTTP `404`/`422` jika ID tidak ditemukan.
+
+### 5.2 Modul Generative AI (`AE-2`)
+- **FR-AE-06 — Ringkasan Insight Penjualan (`Insight Mode`):** Berdasarkan data agregasi DS (`kpi`, `daily`, `menus`, `payments`) dan hasil prediksi AE-1 untuk rentang tanggal tertentu, LLM menghasilkan narasi terstruktur berbahasa Indonesia untuk Owner yang mencakup:
+  - Ringkasan performa periode terpilih (`total_revenue` dalam IDR, `total_transactions`, `average_order_value`, `units_sold`, proporsi tunai vs QRIS).
+  - Sorotan menu populer (historis & prediksi 7 hari) dan menu lambat laku (*slow-moving*).
+  - Pola hari ramai/sepi dan catatan keterbatasan data (`is_synthetic`, belum mencakup HPP).
+- **FR-AE-07 — Rekomendasi Promo Diskon *Bundling* (`Bundling Mode`):** Berdasarkan menu populer (`hero`) dan menu lambat laku (`slow_moving`), sistem menghasilkan 1–3 rekomendasi paket *bundling* yang memuat `bundle_title`, `paired_items` (`menu_id`, `menu_name`, `official_price_idr`), `normal_price_idr`, `promo_price_idr`, target hari promo, `fs_category_4enum` (`Kopi | Non-Kopi | Makanan | Cemilan`), dan alasan bisnis singkat.
+- **FR-AE-08 — Aturan "LLM Dilarang Berhitung" & *Guardrails*:**
+  - Seluruh kalkulasi angka dasar (ranking top/slow menu, `normal_price_idr`, rentang `promo_price_idr`, total prediksi porsi) dihitung secara deterministik di Python sebelum/sesudah pemanggilan LLM.
+  - Validator pasca-LLM wajib memastikan: (a) `promo_price_idr < normal_price_idr` dengan diskon wajar (mis. `5%–25%`), (b) semua `menu_id` benar-benar ada di katalog, (c) angka di narasi tidak bertentangan dengan input sumber, dan (d) bebas kata/klaim terlarang (`HPP`, `COGS`, `margin`, `laba bersih`).
+- **FR-AE-09 — *Caching*, *Cooldown*, & *Fallback* Terisolasi:**
+  - Hasil Gen AI disimpan dalam cache (berdasarkan hash `start_date`, `end_date`, `data_source`, `model_version`, `mode`) dengan TTL tertentu (mis. 15–60 menit atau hingga data baru masuk) serta *cooldown* permintaan ulang (mis. 30–60 detik) untuk menghemat kuota token.
+  - Jika API LLM mengalami timeout (mis. `> 10` detik), error jaringan, atau kuota habis (`429`), sistem wajib otomatis mengembalikan respons sukses terstruktur dengan `"generation_mode": "fallback_template"` + pesan pemberitahuan jelas bagi Owner (tanpa HTTP 500 yang merusak UI).
+
+### 5.3 Modul Serving & Integrasi Fullstack (`AE-2` + `FS`)
+- **FR-AE-10 — REST API FastAPI dengan Auth & OpenAPI:** Semua endpoint AE berada di bawah FastAPI (`/docs` aktif), wajib memvalidasi header `x-service-key` menggunakan `secrets.compare_digest`, serta menolak akses tanpa key valid (`401`).
+- **FR-AE-11 — Proxy Express Khusus Owner:** Backend `tongkrongan-hiroo-pos/server` menyediakan route `/api/ai/*` yang dilindungi `requireAuth` + `requireRole('owner')`, meneruskan ke FastAPI AE, dan membungkus respons ke format standar Express `{ success, data }` / `{ success, message }`.
+
+---
+
+## 6. Kontrak Data & Spesifikasi API (`snake_case` Standar)
+
+Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -> React`) wajib memakai kunci JSON **`snake_case` bahasa Inggris** (tidak menggunakan nama kolom tampilan seperti `'Estimasi Porsi Terjual'`).
+
+### 6.1 Kontrak Internal: Output AE-1 (ML) $\rightarrow$ Input AE-2 (Gen AI)
+```json
+{
+  "contract_version": "1.0",
+  "generated_at": "2026-11-30T00:30:00+07:00",
+  "data_source": "synthetic_csv",
+  "is_synthetic": true,
+  "model_meta": {
+    "model_name": "Ridge Regression",
+    "model_version": "v1.0-ds-native",
+    "forecast_horizon_days": 7,
+    "evaluation_metrics": {
+      "mae_units": 1.85,
+      "rmse_units": 2.40,
+      "wape_pct": 14.2
+    }
+  },
+  "menu_forecasts": [
+    {
+      "menu_id": 1,
+      "menu_code": "KOP-01",
+      "menu_name": "Es Kopi Susu Hiroo",
+      "category": "Kopi",
+      "official_price_idr": 18000,
+      "predicted_total_units": 82.4,
+      "daily_predictions": [
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 11.4
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 6.2 Kontrak Endpoint FastAPI AE (`ae_api`, Port `8001`)
+1. **`GET /health`** *(publik, tanpa service key)*
+   - Respons `200`: `{ "status": "ok", "model_loaded": true, "llm_configured": true }`
+2. **`GET /ai/forecast?horizon_days=7&menu_id=1`** *(header `x-service-key`)*
+   - Parameter opsional `menu_id` (integer positif, tolak `bool`) dan `horizon_days` (`1..14`, default `7`).
+   - Mengembalikan payload kontrak §6.1 yang difilter/disesuaikan.
+3. **`POST /ai/insights`** *(header `x-service-key`)*
+   - Body JSON: `{ "start_date": "2026-11-01", "end_date": "2026-11-29", "force_refresh": false }`
+   - Respons `200`:
+     ```json
+     {
+       "contract_version": "1.0",
+       "generated_at": "2026-11-30T00:35:00+07:00",
+       "period": { "start_date": "2026-11-01", "end_date": "2026-11-29" },
+       "data_source": "synthetic_csv",
+       "is_synthetic": true,
+       "has_data": true,
+       "generation_mode": "llm_gemini",
+       "cached": false,
+       "cooldown_seconds_remaining": 0,
+       "data_disclaimer": "Analisis menggunakan data sintetis demo (bukan transaksi aktual Hiroo). Tanpa perhitungan HPP/margin.",
+       "executive_summary": "...",
+       "highlights": {
+         "top_menus": [{ "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "units_sold": 1314, "revenue_idr": 23652000 }],
+         "slow_menus": [{ "menu_id": 13, "menu_name": "Nasi Ayam Katsu Sambal", "units_sold": 333, "revenue_idr": 8325000 }],
+         "forecast_top_next_7d": [{ "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "predicted_units": 82.4 }]
+       },
+       "operational_notes": ["..."],
+       "fallback_reason": null
+     }
+     ```
+4. **`POST /ai/bundling`** *(header `x-service-key`)*
+   - Body JSON: `{ "start_date": "2026-11-01", "end_date": "2026-11-29", "max_bundles": 2, "force_refresh": false }`
+   - Respons `200`:
+     ```json
+     {
+       "contract_version": "1.0",
+       "generated_at": "2026-11-30T00:35:10+07:00",
+       "data_source": "synthetic_csv",
+       "is_synthetic": true,
+       "generation_mode": "llm_gemini",
+       "cached": false,
+       "data_disclaimer": "Rekomendasi promo dihitung berdasarkan harga jual resmi dan data sintetis, tanpa klaim HPP/margin.",
+       "promo_bundling_recommendations": [
+         {
+           "bundle_title": "Paket Hemat Kopi & Katsu",
+           "target_days": ["Monday", "Wednesday"],
+           "paired_items": [
+             { "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "official_price_idr": 18000, "role": "hero" },
+             { "menu_id": 13, "menu_name": "Nasi Ayam Katsu Sambal", "official_price_idr": 25000, "role": "slow_moving" }
+           ],
+           "normal_price_idr": 43000,
+           "promo_price_idr": 38000,
+           "discount_pct": 11.6,
+           "fs_category_4enum": "Makanan",
+           "strategic_rationale": "..."
+         }
+       ],
+       "fallback_reason": null
+     }
+     ```
+5. **Kode Error Baku FastAPI AE:**
+   - `401`: `Invalid service key`
+   - `422`: Input tidak valid (rentang tanggal terbalik/melebihi 367 hari, `horizon_days` di luar `1..14`, `menu_id` bukan integer positif / `bool`)
+   - `503`: Sumber data DS API / database tidak dapat diakses (tidak boleh diam-diam kembali ke data dummy saat mode `actual_db`)
+
+---
+
+## 7. Persyaratan Non-Fungsional (Keamanan, Keandalan, & Lingkungan)
+
+1. **Keamanan Kredensial:** API Key LLM (`GEMINI_API_KEY`) dan `AE_API_KEY` disimpan di `.env` (masuk `.gitignore`), tidak pernah dikirim ke frontend React, dan tidak boleh dicatat ke log maupun dokumen.
+2. **Privasi Data:** Prompt yang dikirim ke API LLM **hanya boleh** berisi data agregat menu/harian. Dilarang mengirim nama pelanggan (`orders.customer_name`), akun kasir, password hash, atau nomor/nama rekening QRIS (`payments.qris_account_*`).
+3. **Kinerja & Latensi:** Endpoint `/ai/forecast` merespons `< 1` detik (model `.joblib` dimuat sekali saat *startup* FastAPI). Pemanggilan LLM pada `/ai/insights` dan `/ai/bundling` memakai timeout maksimal `10` detik sebelum beralih ke *fallback*.
+4. **Kompatibilitas Lingkungan:** Selaraskan versi `scikit-learn`, `pandas`, `numpy`, dan `joblib` di `requirements.txt` antara mesin pelatihan model (AE-1) dan server FastAPI (AE-2) agar artefak `.joblib` selalu dapat dimuat tanpa peringatan/error serialisasi.
+5. **Tampilan UI Owner (`tongkrongan-hiroo-pos/client`):** Dashboard Owner (`OwnerReportsView.tsx`) wajib menampilkan badge status sumber data (`Data Demo Sintetis` vs `Data POS Aktual`) serta indikator jika respons berasal dari mode *fallback*.
+
+---
+
+## 8. Rencana Kerja & Rencana Pengujian (Minggu 2–5)
+
+### 8.1 Jadwal Eksekusi Mengikuti `team_project_plan.md`
+| Fase & Target | Fokus AE-1 (Model ML) | Fokus AE-2 (Gen AI & API) | Target Keluaran Bersama |
+|---|---|---|---|
+| **Minggu 2** *(Berjalan s/d 03/12)* | Eksplorasi `DS_CAPSTONE` (`menu_daily_reference.csv` + `events.csv`), preprocessing anti-leakage, latih baseline + ≥2 model ML, siapkan 1 **contoh JSON output kontrak §6.1**. | Bangun struktur `ae_api` (FastAPI), konektor DS (`kpi_reference.json` / `/analytics/dashboard`), prompt Gemini + JSON validator + `fallback_template`, uji di `/docs`. | Kontrak JSON terkunci; endpoint Gen AI berjalan pada data demo + mock ML; guardrail & fallback teruji. |
+| **Minggu 3** *(04/12–10/12)* | Finalisasi model terbaik, simpan `.joblib` + modul inferensi sesuai kontrak §6.1, tulis tabel komparasi metrik untuk `README.md`. | Hubungkan output aktual ML AE-1 + DS API live ke `/ai/insights` dan `/ai/bundling`; uji konsistensi angka & kalkulasi diskon. | Pipeline **DS → ML → Gen AI** tersambung end-to-end dengan angka konsisten. |
+| **Minggu 4** *(11/12–17/12)* | Uji regresi model pada kasus batas (menu baru, `is_live_music = null`, `has_data = false`). | Implementasi *caching* + *cooldown*, hubungkan via Express `/api/ai/*` & komponen Owner di `tongkrongan-hiroo-pos`, deploy layanan AE online. | Fitur Prediksi, Ringkasan Insight, & Saran Bundling aktif di Dashboard Owner; terisolasi dari kasir. |
+| **Minggu 5** *(18/12+)* | Finalisasi dokumentasi model & `README.md` (masalah, preprocessing, sumber, evaluasi). | Uji skenario lengkap bersama FS & DS, demo ke Owner (Faiz), kumpulkan feedback & perbaiki bug. | MVP final siap dinilai terhadap checklist Main Quest & Side Quest. |
+
+### 8.2 Skenario Uji Wajib (Acceptance Criteria)
+1. **Uji Prediksi ML:** Memilih menu (mis. `menu_id=1`) dengan rentang `7` hari → hasil selalu `7` baris tanggal berurutan, nilai `>= 0`, tidak `NaN`, dan total 7 hari sama persis dengan jumlah prediksi harian mentah. Input `menu_id=true` atau `menu_id=999` ditolak `422`.
+2. **Uji Akurasi Angka Gen AI:** Membandingkan `revenue`, `units_sold`, menu populer, dan menu lambat laku pada output `/ai/insights` terhadap `DS_CAPSTONE/outputs/demo/kpi_reference.json` dan `menu_reference.csv` → tidak ada angka fiktif.
+3. **Uji Guardrail Bundling:** Memastikan setiap rekomendasi pada `/ai/bundling` memenuhi `promo_price_idr < normal_price_idr`, tidak menyebut kata `HPP`/`margin`/`laba bersih`, dan memakai `fs_category_4enum` yang valid di `menus.category`.
+4. **Uji Kegagalan & Isolasi (*Chaos Test*):** Memutus koneksi/mengosongkan `GEMINI_API_KEY` atau memicu timeout → `/ai/insights` & `/ai/bundling` mengembalikan `generation_mode: "fallback_template"` dengan narasi informatif, sementara halaman kasir POS tetap berfungsi 100% normal.
+5. **Uji Hak Akses:** Mengakses `/api/ai/*` pada Express dengan akun `cashier` → ditolak `403 Forbidden`; dengan akun `owner` → `200 OK`.
+6. **Uji *Caching* & *Cooldown*:** Memanggil `/ai/insights` dua kali berturut-turut pada periode yang sama → panggilan kedua mengembalikan `cached: true` tanpa memanggil API LLM ulang.
