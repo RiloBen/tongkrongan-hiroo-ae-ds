@@ -1,0 +1,8 @@
+# Runtime Vercel RAMPING (terukur ~37.82 MB across 27 paket — aman di bawah batas 250 MB unzipped)
+# Catatan: scikit-learn + scipy + pandas + numpy terukur ~261-368 MB sehingga dipindah ke requirements-train.txt.
+# AE-1 mengekspor hasil model/bobot ke models/forecast_latest.json untuk serving ringan di Vercel.
+fastapi>=0.115,<1
+pydantic>=2.7,<3
+httpx>=0.27,<1
+python-dotenv>=1,<2
+google-genai>=1.0,<2

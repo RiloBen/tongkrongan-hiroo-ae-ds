@@ -1,0 +1,11 @@
+# Dependensi Training ML, EDA, & Testing Lokal / Colab (tidak di-deploy ke Vercel)
+-r requirements.txt
+scikit-learn>=1.5,<2
+pandas>=2.2,<3.1
+numpy>=1.26,<3
+joblib>=1.4,<2
+uvicorn>=0.30,<1
+matplotlib>=3.8,<4
+jupyterlab>=4,<5
+ipykernel>=6,<8
+pytest>=8,<10

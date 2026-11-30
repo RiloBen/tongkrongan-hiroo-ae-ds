@@ -1,0 +1,992 @@
+{
+  "data_source": "synthetic_csv",
+  "is_synthetic": true,
+  "period": {
+    "start_date": "2026-08-01",
+    "end_date": "2026-11-29"
+  },
+  "kpi": {
+    "total_revenue": 127112000.0,
+    "total_transactions": 4304,
+    "average_order_value": 29533.46,
+    "units_sold": 8012,
+    "currency": "IDR"
+  },
+  "daily": [
+    {
+      "date": "2026-08-01",
+      "revenue": 1163000.0,
+      "transactions": 39,
+      "units_sold": 74,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-02",
+      "revenue": 1133000.0,
+      "transactions": 37,
+      "units_sold": 70,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-03",
+      "revenue": 675000.0,
+      "transactions": 26,
+      "units_sold": 48,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-04",
+      "revenue": 591000.0,
+      "transactions": 26,
+      "units_sold": 37,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-05",
+      "revenue": 738000.0,
+      "transactions": 26,
+      "units_sold": 44,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-06",
+      "revenue": 872000.0,
+      "transactions": 26,
+      "units_sold": 52,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-07",
+      "revenue": 1206000.0,
+      "transactions": 40,
+      "units_sold": 76,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-08",
+      "revenue": 1128000.0,
+      "transactions": 37,
+      "units_sold": 72,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-09",
+      "revenue": 1217000.0,
+      "transactions": 44,
+      "units_sold": 79,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-10",
+      "revenue": 902000.0,
+      "transactions": 31,
+      "units_sold": 59,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-11",
+      "revenue": 879000.0,
+      "transactions": 32,
+      "units_sold": 54,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-12",
+      "revenue": 790000.0,
+      "transactions": 33,
+      "units_sold": 54,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-13",
+      "revenue": 1336000.0,
+      "transactions": 42,
+      "units_sold": 84,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-14",
+      "revenue": 962000.0,
+      "transactions": 31,
+      "units_sold": 63,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-15",
+      "revenue": 1322000.0,
+      "transactions": 46,
+      "units_sold": 84,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-16",
+      "revenue": 807000.0,
+      "transactions": 32,
+      "units_sold": 51,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-17",
+      "revenue": 737000.0,
+      "transactions": 28,
+      "units_sold": 45,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-18",
+      "revenue": 1006000.0,
+      "transactions": 36,
+      "units_sold": 60,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-19",
+      "revenue": 847000.0,
+      "transactions": 31,
+      "units_sold": 54,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-20",
+      "revenue": 1258000.0,
+      "transactions": 42,
+      "units_sold": 78,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-21",
+      "revenue": 650000.0,
+      "transactions": 23,
+      "units_sold": 40,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-22",
+      "revenue": 1153000.0,
+      "transactions": 39,
+      "units_sold": 69,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-23",
+      "revenue": 1450000.0,
+      "transactions": 50,
+      "units_sold": 92,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-24",
+      "revenue": 1001000.0,
+      "transactions": 33,
+      "units_sold": 62,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-25",
+      "revenue": 662000.0,
+      "transactions": 27,
+      "units_sold": 45,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-26",
+      "revenue": 1202000.0,
+      "transactions": 37,
+      "units_sold": 74,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-27",
+      "revenue": 904000.0,
+      "transactions": 34,
+      "units_sold": 60,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-28",
+      "revenue": 1642000.0,
+      "transactions": 45,
+      "units_sold": 101,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-29",
+      "revenue": 1952000.0,
+      "transactions": 63,
+      "units_sold": 126,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-30",
+      "revenue": 1623000.0,
+      "transactions": 52,
+      "units_sold": 104,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-31",
+      "revenue": 677000.0,
+      "transactions": 26,
+      "units_sold": 41,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-01",
+      "revenue": 812000.0,
+      "transactions": 29,
+      "units_sold": 51,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-02",
+      "revenue": 807000.0,
+      "transactions": 31,
+      "units_sold": 50,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-03",
+      "revenue": 903000.0,
+      "transactions": 31,
+      "units_sold": 58,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-04",
+      "revenue": 1059000.0,
+      "transactions": 30,
+      "units_sold": 64,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-05",
+      "revenue": 1099000.0,
+      "transactions": 38,
+      "units_sold": 71,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-06",
+      "revenue": 1286000.0,
+      "transactions": 39,
+      "units_sold": 78,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-07",
+      "revenue": 1065000.0,
+      "transactions": 39,
+      "units_sold": 64,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-08",
+      "revenue": 633000.0,
+      "transactions": 22,
+      "units_sold": 39,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-09",
+      "revenue": 812000.0,
+      "transactions": 28,
+      "units_sold": 54,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-10",
+      "revenue": 908000.0,
+      "transactions": 27,
+      "units_sold": 55,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-11",
+      "revenue": 851000.0,
+      "transactions": 24,
+      "units_sold": 51,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-12",
+      "revenue": 1282000.0,
+      "transactions": 52,
+      "units_sold": 81,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-13",
+      "revenue": 1544000.0,
+      "transactions": 45,
+      "units_sold": 92,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-14",
+      "revenue": 899000.0,
+      "transactions": 33,
+      "units_sold": 56,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-15",
+      "revenue": 914000.0,
+      "transactions": 31,
+      "units_sold": 56,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-16",
+      "revenue": 769000.0,
+      "transactions": 25,
+      "units_sold": 48,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-17",
+      "revenue": 1222000.0,
+      "transactions": 37,
+      "units_sold": 76,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-18",
+      "revenue": 931000.0,
+      "transactions": 30,
+      "units_sold": 60,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-19",
+      "revenue": 1272000.0,
+      "transactions": 38,
+      "units_sold": 81,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-20",
+      "revenue": 1266000.0,
+      "transactions": 42,
+      "units_sold": 81,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-21",
+      "revenue": 941000.0,
+      "transactions": 31,
+      "units_sold": 61,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-22",
+      "revenue": 1236000.0,
+      "transactions": 35,
+      "units_sold": 79,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-23",
+      "revenue": 908000.0,
+      "transactions": 30,
+      "units_sold": 62,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-24",
+      "revenue": 1044000.0,
+      "transactions": 32,
+      "units_sold": 68,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-25",
+      "revenue": 999000.0,
+      "transactions": 36,
+      "units_sold": 64,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-26",
+      "revenue": 1218000.0,
+      "transactions": 47,
+      "units_sold": 82,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-27",
+      "revenue": 962000.0,
+      "transactions": 36,
+      "units_sold": 66,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-28",
+      "revenue": 1055000.0,
+      "transactions": 33,
+      "units_sold": 64,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-29",
+      "revenue": 855000.0,
+      "transactions": 28,
+      "units_sold": 52,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-30",
+      "revenue": 994000.0,
+      "transactions": 32,
+      "units_sold": 60,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-01",
+      "revenue": 1063000.0,
+      "transactions": 41,
+      "units_sold": 67,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-02",
+      "revenue": 1212000.0,
+      "transactions": 45,
+      "units_sold": 78,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-03",
+      "revenue": 1355000.0,
+      "transactions": 45,
+      "units_sold": 88,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-04",
+      "revenue": 1205000.0,
+      "transactions": 35,
+      "units_sold": 76,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-05",
+      "revenue": 1164000.0,
+      "transactions": 38,
+      "units_sold": 74,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-06",
+      "revenue": 1262000.0,
+      "transactions": 43,
+      "units_sold": 80,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-07",
+      "revenue": 859000.0,
+      "transactions": 22,
+      "units_sold": 50,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-08",
+      "revenue": 749000.0,
+      "transactions": 28,
+      "units_sold": 50,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-09",
+      "revenue": 985000.0,
+      "transactions": 32,
+      "units_sold": 62,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-10",
+      "revenue": 1340000.0,
+      "transactions": 45,
+      "units_sold": 80,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-11",
+      "revenue": 1480000.0,
+      "transactions": 49,
+      "units_sold": 91,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-12",
+      "revenue": 1219000.0,
+      "transactions": 46,
+      "units_sold": 76,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-13",
+      "revenue": 932000.0,
+      "transactions": 33,
+      "units_sold": 60,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-14",
+      "revenue": 888000.0,
+      "transactions": 30,
+      "units_sold": 54,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-15",
+      "revenue": 959000.0,
+      "transactions": 39,
+      "units_sold": 64,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-16",
+      "revenue": 1026000.0,
+      "transactions": 34,
+      "units_sold": 69,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-17",
+      "revenue": 1101000.0,
+      "transactions": 41,
+      "units_sold": 73,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-18",
+      "revenue": 1439000.0,
+      "transactions": 49,
+      "units_sold": 92,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-19",
+      "revenue": 541000.0,
+      "transactions": 21,
+      "units_sold": 39,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-20",
+      "revenue": 1085000.0,
+      "transactions": 35,
+      "units_sold": 65,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-21",
+      "revenue": 1045000.0,
+      "transactions": 31,
+      "units_sold": 65,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-22",
+      "revenue": 799000.0,
+      "transactions": 29,
+      "units_sold": 49,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-23",
+      "revenue": 795000.0,
+      "transactions": 26,
+      "units_sold": 48,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-24",
+      "revenue": 1208000.0,
+      "transactions": 42,
+      "units_sold": 76,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-25",
+      "revenue": 1069000.0,
+      "transactions": 33,
+      "units_sold": 65,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-26",
+      "revenue": 642000.0,
+      "transactions": 24,
+      "units_sold": 42,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-27",
+      "revenue": 791000.0,
+      "transactions": 26,
+      "units_sold": 45,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-28",
+      "revenue": 1331000.0,
+      "transactions": 37,
+      "units_sold": 81,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-29",
+      "revenue": 865000.0,
+      "transactions": 30,
+      "units_sold": 60,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-30",
+      "revenue": 888000.0,
+      "transactions": 29,
+      "units_sold": 57,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-31",
+      "revenue": 1123000.0,
+      "transactions": 43,
+      "units_sold": 70,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-01",
+      "revenue": 1352000.0,
+      "transactions": 47,
+      "units_sold": 83,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-02",
+      "revenue": 1234000.0,
+      "transactions": 42,
+      "units_sold": 79,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-03",
+      "revenue": 993000.0,
+      "transactions": 34,
+      "units_sold": 67,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-04",
+      "revenue": 1133000.0,
+      "transactions": 35,
+      "units_sold": 67,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-05",
+      "revenue": 1128000.0,
+      "transactions": 33,
+      "units_sold": 68,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-06",
+      "revenue": 1116000.0,
+      "transactions": 33,
+      "units_sold": 70,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-07",
+      "revenue": 1225000.0,
+      "transactions": 38,
+      "units_sold": 78,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-08",
+      "revenue": 1230000.0,
+      "transactions": 37,
+      "units_sold": 80,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-09",
+      "revenue": 851000.0,
+      "transactions": 33,
+      "units_sold": 51,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-10",
+      "revenue": 1092000.0,
+      "transactions": 30,
+      "units_sold": 66,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-11",
+      "revenue": 1454000.0,
+      "transactions": 44,
+      "units_sold": 90,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-12",
+      "revenue": 1212000.0,
+      "transactions": 39,
+      "units_sold": 78,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-13",
+      "revenue": 1037000.0,
+      "transactions": 36,
+      "units_sold": 66,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-14",
+      "revenue": 1283000.0,
+      "transactions": 44,
+      "units_sold": 80,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-15",
+      "revenue": 1165000.0,
+      "transactions": 45,
+      "units_sold": 75,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-16",
+      "revenue": 1514000.0,
+      "transactions": 51,
+      "units_sold": 99,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-17",
+      "revenue": 865000.0,
+      "transactions": 31,
+      "units_sold": 54,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-18",
+      "revenue": 978000.0,
+      "transactions": 33,
+      "units_sold": 62,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-19",
+      "revenue": 1059000.0,
+      "transactions": 46,
+      "units_sold": 72,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-20",
+      "revenue": 633000.0,
+      "transactions": 28,
+      "units_sold": 38,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-21",
+      "revenue": 1132000.0,
+      "transactions": 41,
+      "units_sold": 70,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-22",
+      "revenue": 1468000.0,
+      "transactions": 48,
+      "units_sold": 90,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-23",
+      "revenue": 956000.0,
+      "transactions": 34,
+      "units_sold": 64,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-24",
+      "revenue": 1055000.0,
+      "transactions": 38,
+      "units_sold": 65,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-25",
+      "revenue": 666000.0,
+      "transactions": 22,
+      "units_sold": 39,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-26",
+      "revenue": 876000.0,
+      "transactions": 28,
+      "units_sold": 55,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-27",
+      "revenue": 1010000.0,
+      "transactions": 37,
+      "units_sold": 63,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-28",
+      "revenue": 1044000.0,
+      "transactions": 36,
+      "units_sold": 63,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-29",
+      "revenue": 900000.0,
+      "transactions": 35,
+      "units_sold": 58,
+      "data_source": "synthetic_csv"
+    }
+  ],
+  "menus": [
+    {
+      "menu_id": 1,
+      "name": "Es Kopi Susu Hiroo",
+      "category": "Kopi",
+      "units_sold": 1314,
+      "revenue": 23652000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 2,
+      "name": "Americano Dingin",
+      "category": "Kopi",
+      "units_sold": 898,
+      "revenue": 13470000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 3,
+      "name": "Cafe Latte Hangat",
+      "category": "Kopi",
+      "units_sold": 730,
+      "revenue": 14600000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 4,
+      "name": "Kopi Tubruk Gula Aren",
+      "category": "Kopi",
+      "units_sold": 677,
+      "revenue": 8124000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 5,
+      "name": "Matcha Latte Hijau",
+      "category": "Non-Kopi",
+      "units_sold": 617,
+      "revenue": 13574000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 6,
+      "name": "Es Lemon Tea Segar",
+      "category": "Non-Kopi",
+      "units_sold": 587,
+      "revenue": 7044000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 7,
+      "name": "Es Teh Manis",
+      "category": "Non-Kopi",
+      "units_sold": 554,
+      "revenue": 4432000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 8,
+      "name": "Air Mineral 600ml",
+      "category": "Non-Kopi",
+      "units_sold": 511,
+      "revenue": 2555000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 9,
+      "name": "Pisang Goreng Aren",
+      "category": "Cemilan",
+      "units_sold": 478,
+      "revenue": 7170000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 10,
+      "name": "Kentang Goreng",
+      "category": "Cemilan",
+      "units_sold": 476,
+      "revenue": 7616000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 11,
+      "name": "Roti Bakar Cokelat Keju",
+      "category": "Cemilan",
+      "units_sold": 466,
+      "revenue": 8388000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 12,
+      "name": "Mie Goreng Spesial Hiroo",
+      "category": "Makanan",
+      "units_sold": 371,
+      "revenue": 8162000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 13,
+      "name": "Nasi Ayam Katsu Sambal",
+      "category": "Makanan",
+      "units_sold": 333,
+      "revenue": 8325000.0,
+      "data_source": "synthetic_csv"
+    }
+  ],
+  "payments": [
+    {
+      "method": "cash",
+      "revenue": 70285000.0,
+      "transactions": 2374,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "method": "qris",
+      "revenue": 56827000.0,
+      "transactions": 1930,
+      "data_source": "synthetic_csv"
+    }
+  ],
+  "quality": {
+    "input_orders": 4558,
+    "accepted_paid_orders": 4304,
+    "excluded_orders": 254,
+    "issues": 0,
+    "scope": "loaded dataset; not necessarily selected period"
+  },
+  "has_data": true
+}
