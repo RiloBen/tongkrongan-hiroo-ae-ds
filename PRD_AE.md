@@ -120,11 +120,11 @@ Arsitektur di atas menerapkan kombinasi **2 service terpisah untuk lintas tim (D
      │   ├── schemas/               # Kontrak input/output Pydantic (Swagger /docs otomatis)
      │   ├── routers/
      │   │   ├── forecast.py        # Router endpoint milik AE-1 (/ai/forecast)
-     │   │   └── genai.py           # Router endpoint milik AE-2 (/ai/insights, /ai/bundling)
+     │   │   └── genai.py           # Router endpoint milik AE-2 (/ai/insights, /ai/bundling, /ai/ask)
      │   └── services/
      │       ├── ds_client.py       # Ambil data DS (dari payload body, ds_api :8000, atau outputs/demo)
      │       ├── ml_service.py      # Logika load artefak .joblib & prediksi permintaan (AE-1)
-     │       └── genai_service.py   # Prompt Gemini (timeout 6s), guardrail angka/non-HPP, cache RAM, fallback (AE-2)
+     │       └── genai_service.py   # Topic guardrail, date parser, Gemini (6s), guardrail diskon, cache, fallback (AE-2)
      └── tests/                     # Pengujian guardrail, fallback, & endpoint
      ```
    - Dengan pola **router tipis + logika di `services/` + kontrak di `schemas/`**, `AE-1` dan `AE-2` dapat bekerja paralel di file berbeda tanpa konflik Git.
@@ -141,6 +141,14 @@ Seluruh komponen sistem — **Frontend React**, **Backend Express**, **FastAPI D
 | **2. Batas Timeout Request & *Cold Start*** | Default **`10` detik** pada Vercel Free/Hobby plan untuk 1 siklus request. | Gunakan model LLM cepat (mis. Gemini seri `Flash`), set **timeout pemanggilan Gemini maksimal `6` detik** agar masih tersisa ~3–4 detik untuk mengirim `fallback_template` sebelum diputus Vercel (`504`). Selain itu, `POST /ai/insights` & `POST /ai/bundling` mendukung pengiriman ringkasan data DS langsung melalui request body (`analytics_payload` opsional) agar tidak selalu memicu 2× *cold start* (`ae_api -> ds_api`). |
 | **3. RAM & Filesystem *Ephemeral*** | Variabel cache di RAM terhapus saat container tidur (*idle*); disk bersifat *read-only* kecuali `/tmp` sementara. | Cache in-memory di `ae_api` dipakai untuk mencegah panggilan berulang saat container aktif, sedangkan **penyimpanan riwayat & cache persisten** hasil Gen AI dilakukan di **database MySQL/Postgres melalui backend Express** (selaras Side Quest FS). Artefak `.joblib` dan CSV demo yang di-commit bersama repo tetap aman dibaca secara *read-only*. |
 | **4. Entrypoint & Database Cloud** | Vercel tidak memanggil `uvicorn.run()` dan tidak bisa mengakses `localhost:3306`. | Tambahkan entrypoint `api/index.py` (mengekspor `app` ASGI FastAPI) + `vercel.json` di `AE_CAPSTONE/` (dan pola serupa di `DS_CAPSTONE/` / `server/`). Mode `demo_csv` membaca file ter-bundle; mode `demo_db`/`actual_db` wajib memakai database cloud online. *(Catatan untuk FS: karena login memakai cookie `httpOnly` `sameSite: 'lax'`, React & Express disarankan memakai 1 domain project Vercel via rewrite `/api/*`, atau menyesuaikan `sameSite: 'none'; secure: true` bila domain terpisah).* |
+
+### 3.5 Kebijakan Repositori Saat Ini & Syarat Konsolidasi ke `tongkrongan-hiroo-pos/` (Opsional Akhir Proyek)
+- **Keputusan Saat Ini (Tidak Digabungkan):** Selama pengembangan, `DS_CAPSTONE/` dan `AE_CAPSTONE/` tetap berada di repositori `tongkrongan-hiroo/` (terpisah dari `tongkrongan-hiroo-pos/`) dan terhubung via HTTPS REST API (`x-service-key`). Hal ini menjaga batas wewenang branch tim FS, menghindari pemeliharaan ganda, dan mencegah bentrok versi dependensi (seperti `pandas>=2.2,<3` pada `DS_CAPSTONE`).
+- **4 Syarat Wajib Jika Suatu Saat Harus Digabung ke `tongkrongan-hiroo-pos/` (mis. saat finalisasi Minggu 5 jika dibutuhkan 1 repo tunggal):**
+  1. Letakkan di folder terpisah (mis. `services/ds_api/` dan `services/ae_api/`), **jangan** dicampur ke dalam `server/` (Express) atau `client/` (React).
+  2. Di Vercel tetap buat **Project terpisah per Root Directory** (`client/`, `server/`, `services/ds_api/`, `services/ae_api/`) — **jangan** dijadikan 1 Serverless Function Python gabungan agar tidak menembus batas `250 MB` dan tidak bentrok versi `pandas` (serta gunakan *Ignored Build Step* agar perubahan Python tidak memicu re-build React/Express).
+  3. Perbarui `.gitignore` di `tongkrongan-hiroo-pos/` supaya `.venv/`, `__pycache__/`, dan `.env` Python tidak pernah ikut ter-commit.
+  4. Lakukan penggabungan **hanya sekali di akhir setelah semua modul stabil (*freeze*)** agar tidak ada kode yang diedit di dua tempat berbeda.
 
 ---
 
@@ -161,8 +169,9 @@ Seluruh komponen sistem — **Frontend React**, **Backend Express**, **FastAPI D
 Berdasarkan lingkup `team_project_plan.md` dan checklist Side Quest di worksheet:
 - **SQ-1 (Kontrak & Dokumentasi API):** Kontrak API disepakati bersama DS & FS sebelum integrasi; dokumentasi interaktif otomatis tersedia di Swagger UI (`/docs`) & OpenAPI FastAPI.
 - **SQ-2 (Prompt Terstruktur & Keandalan LLM):** System prompt terstruktur (*few-shot* / skema JSON ketat), validasi input invalid (`400`/`422`), penanganan timeout/kuota API LLM (`fallback_template` + status terlabel jelas).
-- **SQ-3 (Arsitektur Aman & Persistensi Opsional):** Layanan Gen AI diakses lewat Backend Express (bukan langsung dari React); dukungan *caching* hasil insight (dan opsional penyimpanan riwayat insight di backend/DB bila disetujui tim FS).
-- **Di Luar Prioritas MVP (Opsional Lanjutan jika waktu tersisa):** Chatbot RAG (ChromaDB/FAISS + klasifikasi 4 intent + 10 uji *out-of-scope*), klasifikasi sentimen ulasan, dan integrasi WhatsApp/Telegram tidak menjadi syarat utama karena tidak tercantum pada alur Dashboard Owner di `team_project_plan.md`.
+- **SQ-3 (*Single-Turn Chat* & *Out-of-Context Guardrail*):** Mengadaptasi pola *single-turn chat* + 2 *skill chips* (`Ringkasan menu dan tren` & `Saran promo`) untuk menolak pertanyaan di luar konteks operasional usaha secara sopan sebelum memanggil LLM, disertai bukti pengujian minimal **10 pertanyaan di luar konteks** di `AE_CAPSTONE/README.md`.
+- **SQ-4 (Arsitektur Aman & Persistensi Opsional):** Layanan Gen AI diakses lewat Backend Express (bukan langsung dari React); dukungan *caching* hasil insight dan riwayat persisten di DB cloud melalui Express.
+- **Di Luar Prioritas MVP (Opsional Lanjutan jika waktu tersisa):** Sistem RAG (ChromaDB/FAISS + embedding), klasifikasi sentimen ulasan pelanggan, dan integrasi WhatsApp/Telegram tidak menjadi syarat utama karena tidak tercantum pada alur Dashboard Owner di `team_project_plan.md`.
 
 ---
 
@@ -175,18 +184,26 @@ Berdasarkan lingkup `team_project_plan.md` dan checklist Side Quest di worksheet
 - **FR-AE-04 — Inferensi Multi-Hari Dinamis:** Menyediakan fungsi/endpoint prediksi permintaan `N` hari ke depan (`N = 1..14`, default `7`) untuk seluruh menu aktif atau berdasarkan `menu_id`. Nilai prediksi wajib `>= 0.0`, bertipe numerik Python standar (tanpa `NaN`/`Infinity`), dan total multi-hari dihitung dari penjumlahan angka mentah sebelum pembulatan tampilan.
 - **FR-AE-05 — Validasi Kunci Menu Ketat:** Lookup `menu_id` atau `menu_code` wajib menolak tipe `boolean` (`True`/`False`) dan mengembalikan HTTP `404`/`422` jika ID tidak ditemukan.
 
-### 5.2 Modul Generative AI (`AE-2`)
-- **FR-AE-06 — Ringkasan Insight Penjualan (`Insight Mode`):** Berdasarkan data agregasi DS (`kpi`, `daily`, `menus`, `payments`) dan hasil prediksi AE-1 untuk rentang tanggal tertentu, LLM menghasilkan narasi terstruktur berbahasa Indonesia untuk Owner yang mencakup:
-  - Ringkasan performa periode terpilih (`total_revenue` dalam IDR, `total_transactions`, `average_order_value`, `units_sold`, proporsi tunai vs QRIS).
-  - Sorotan menu populer (historis & prediksi 7 hari) dan menu lambat laku (*slow-moving*).
-  - Pola hari ramai/sepi dan catatan keterbatasan data (`is_synthetic`, belum mencakup HPP).
-- **FR-AE-07 — Rekomendasi Promo Diskon *Bundling* (`Bundling Mode`):** Berdasarkan menu populer (`hero`) dan menu lambat laku (`slow_moving`), sistem menghasilkan 1–3 rekomendasi paket *bundling* yang memuat `bundle_title`, `paired_items` (`menu_id`, `menu_name`, `official_price_idr`), `normal_price_idr`, `promo_price_idr`, target hari promo, `fs_category_4enum` (`Kopi | Non-Kopi | Makanan | Cemilan`), dan alasan bisnis singkat.
-- **FR-AE-08 — Aturan "LLM Dilarang Berhitung" & *Guardrails*:**
-  - Seluruh kalkulasi angka dasar (ranking top/slow menu, `normal_price_idr`, rentang `promo_price_idr`, total prediksi porsi) dihitung secara deterministik di Python sebelum/sesudah pemanggilan LLM.
-  - Validator pasca-LLM wajib memastikan: (a) `promo_price_idr < normal_price_idr` dengan diskon wajar (mis. `5%–25%`), (b) semua `menu_id` benar-benar ada di katalog, (c) angka di narasi tidak bertentangan dengan input sumber, dan (d) bebas kata/klaim terlarang (`HPP`, `COGS`, `margin`, `laba bersih`).
-- **FR-AE-09 — *Caching*, *Cooldown*, & *Fallback* Terisolasi (Vercel-Safe):**
-  - Hasil Gen AI disimpan dalam cache in-memory di `ae_api` (berdasarkan hash `start_date`, `end_date`, `data_source`, `model_version`, `mode`) selama container aktif, disertai *cooldown* permintaan ulang (mis. 30–60 detik) untuk menghemat kuota token. Karena RAM Vercel Serverless bersifat *ephemeral*, **cache persisten dan riwayat hasil Gen AI disimpan di database MySQL/Postgres oleh backend Express** (atau dikirim balik saat periodenya sama).
-  - Pemanggilan API LLM menggunakan model cepat (mis. Gemini seri `Flash`) dengan **timeout maksimal `6` detik** agar masih tersisa ~3–4 detik sebelum batas timeout Vercel `10` detik. Jika timeout, error jaringan, atau kuota habis (`429`), sistem otomatis mengembalikan HTTP `200` terstruktur dengan `"generation_mode": "fallback_template"` + pesan pemberitahuan jelas bagi Owner (tanpa `500`/`504` yang merusak UI).
+### 5.2 Modul Generative AI (`AE-2` — Opsi A Terkurasi)
+- **FR-AE-06 — Ringkasan Insight Penjualan (`ringkasan_tren` & `omzet_harian`):** Berdasarkan data agregasi DS (`kpi`, `daily`, `menus`) dan hasil prediksi AE-1 untuk rentang tanggal tertentu, sistem menyediakan:
+  - **`ringkasan_tren` (via `/ai/insights` atau `/ai/ask`):** Narasi terstruktur berbahasa Indonesia berisi performa periode (`total_revenue` IDR, `total_transactions`, `average_order_value`, `units_sold`), sorotan menu populer (historis & prediksi 7 hari), menu lambat laku (*slow-moving*), pola hari ramai/sepi, serta catatan keterbatasan data (`is_synthetic`, tanpa HPP).
+  - **`omzet_harian` (via `/ai/ask`):** Ringkasan singkat omzet dan jumlah transaksi periode terpilih berdasarkan `kpi` dari DS (dapat dijawab cepat dari data DS dengan narasi ringkas tanpa perhitungan ulang oleh LLM).
+- **FR-AE-07 — Rekomendasi Promo Diskon *Bundling* (`saran_promo` via `/ai/bundling` atau `/ai/ask`):** Berdasarkan menu populer (`hero`) dan menu lambat laku (`slow_moving`) dari katalog aktif (`13` menu `DS_CAPSTONE`/DB POS atau daftar menu terkini), sistem menghasilkan 1–3 rekomendasi paket *bundling* yang memuat `bundle_title`, `paired_items` (`menu_id`, `menu_name`, `official_price_idr`), `normal_price_idr`, `promo_price_idr`, `discount_amount_idr`, `discount_pct`, target hari promo, `fs_category_4enum` (`Kopi | Non-Kopi | Makanan | Cemilan`), dan alasan bisnis singkat.
+- **FR-AE-08 — Aturan "LLM Dilarang Berhitung" & *Guardrails* Diskon Ketat:**
+  - Seluruh kalkulasi angka dasar (ranking top/slow menu, `normal_price_idr`, `promo_price_idr`, total prediksi porsi) dihitung secara deterministik di Python sebelum/sesudah pemanggilan LLM.
+  - Validator pasca-LLM wajib memastikan seluruh syarat berikut terpenuhi:
+    1. **Batas Persentase Diskon:** Maksimal **`15%`** dari `normal_price_idr` (`0 < discount_pct <= 15.0`).
+    2. **Batas Nominal Diskon:** Potongan harga maksimal **`Rp4.000`** per paket (`1 <= normal_price_idr - promo_price_idr <= 4000`).
+    3. **Batas Bawah Harga Paket:** **`promo_price_idr >= harga_hot_item_idr + 5000`** (dengan *Hot Item* adalah menu populer/*hero* dalam pasangan paket).
+    4. **Validitas Katalog & Bahasa:** Semua `menu_id` benar-benar ada di katalog `DS_CAPSTONE`/POS, angka narasi cocok dengan sumber, dan bebas kata/klaim terlarang (`HPP`, `COGS`, `margin`, `laba bersih`).
+- **FR-AE-08B — *Single-Turn Chat*, *Topic Guardrail*, & *Date Parser* (`/ai/ask`):**
+  - **Cakupan Topik Aktif:** `/ai/ask` hanya melayani 3 topik analitik: `ringkasan_tren`, `saran_promo`, dan `omzet_harian` (menggunakan `skill` chip atau deteksi niat pertanyaan).
+  - **Penghapusan Topik Tunai/QRIS & Selisih Kas dari Chat AI:** Topik `rincian_pembayaran` (*Tunai vs QRIS*) dan `selisih_kas` tidak dilayani oleh LLM (karena Tunai/QRIS sudah tampil langsung di 4 kartu ringkasan `OwnerReportsView.tsx`, sementara data `shifts`/jam belum tersedia di `ds_api`). Jika pengguna tetap mengetik topik tersebut, sistem merespons cepat secara deterministik (`llm_called: false`, `status: "redirected_to_dashboard"`) mengarahkan Owner ke Kartu Ringkasan Laporan / Tutup Kas.
+  - ***Out-of-Context Guardrail*:** Pertanyaan di luar operasional Tongkrongan Hiroo (mis. resep rahasia, cuaca, topik umum) ditolak sopan sebelum memanggil Gemini (`llm_called: false`, `status: "rejected_out_of_scope"`).
+  - ***Date Parser* Deterministik:** Frasa periode seperti `"hari ini"`, `"kemarin"`, atau `"7 hari terakhir"` dipetakan ke `start_date`/`end_date` zona waktu `Asia/Jakarta` (WIB) di Python; jika tidak disebut atau ambigu, sistem memakai rentang tanggal dari *date picker* UI.
+- **FR-AE-09 — *Caching*, *Cooldown*, & *Fallback* Per-Topik (Vercel-Safe):**
+  - Hasil Gen AI disimpan dalam cache in-memory di `ae_api` berdasarkan hash `(endpoint_or_intent, skill, start_date, end_date, data_source, model_version)` (bukan teks pertanyaan mentah agar variasi tanda baca tetap mengenai cache yang sama), disertai *cooldown* permintaan ulang (mis. 30 detik). Karena RAM Vercel Serverless bersifat *ephemeral*, **cache persisten dan riwayat hasil Gen AI disimpan di database MySQL/Postgres oleh backend Express**.
+  - Pemanggilan API LLM menggunakan model cepat (mis. Gemini seri `Flash`) dengan **timeout maksimal `6` detik** agar masih tersisa ~3–4 detik sebelum batas timeout Vercel `10` detik. Jika timeout, error jaringan, atau kuota habis (`429`), sistem otomatis mengembalikan HTTP `200` terstruktur dengan `"generation_mode": "fallback_template"` yang **sesuai dengan topik aslinya** (`omzet_harian` → template omzet, `ringkasan_tren` → template ringkasan, `saran_promo` → template bundling — tidak saling menimpa).
 
 ### 5.3 Modul Serving & Integrasi Fullstack (`AE-2` + `FS`)
 - **FR-AE-10 — REST API FastAPI dengan Auth & OpenAPI:** Semua endpoint AE berada di bawah FastAPI (`/docs` aktif) dengan entrypoint Vercel `api/index.py` + `vercel.json`, wajib memvalidasi header `x-service-key` menggunakan `secrets.compare_digest`, serta menolak akses tanpa key valid (`401`).
@@ -289,8 +306,9 @@ Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -
              { "menu_id": 13, "menu_name": "Nasi Ayam Katsu Sambal", "official_price_idr": 25000, "role": "slow_moving" }
            ],
            "normal_price_idr": 43000,
-           "promo_price_idr": 38000,
-           "discount_pct": 11.6,
+           "promo_price_idr": 39000,
+           "discount_amount_idr": 4000,
+           "discount_pct": 9.3,
            "fs_category_4enum": "Makanan",
            "strategic_rationale": "..."
          }
@@ -298,9 +316,38 @@ Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -
        "fallback_reason": null
      }
      ```
-5. **Kode Error Baku FastAPI AE:**
+5. **`POST /ai/ask`** *(header `x-service-key` — Endpoint Single-Turn Chat Opsi A)*
+   - Body JSON: `{ "question": "Berapa omzet hari ini?", "skill": null, "start_date": "2026-11-29", "end_date": "2026-11-29", "force_refresh": false, "analytics_payload": null }`
+     - `skill` opsional: `null | "ringkasan_tren" | "saran_promo"`
+     - `start_date`/`end_date` opsional (fallback dari *date picker* UI apabila teks pertanyaan tidak menyebut periode secara eksplisit)
+   - Respons `200`:
+     ```json
+     {
+       "contract_version": "1.0",
+       "generated_at": "2026-11-30T11:00:00+07:00",
+       "status": "answered",
+       "intent": "omzet_harian",
+       "period": { "start_date": "2026-11-29", "end_date": "2026-11-29" },
+       "period_resolution_note": "Periode diambil dari kata 'hari ini' (2026-11-29 WIB).",
+       "data_source": "synthetic_csv",
+       "is_synthetic": true,
+       "has_data": true,
+       "llm_called": false,
+       "generation_mode": "deterministic_data",
+       "cached": false,
+       "cooldown_seconds_remaining": 0,
+       "answer_paragraphs": ["..."],
+       "structured_data": null,
+       "source_label": "Sumber: agregasi laporan penjualan (data sintetis demo)",
+       "data_disclaimer": "Analisis menggunakan data sintetis demo (bukan transaksi aktual Hiroo). Tanpa perhitungan HPP/margin.",
+       "fallback_reason": null
+     }
+     ```
+     - Nilai `status`: `"answered"` | `"redirected_to_dashboard"` (untuk topik Tunai vs QRIS / selisih kas) | `"rejected_out_of_scope"` (untuk pertanyaan di luar operasional Hiroo).
+     - Nilai `intent`: `"ringkasan_tren"` | `"saran_promo"` | `"omzet_harian"` | `"redirect_payment_or_shift"` | `"out_of_scope"`.
+6. **Kode Error Baku FastAPI AE:**
    - `401`: `Invalid service key`
-   - `422`: Input tidak valid (rentang tanggal terbalik/melebihi 367 hari, `horizon_days` di luar `1..14`, `menu_id` bukan integer positif / `bool`)
+   - `422`: Input tidak valid (rentang tanggal terbalik/melebihi 367 hari, `horizon_days` di luar `1..14`, `menu_id` bukan integer positif / `bool`, maupun `question` dan `skill` sama-sama kosong pada `/ai/ask`)
    - `503`: Sumber data DS API / database tidak dapat diakses (tidak boleh diam-diam kembali ke data dummy saat mode `actual_db`)
 
 ---
@@ -309,12 +356,16 @@ Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -
 
 1. **Keamanan Kredensial:** API Key LLM (`GEMINI_API_KEY`) dan `AE_API_KEY` disimpan di `.env` / Vercel Environment Variables (masuk `.gitignore`), tidak pernah dikirim ke frontend React, dan tidak boleh dicatat ke log maupun dokumen.
 2. **Privasi Data:** Prompt yang dikirim ke API LLM **hanya boleh** berisi data agregat menu/harian. Dilarang mengirim nama pelanggan (`orders.customer_name`), akun kasir, password hash, atau nomor/nama rekening QRIS (`payments.qris_account_*`).
-3. **Kinerja, Latensi, & Batas Timeout Vercel:** Endpoint `/ai/forecast` merespons `< 1` detik (model `.joblib` dimuat saat *startup*/*cold start* FastAPI). Pemanggilan LLM pada `/ai/insights` dan `/ai/bundling` memakai model cepat (seri `Flash`) dengan **timeout maksimal `6` detik** sebelum beralih ke *fallback*, sehingga tidak melebihi batas timeout Vercel (`10` detik pada free/hobby plan).
+3. **Kinerja, Latensi, & Batas Timeout Vercel:** Endpoint `/ai/forecast` merespons `< 1` detik (model `.joblib` dimuat saat *startup*/*cold start* FastAPI). Pemanggilan LLM pada `/ai/insights`, `/ai/bundling`, dan `/ai/ask` memakai model cepat (seri `Flash`) dengan **timeout maksimal `6` detik** sebelum beralih ke *fallback*, sehingga tidak melebihi batas timeout Vercel (`10` detik pada free/hobby plan).
 4. **Kompatibilitas Lingkungan & Batas Bundle `250 MB` Vercel:**
    - Pisahkan `requirements-train.txt` (kebutuhan training/EDA lokal atau Colab seperti `matplotlib`, `jupyterlab`, `pytest`) dari `requirements.txt` runtime Vercel yang ramping (`fastapi`, `scikit-learn`, `numpy`, `pandas`, `joblib`, `google-genai`, `httpx`, `python-dotenv`) agar ukuran total *unzipped* di bawah batas **250 MB** Vercel.
    - Selaraskan versi `scikit-learn`, `pandas`, `numpy`, dan `joblib` antara mesin pelatihan `AE-1` dan `requirements.txt` runtime `ae_api` agar artefak `.joblib` selalu dapat dimuat tanpa error serialisasi.
 5. **Persistensi Cache & Database Cloud:** Karena RAM Vercel bersifat *ephemeral* dan Serverless tidak dapat mengakses `localhost:3306`, cache persisten/riwayat Gen AI disimpan di DB cloud lewat backend Express, sedangkan mode `demo_db`/`actual_db` pada DS/FS wajib memakai database MySQL/Postgres cloud online.
-6. **Tampilan UI Owner (`tongkrongan-hiroo-pos/client`):** Dashboard Owner (`OwnerReportsView.tsx`) wajib menampilkan badge status sumber data (`Data Demo Sintetis` vs `Data POS Aktual`) serta indikator jika respons berasal dari mode *fallback*.
+6. **Tampilan UI Owner (`tongkrongan-hiroo-pos/client`):**
+   - Antarmuka Owner mengadaptasi prototipe *single-turn chat* dengan **tampilan riwayat *chat-bubble* layaknya WhatsApp** di sisi Frontend (`useState` / `sessionStorage`, maks ~20–30 bubble terakhir + tombol *Bersihkan chat*). Riwayat percakapan **tidak dikirim** ke backend maupun LLM agar pemrosesan tetap *stateless single-turn* dan hemat token.
+   - Menyediakan placeholder/petunjuk singkat agar user menyertakan topik & periode, 2 *skill chips* (`Ringkasan menu dan tren`, `Saran promo`), penolakan/saran sopan tanpa memanggil LLM untuk rujukan ambigu (`"yang tadi"`, `"kenapa turun?"`), serta kontrol **Prediksi ML per menu & rentang hari** secara terpisah.
+   - Setiap bubble jawaban bot wajib menampilkan **label metadata ringkas 3 bagian**: **`DD-MM-YYYY - Sumber data - Mode`** (contoh: `23-11-2026 - Data sintetis - AI`, `23-11-2026 - Data sintetis - Cache`, `23-11-2026 - Data sintetis - Template`, atau `30-11-2026 - Data POS - AI`).
+   - Seluruh komponen memakai gaya `.hiroo-card` POS (atas persetujuan tim FS, kelas `no-print` agar riwayat chat tidak tercetak ke laporan keuangan) serta menghapus tombol contoh topik QRIS/tunai dan selisih kas dari chat.
 
 ---
 
@@ -323,15 +374,16 @@ Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -
 ### 8.1 Jadwal Eksekusi Mengikuti `team_project_plan.md`
 | Fase & Target | Fokus AE-1 (Model ML) | Fokus AE-2 (Gen AI & API) | Target Keluaran Bersama |
 |---|---|---|---|
-| **Minggu 2** *(Berjalan s/d 03/12)* | Eksplorasi `DS_CAPSTONE` (`menu_daily_reference.csv` + `events.csv`), preprocessing anti-leakage, latih baseline + ≥2 model `scikit-learn` ringan, siapkan 1 **contoh JSON output kontrak §6.1**. | Bangun struktur `AE_CAPSTONE/` (`ae_api`, `api/index.py`, `vercel.json`, `requirements.txt` <250 MB), konektor DS, prompt Gemini (timeout `6s`) + JSON validator + `fallback_template`, uji di `/docs`. | Kontrak JSON terkunci; endpoint Gen AI berjalan pada data demo + mock ML; guardrail, fallback, & kelayakan ukuran Vercel teruji awal. |
-| **Minggu 3** *(04/12–10/12)* | Finalisasi model terbaik, simpan `.joblib` ringan + modul inferensi sesuai kontrak §6.1, tulis tabel komparasi metrik untuk `README.md`. | Hubungkan output aktual ML AE-1 + DS API / `analytics_payload` ke `/ai/insights` dan `/ai/bundling`; uji konsistensi angka, timeout `<10s`, & uji deploy awal ke Vercel. | Pipeline **DS → ML → Gen AI** tersambung end-to-end dengan angka konsisten dan siap uji Vercel. |
-| **Minggu 4** *(11/12–17/12)* | Uji regresi model pada kasus batas (menu baru, `is_live_music = null`, `has_data = false`). | Implementasi *caching* + *cooldown* (+ simpan riwayat persisten di DB via Express `/api/ai/*`), integrasikan ke Dashboard Owner `tongkrongan-hiroo-pos`, deploy semua service ke Vercel. | Fitur Prediksi, Ringkasan Insight, & Saran Bundling aktif online di Vercel (Dashboard Owner); terisolasi dari kasir. |
-| **Minggu 5** *(18/12+)* | Finalisasi dokumentasi model & `README.md` (masalah, preprocessing, sumber, evaluasi). | Uji skenario lengkap di Vercel bersama FS & DS, demo ke Owner (Faiz), kumpulkan feedback & perbaiki bug. | MVP final siap dinilai terhadap checklist Main Quest & Side Quest. |
+| **Minggu 2** *(Berjalan s/d 03/12)* | Eksplorasi `DS_CAPSTONE` (`menu_daily_reference.csv` + `events.csv`), preprocessing anti-leakage, latih baseline + ≥2 model `scikit-learn` ringan, siapkan 1 **contoh JSON output kontrak §6.1**. | Bangun struktur `AE_CAPSTONE/` (`ae_api`, `api/index.py`, `vercel.json`, `requirements.txt` <250 MB), konektor DS, `/ai/insights`, `/ai/bundling`, & `/ai/ask` (*topic guardrail*, *date parser*, guardrail diskon `<=15%` & `<=Rp4.000`, `fallback_template` per-topik), uji di `/docs`. | Kontrak JSON terkunci; endpoint Gen AI berjalan pada data demo + mock ML; guardrail, fallback, & kelayakan ukuran Vercel teruji awal. |
+| **Minggu 3** *(04/12–10/12)* | Finalisasi model terbaik, simpan `.joblib` ringan + modul inferensi sesuai kontrak §6.1, tulis tabel komparasi metrik untuk `README.md`. | Hubungkan output aktual ML AE-1 + DS API / `analytics_payload` ke `/ai/insights`, `/ai/bundling`, dan `/ai/ask`; siapkan uji 10 pertanyaan *out-of-context* & uji deploy awal ke Vercel. | Pipeline **DS → ML → Gen AI** tersambung end-to-end dengan angka konsisten dan siap uji Vercel. |
+| **Minggu 4** *(11/12–17/12)* | Uji regresi model pada kasus batas (menu baru, `is_live_music = null`, `has_data = false`). | Implementasi *caching* + *cooldown* (+ simpan riwayat persisten di DB via Express `/api/ai/*`), integrasikan ke Dashboard Owner `tongkrongan-hiroo-pos`, deploy semua service ke Vercel. | Fitur Prediksi, Chat Single-Turn, Ringkasan Insight, & Saran Bundling aktif online di Vercel (Dashboard Owner); terisolasi dari kasir. |
+| **Minggu 5** *(18/12+)* | Finalisasi dokumentasi model & `README.md` (masalah, preprocessing, sumber, evaluasi). | Uji skenario lengkap di Vercel bersama FS & DS, catat hasil uji 10 pertanyaan *out-of-context* di `README.md`, demo ke Owner (Faiz), kumpulkan feedback & perbaiki bug. | MVP final siap dinilai terhadap checklist Main Quest & Side Quest. |
 
 ### 8.2 Skenario Uji Wajib (Acceptance Criteria)
 1. **Uji Prediksi ML:** Memilih menu (mis. `menu_id=1`) dengan rentang `7` hari → hasil selalu `7` baris tanggal berurutan, nilai `>= 0`, tidak `NaN`, dan total 7 hari sama persis dengan jumlah prediksi harian mentah. Input `menu_id=true` atau `menu_id=999` ditolak `422`.
-2. **Uji Akurasi Angka Gen AI:** Membandingkan `revenue`, `units_sold`, menu populer, dan menu lambat laku pada output `/ai/insights` terhadap `DS_CAPSTONE/outputs/demo/kpi_reference.json` dan `menu_reference.csv` → tidak ada angka fiktif.
-3. **Uji Guardrail Bundling:** Memastikan setiap rekomendasi pada `/ai/bundling` memenuhi `promo_price_idr < normal_price_idr`, tidak menyebut kata `HPP`/`margin`/`laba bersih`, dan memakai `fs_category_4enum` yang valid di `menus.category`.
-4. **Uji Kegagalan, Timeout 6s, & Isolasi (*Chaos Test*):** Memutus koneksi/mengosongkan `GEMINI_API_KEY` atau memicu timeout `> 6` detik → `/ai/insights` & `/ai/bundling` mengembalikan `generation_mode: "fallback_template"` dengan narasi informatif sebelum batas `10` detik Vercel (`504`), sementara halaman kasir POS tetap berfungsi 100% normal.
-5. **Uji Hak Akses & Cookie Lintas Deployment:** Mengakses `/api/ai/*` pada Express dengan akun `cashier` → ditolak `403 Forbidden`; dengan akun `owner` → `200 OK` (termasuk setelah deploy Vercel).
-6. **Uji *Caching*, *Cooldown*, & Ukuran Bundle Vercel:** Memanggil `/ai/insights` dua kali berturut-turut pada periode yang sama → panggilan kedua mengembalikan `cached: true` (dari cache in-memory atau DB persisten Express) tanpa memanggil API LLM ulang, dan deployment `ae_api` di Vercel lolos batas ukuran `< 250 MB`.
+2. **Uji Akurasi Angka Gen AI & Omzet:** Membandingkan `revenue`, `units_sold`, menu populer, dan menu lambat laku pada output `/ai/insights` maupun `/ai/ask` (`omzet_harian`) terhadap `DS_CAPSTONE/outputs/demo/kpi_reference.json` dan `menu_reference.csv` → tidak ada angka fiktif.
+3. **Uji Guardrail Diskon Bundling:** Memastikan setiap rekomendasi pada `/ai/bundling` dan `/ai/ask` (`saran_promo`) memenuhi `discount_pct <= 15.0`, `discount_amount_idr <= 4000`, `promo_price_idr >= harga_hot_item_idr + 5000`, tidak menyebut `HPP`/`margin`/`laba bersih`, dan memakai `fs_category_4enum` yang valid di `menus.category`.
+4. **Uji *Topic Guardrail* (Minimal 10 Pertanyaan *Out-of-Context* + Pengalihan Topik):** Mengirim ≥10 pertanyaan di luar operasional Hiroo ke `/ai/ask` → seluruhnya ditolak sopan dengan `status: "rejected_out_of_scope"` dan `llm_called: false`; mengirim pertanyaan soal `Tunai vs QRIS` atau `selisih kas` → mengembalikan `status: "redirected_to_dashboard"` dan `llm_called: false` tanpa memanggil Gemini.
+5. **Uji Kegagalan, Timeout 6s, & Fallback Per-Topik (*Chaos Test*):** Memutus koneksi/mengosongkan `GEMINI_API_KEY` atau memicu timeout `> 6` detik → `/ai/insights`, `/ai/bundling`, dan `/ai/ask` mengembalikan `generation_mode: "fallback_template"` sesuai topiknya masing-masing sebelum batas `10` detik Vercel (`504`), sementara halaman kasir POS tetap berfungsi 100% normal.
+6. **Uji Hak Akses & Cookie Lintas Deployment:** Mengakses `/api/ai/*` pada Express dengan akun `cashier` → ditolak `403 Forbidden`; dengan akun `owner` → `200 OK` (termasuk setelah deploy Vercel).
+7. **Uji *Caching*, *Cooldown*, & Ukuran Bundle Vercel:** Memanggil `/ai/insights` atau `/ai/ask` dua kali berturut-turut pada `(intent, skill, periode)` yang sama (termasuk variasi tanda baca/spasi pertanyaan) → panggilan kedua mengembalikan `cached: true` tanpa memanggil API LLM ulang, dan deployment `ae_api` di Vercel lolos batas ukuran `< 250 MB`.
