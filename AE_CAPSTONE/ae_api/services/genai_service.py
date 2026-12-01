@@ -68,7 +68,8 @@ def _get_cached_entry(cache_key: tuple[Any, ...], force_refresh: bool) -> tuple[
         return None, 0
 
     elapsed = time.monotonic() - entry["ts"]
-    if elapsed > settings.cache_ttl_sec:
+    ttl_sec = entry["ttl_sec"] if entry.get("ttl_sec") is not None else settings.cache_ttl_sec
+    if elapsed > ttl_sec:
         _CACHE.pop(cache_key, None)
         return None, 0
 
@@ -82,8 +83,19 @@ def _get_cached_entry(cache_key: tuple[Any, ...], force_refresh: bool) -> tuple[
     return None, 0
 
 
-def _save_cache_entry(cache_key: tuple[Any, ...], payload: dict[str, Any]) -> None:
-    _CACHE[cache_key] = {"ts": time.monotonic(), "payload": copy.deepcopy(payload)}
+def _save_cache_entry(
+    cache_key: tuple[Any, ...],
+    payload: dict[str, Any],
+    ttl_sec: Optional[int] = None,
+) -> None:
+    if ttl_sec is not None and ttl_sec <= 0:
+        _CACHE.pop(cache_key, None)
+        return
+    _CACHE[cache_key] = {
+        "ts": time.monotonic(),
+        "ttl_sec": ttl_sec,
+        "payload": copy.deepcopy(payload),
+    }
 
 
 def _build_insights_highlights(analytics: dict[str, Any], forecast_payload: dict[str, Any]) -> dict[str, Any]:
@@ -201,7 +213,8 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
         "Buat JSON dengan kunci 'executive_summary' (string 2-3 kalimat) dan 'operational_notes' (array 2-3 string singkat). "
         "ATURAN KETAT: (1) Gunakan hanya angka persis dari input JSON, dilarang mengarang angka. "
         "(2) Dilarang menyebut HPP, COGS, margin, atau laba bersih. "
-        "(3) Jika is_synthetic=true, jelaskan bahwa data bersifat simulasi demo."
+        "(3) Jika is_synthetic=true, sampaikan secara natural bahwa data tersebut masih berupa data simulasi demo "
+        "(dilarang menyebut nama field/variabel teknis seperti 'is_synthetic' atau 'true' dalam teks)."
     )
     llm_out, err_reason = generate_structured_json(sys_prompt, json.dumps(llm_ctx, ensure_ascii=False))
 
@@ -239,7 +252,8 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
         "operational_notes": notes,
         "fallback_reason": fb_reason,
     }
-    _save_cache_entry(cache_key, resp)
+    cache_ttl = get_settings().cooldown_sec if gen_mode == "fallback_template" else None
+    _save_cache_entry(cache_key, resp, ttl_sec=cache_ttl)
     return resp
 
 
@@ -284,7 +298,8 @@ def run_bundling(req: BundlingRequest) -> dict[str, Any]:
     sys_prompt = (
         "Kamu membantu Owner kafe Tongkrongan Hiroo menyusun copywriting promo bundling. "
         "Kembalikan JSON dengan kunci 'promo_bundling_recommendations' (array objek berurutan sesuai 'candidates') "
-        "berisi 'bundle_title', 'target_days', dan 'strategic_rationale' (bahasa Indonesia ringkas untuk Owner). "
+        "berisi 'bundle_title', 'target_days', dan 'strategic_rationale' (bahasa Indonesia ringkas dan natural untuk Owner, "
+        "tanpa menyebut nama field/variabel teknis seperti 'is_synthetic' atau 'candidates'). "
         "ATURAN KETAT: Dilarang mengubah harga melebihi aturan diskon (maks 15%, maks Rp4.000, >= Hot Item + Rp5.000) "
         "dan DILARANG menyebut HPP, COGS, margin, atau laba bersih."
     )
@@ -306,7 +321,8 @@ def run_bundling(req: BundlingRequest) -> dict[str, Any]:
         "promo_bundling_recommendations": final_bundles,
         "fallback_reason": fb_reason,
     }
-    _save_cache_entry(cache_key, resp)
+    cache_ttl = get_settings().cooldown_sec if gen_mode == "fallback_template" else None
+    _save_cache_entry(cache_key, resp, ttl_sec=cache_ttl)
     return resp
 
 
