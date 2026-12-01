@@ -37,6 +37,26 @@ def _fmt_idr(value: float | int) -> str:
     return f"Rp{int(round(value)):,}".replace(",", ".")
 
 
+def _format_payments_summary(payments: list[dict[str, Any]], period: Optional[dict[str, str]] = None) -> str:
+    """Menyusun ringkasan komposisi metode pembayaran Tunai vs QRIS untuk teks fallback/omzet."""
+    if not payments:
+        return ""
+    labels = {"cash": "Tunai", "qris": "QRIS"}
+    parts = []
+    total_trx = 0
+    for p in payments:
+        trx = int(p.get("transactions", 0))
+        rev = float(p.get("revenue", 0.0))
+        total_trx += trx
+        method = str(p.get("method", "")).lower()
+        parts.append(f"{labels.get(method, method.upper())} {_fmt_idr(rev)} ({trx} transaksi)")
+    if total_trx <= 0 and not parts:
+        return ""
+    if period and period.get("start_date") and period.get("end_date"):
+        return f"Referensi pembayaran periode penuh ({period['start_date']} s/d {period['end_date']}): " + ", ".join(parts) + "."
+    return "Komposisi pembayaran: " + ", ".join(parts) + "."
+
+
 def _disclaimer(is_synthetic: bool, bundling: bool = False) -> str:
     sumber = "data sintetis demo (bukan transaksi aktual Hiroo)" if is_synthetic else "data POS aktual Tongkrongan Hiroo"
     if bundling:
@@ -145,6 +165,14 @@ def _fallback_insights_text(analytics: dict[str, Any], highlights: dict[str, Any
     top_str = ", ".join(f"{m['menu_name']} ({m['units_sold']} porsi)" for m in top_m[:2]) or "-"
     slow_str = ", ".join(f"{m['menu_name']} ({m['units_sold']} porsi)" for m in slow_m[:2]) or "-"
     fc_str = f"{fc_m[0]['menu_name']} ({fc_m[0]['predicted_units']:.1f} porsi)" if fc_m else "-"
+    payments = analytics.get("payments", [])
+    pay_ref = analytics.get("payment_reference")
+    if payments:
+        pay_note = _format_payments_summary(payments)
+    elif pay_ref and pay_ref.get("payments"):
+        pay_note = _format_payments_summary(pay_ref["payments"], period=pay_ref.get("period"))
+    else:
+        pay_note = ""
 
     summary = (
         f"Pada periode {analytics['period']['start_date']} s/d {analytics['period']['end_date']}, "
@@ -154,7 +182,7 @@ def _fallback_insights_text(analytics: dict[str, Any], highlights: dict[str, Any
     )
     notes = [
         f"Proyeksi 7 hari tertinggi pada model ML saat ini: {fc_str}.",
-        f"Pola trafik harian: puncak di {busiest}, terendah di {quietest}.",
+        pay_note or f"Pola trafik harian: puncak di {busiest}, terendah di {quietest}.",
         "Pertimbangkan promo bundling harga jual untuk mendorong menu yang lambat laku tanpa mengasumsikan HPP/margin.",
     ]
     return summary, notes
@@ -191,6 +219,8 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
             "data_disclaimer": _disclaimer(analytics["is_synthetic"]),
             "executive_summary": f"Belum ada transaksi valid pada periode {req.start_date.isoformat()} s/d {req.end_date.isoformat()}.",
             "highlights": highlights,
+            "payments": analytics.get("payments", []),
+            "payment_reference": analytics.get("payment_reference"),
             "operational_notes": ["Pastikan periode tanggal memiliki transaksi berstatus paid sebelum membuat analisis."],
             "fallback_reason": None,
         }
@@ -199,8 +229,10 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
 
     _, busiest_desc, quietest_desc = _busiest_and_quietest_days(analytics.get("daily", []))
     fb_summary, fb_notes = _fallback_insights_text(analytics, highlights, busiest_desc, quietest_desc)
+    payments = analytics.get("payments", [])
+    payment_reference = analytics.get("payment_reference")
 
-    llm_ctx = {
+    llm_ctx: dict[str, Any] = {
         "period": analytics["period"],
         "is_synthetic": analytics["is_synthetic"],
         "kpi": analytics["kpi"],
@@ -208,13 +240,18 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
         "quietest_day": quietest_desc,
         "highlights": highlights,
     }
+    if payments:
+        llm_ctx["payments"] = payments
+    elif payment_reference:
+        llm_ctx["payment_reference"] = payment_reference
+
     sys_prompt = (
         "Kamu adalah asisten analitik bisnis untuk Owner kafe Tongkrongan Hiroo. "
         "Buat JSON dengan kunci 'executive_summary' (string 2-3 kalimat) dan 'operational_notes' (array 2-3 string singkat). "
-        "ATURAN KETAT: (1) Gunakan hanya angka persis dari input JSON, dilarang mengarang angka. "
+        "ATURAN KETAT: (1) Gunakan hanya angka persis dari input JSON (termasuk kpi, highlights, dan payments/payment_reference cash vs qris beserta periode cakupannya), dilarang mengarang angka. "
         "(2) Dilarang menyebut HPP, COGS, margin, atau laba bersih. "
         "(3) Jika is_synthetic=true, sampaikan secara natural bahwa data tersebut masih berupa data simulasi demo "
-        "(dilarang menyebut nama field/variabel teknis seperti 'is_synthetic' atau 'true' dalam teks)."
+        "(dilarang menyebut nama field/variabel teknis seperti 'is_synthetic', 'payments', atau 'payment_reference' dalam teks)."
     )
     llm_out, err_reason = generate_structured_json(sys_prompt, json.dumps(llm_ctx, ensure_ascii=False))
 
@@ -249,6 +286,8 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
         "data_disclaimer": _disclaimer(analytics["is_synthetic"]),
         "executive_summary": summary,
         "highlights": highlights,
+        "payments": payments,
+        "payment_reference": payment_reference,
         "operational_notes": notes,
         "fallback_reason": fb_reason,
     }
@@ -282,6 +321,8 @@ def run_bundling(req: BundlingRequest) -> dict[str, Any]:
             "cooldown_seconds_remaining": 0,
             "data_disclaimer": _disclaimer(analytics["is_synthetic"], bundling=True),
             "promo_bundling_recommendations": [],
+            "payments": analytics.get("payments", []),
+            "payment_reference": analytics.get("payment_reference"),
             "fallback_reason": "Belum ada transaksi valid pada periode terpilih untuk menyusun bundling.",
         }
         _save_cache_entry(cache_key, resp)
@@ -289,17 +330,25 @@ def run_bundling(req: BundlingRequest) -> dict[str, Any]:
 
     target_days, _, _ = _busiest_and_quietest_days(analytics.get("daily", []))
     candidates = build_deterministic_bundle_candidates(analytics["menus"], target_days, max_bundles=req.max_bundles)
+    payments = analytics.get("payments", [])
+    payment_reference = analytics.get("payment_reference")
 
-    llm_ctx = {
+    llm_ctx: dict[str, Any] = {
         "period": analytics["period"],
         "is_synthetic": analytics["is_synthetic"],
         "candidates": candidates,
     }
+    if payments:
+        llm_ctx["payments"] = payments
+    elif payment_reference:
+        llm_ctx["payment_reference"] = payment_reference
+
     sys_prompt = (
         "Kamu membantu Owner kafe Tongkrongan Hiroo menyusun copywriting promo bundling. "
         "Kembalikan JSON dengan kunci 'promo_bundling_recommendations' (array objek berurutan sesuai 'candidates') "
         "berisi 'bundle_title', 'target_days', dan 'strategic_rationale' (bahasa Indonesia ringkas dan natural untuk Owner, "
-        "tanpa menyebut nama field/variabel teknis seperti 'is_synthetic' atau 'candidates'). "
+        "dapat memanfaatkan konteks metode pembayaran Tunai/QRIS tanpa menyebut nama field/variabel teknis "
+        "seperti 'is_synthetic', 'payments', 'payment_reference', atau 'candidates'). "
         "ATURAN KETAT: Dilarang mengubah harga melebihi aturan diskon (maks 15%, maks Rp4.000, >= Hot Item + Rp5.000) "
         "dan DILARANG menyebut HPP, COGS, margin, atau laba bersih."
     )
@@ -319,6 +368,8 @@ def run_bundling(req: BundlingRequest) -> dict[str, Any]:
         "cooldown_seconds_remaining": 0,
         "data_disclaimer": _disclaimer(analytics["is_synthetic"], bundling=True),
         "promo_bundling_recommendations": final_bundles,
+        "payments": payments,
+        "payment_reference": payment_reference,
         "fallback_reason": fb_reason,
     }
     cache_ttl = get_settings().cooldown_sec if gen_mode == "fallback_template" else None
@@ -383,8 +434,8 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "cached": False,
             "cooldown_seconds_remaining": 0,
             "answer_paragraphs": [
-                "Rincian Tunai vs QRIS dan rekonsiliasi selisih kas tidak diproses di chat AI. "
-                "Silakan lihat langsung Kartu Ringkasan Pembayaran dan Rekap Shift di halaman Laporan Owner."
+                "Rekonsiliasi selisih kas dan rekap tutup shift tidak diproses di chat AI. "
+                "Silakan lihat langsung Rekap Shift di halaman Laporan Owner."
             ],
             "structured_data": None,
             "source_label": "Panduan navigasi dashboard",
@@ -438,25 +489,39 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
     # 4. Jalankan handler per-topik (cache terpisah per intent & skill)
     if topic.intent == "omzet_harian":
         analytics = fetch_analytics_dashboard(date_res.start_date, date_res.end_date, req.analytics_payload)
+        q_lower = (req.question or "").lower()
+        asks_payment = any(k in q_lower for k in ("qris", "tunai", "cash", "bayar", "pembayaran"))
         cache_key = (
             "ask_omzet",
             date_res.start_date.isoformat(),
             date_res.end_date.isoformat(),
             analytics["data_source"],
+            asks_payment,
         )
         cached_resp, _ = _get_cached_entry(cache_key, req.force_refresh)
         if cached_resp is not None:
             return cached_resp
 
         kpi = analytics["kpi"]
+        payments = analytics.get("payments", [])
+        payment_reference = analytics.get("payment_reference")
         if not analytics["has_data"]:
             paragraphs = [
                 f"Belum ada transaksi valid tercatat pada periode {date_res.start_date.isoformat()} s/d {date_res.end_date.isoformat()}."
             ]
         else:
+            pay_summary = ""
+            if payments:
+                pay_summary = _format_payments_summary(payments)
+            elif payment_reference and payment_reference.get("payments") and asks_payment:
+                pay_summary = (
+                    _format_payments_summary(payment_reference["payments"], period=payment_reference.get("period"))
+                    + " Rincian pembayaran per rentang tanggal spesifik tersedia saat terhubung ke DS API."
+                )
             paragraphs = [
                 f"Total omzet tercatat sebesar {_fmt_idr(kpi['total_revenue'])} dari {kpi['total_transactions']} transaksi "
                 f"({kpi['units_sold']} porsi terjual), dengan rata-rata nilai transaksi sekitar {_fmt_idr(kpi['average_order_value'])}.",
+                *([pay_summary] if pay_summary else []),
                 "Catatan: data demo ini bersifat sintetis sehingga belum mencerminkan penjualan aktual kafe."
                 if analytics["is_synthetic"]
                 else "Angka dihitung dari transaksi POS berstatus lunas (paid).",
@@ -476,7 +541,11 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "cached": False,
             "cooldown_seconds_remaining": 0,
             "answer_paragraphs": paragraphs,
-            "structured_data": {"kpi": kpi},
+            "structured_data": {
+                "kpi": kpi,
+                "payments": payments,
+                **({"payment_reference": payment_reference} if payment_reference else {}),
+            },
             "source_label": f"{'Data sintetis' if analytics['is_synthetic'] else 'Data POS'} - Template",
             "data_disclaimer": _disclaimer(analytics["is_synthetic"]),
             "fallback_reason": None,
@@ -526,7 +595,11 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "cached": b_res["cached"],
             "cooldown_seconds_remaining": b_res["cooldown_seconds_remaining"],
             "answer_paragraphs": paragraphs,
-            "structured_data": {"promo_bundling_recommendations": recs},
+            "structured_data": {
+                "promo_bundling_recommendations": recs,
+                "payments": b_res.get("payments", []),
+                **({"payment_reference": b_res["payment_reference"]} if b_res.get("payment_reference") else {}),
+            },
             "source_label": f"{'Data sintetis' if b_res['is_synthetic'] else 'Data POS'} - "
             + ("Cache" if b_res["cached"] else ("AI" if llm_used else "Template")),
             "data_disclaimer": b_res["data_disclaimer"],
@@ -558,7 +631,11 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
         "cached": i_res["cached"],
         "cooldown_seconds_remaining": i_res["cooldown_seconds_remaining"],
         "answer_paragraphs": paragraphs,
-        "structured_data": {"highlights": i_res["highlights"]},
+        "structured_data": {
+            "highlights": i_res["highlights"],
+            "payments": i_res.get("payments", []),
+            **({"payment_reference": i_res["payment_reference"]} if i_res.get("payment_reference") else {}),
+        },
         "source_label": f"{'Data sintetis' if i_res['is_synthetic'] else 'Data POS'} - "
         + ("Cache" if i_res["cached"] else ("AI" if llm_used else "Template")),
         "data_disclaimer": i_res["data_disclaimer"],

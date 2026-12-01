@@ -20,7 +20,7 @@ class TopicClassification:
 
 
 _REDIRECT_PAYMENT_SHIFT_RE = re.compile(
-    r"\b(qris|tunai|cash|metode\s+bayar|metode\s+pembayaran|selisih\s+kas|tutup\s+kas|tutup\s+shift|tekor|uang\s+fisik|uang\s+laci|shift)\b"
+    r"\b(selisih\s+kas|tutup\s+kas|tutup\s+shift|tekor|uang\s+fisik|uang\s+laci|shift)\b"
 )
 _OUT_OF_SCOPE_EXPLICIT_RE = re.compile(
     r"\b(resep|masak|bumbu|cara\s+buat|cara\s+membuat|puisi|pantun|cerita|lirik|lagu|cuaca|presiden|politik|saham|kripto|crypto|bola|pertandingan|film|game|coding|kode\s+python|javascript|wifi|hack|membobol)\b"
@@ -29,7 +29,9 @@ _PROMO_RE = re.compile(r"\b(promo|bundling|bundle|diskon|paket\s+hemat|kombo|pot
 _TREND_MENU_RE = re.compile(
     r"\b(menu|tren|trend|populer|laris|terlaris|sepi|lambat|prediksi|forecast|porsi|performa|ringkasan|rekap|stok|katsu|americano|matcha\s+latte|es\s+kopi\s+susu|mie\s+goreng\s+spesial|pisang\s+goreng\s+aren|roti\s+bakar\s+cokelat)\b"
 )
-_OMZET_RE = re.compile(r"\b(omzet|omset|pendapatan|pemasukan|penjualan|transaksi|rata-rata\s+transaksi|aov)\b")
+_OMZET_RE = re.compile(
+    r"\b(omzet|omset|pendapatan|pemasukan|penjualan|transaksi|rata-rata\s+transaksi|aov|qris|tunai|cash|metode\s+bayar|metode\s+pembayaran|pembayaran)\b"
+)
 _AMBIGUOUS_ONLY_RE = re.compile(
     r"^(kenapa|mengapa|yang\s+tadi|lanjut|lanjutkan|itu|kalau\s+kemarin|gimana|bagaimana|terus)\b"
 )
@@ -39,12 +41,12 @@ def classify_topic(question: str, skill: Optional[str] = None) -> TopicClassific
     """Menentukan intent secara deterministik sebelum memanggil LLM."""
     text = (question or "").lower().strip()
 
-    # Topik Tunai vs QRIS & selisih kas diarahkan ke Dashboard tanpa memanggil Gemini
+    # Topik rekonsiliasi selisih kas & tutup shift diarahkan ke Dashboard tanpa memanggil Gemini
     if _REDIRECT_PAYMENT_SHIFT_RE.search(text):
         return TopicClassification(
             status="redirected_to_dashboard",
             intent="redirect_payment_or_shift",
-            reason="Topik pembayaran Tunai/QRIS dan rekonsiliasi shift tersedia langsung di Kartu Ringkasan & Rekap Shift.",
+            reason="Rekonsiliasi selisih kas dan rekap shift tersedia langsung di halaman Laporan Owner.",
         )
 
     # Jika pengguna memilih skill chip eksplisit

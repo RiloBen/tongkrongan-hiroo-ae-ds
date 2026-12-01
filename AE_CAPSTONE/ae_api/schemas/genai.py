@@ -39,6 +39,18 @@ class ForecastTopItem(BaseModel):
     predicted_units: float
 
 
+class PaymentMethodItem(BaseModel):
+    method: str
+    revenue: float
+    transactions: int
+    data_source: str = "synthetic_csv"
+
+
+class PaymentReferenceSummary(BaseModel):
+    period: Optional[PeriodRange] = None
+    payments: list[PaymentMethodItem] = Field(default_factory=list)
+
+
 class InsightsHighlights(BaseModel):
     top_menus: list[MenuMetricItem] = Field(default_factory=list)
     slow_menus: list[MenuMetricItem] = Field(default_factory=list)
@@ -58,6 +70,8 @@ class InsightsResponse(BaseModel):
     data_disclaimer: str
     executive_summary: str
     highlights: InsightsHighlights
+    payments: list[PaymentMethodItem] = Field(default_factory=list)
+    payment_reference: Optional[PaymentReferenceSummary] = None
     operational_notes: list[str] = Field(default_factory=list)
     fallback_reason: Optional[str] = None
 
@@ -104,6 +118,8 @@ class BundlingResponse(BaseModel):
     cooldown_seconds_remaining: int = 0
     data_disclaimer: str
     promo_bundling_recommendations: list[BundleRecommendation] = Field(default_factory=list)
+    payments: list[PaymentMethodItem] = Field(default_factory=list)
+    payment_reference: Optional[PaymentReferenceSummary] = None
     fallback_reason: Optional[str] = None
 
 
