@@ -16,7 +16,8 @@ def test_health_public():
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert "model_loaded" in body
+    assert body["model_loaded"] is True
+    assert body["model_mode"] == "json_artifact"
     assert "llm_configured" in body
 
 
@@ -32,6 +33,8 @@ def test_forecast_valid_and_contract(monkeypatch):
     assert resp.status_code == 200
     data = resp.json()
     assert validate_forecast_payload(data) == []
+    assert data["model_meta"]["model_version"] == "v1.0-rf"
+    assert data["model_meta"]["model_name"] == "Random Forest (n=200, depth=4)"
     assert len(data["menu_forecasts"]) == 13
 
 

@@ -32,19 +32,22 @@ Mengacu pada [PRD_AE.md](../PRD_AE.md):
 ---
 
 ## 4. Preprocessing & Perbandingan Model Prediksi ML (`AE-1`)
-*(Bagian ini diisi final oleh AE-1 setelah pelatihan model pada `DS_CAPSTONE/outputs/demo/menu_daily_reference.csv` + `events.csv` selesai).*
+*(Pelatihan dijalankan melalui [train_forecast.py](training/train_forecast.py) dan [01_forecast_eda_modeling.ipynb](training/01_forecast_eda_modeling.ipynb) pada `DS_CAPSTONE/outputs/demo/menu_daily_reference.csv` + `events.csv` dengan split kronologis 80/20).*
 
 - **Tahapan Preprocessing Wajib:**
-  1. Parsing `date` berurut secara kronologis per `menu_id`.
-  2. Pembuatan fitur historis (`lag_1`, `lag_7`, `lag_14`, `rolling_mean_7`, `rolling_mean_14`) dengan `shift(1)` agar bebas *data leakage* (tidak memakai `revenue` hari target).
-  3. Penanganan `is_live_music = null` (pada mode DB aktual/demo DB) sebagai nilai tidak diketahui tanpa mengubahnya menjadi `0`.
-  4. Pemisahan data latih/uji kronologis (*time-based split*).
+  1. Parsing `date` berurut secara kronologis per `menu_id` (menyaring menu aktif `is_active == 1`).
+  2. Pembuatan fitur historis (`lag_1`, `lag_7`, `lag_14`, `rolling_mean_7`, `rolling_mean_14`, `rolling_std_7`) dengan `shift(1)` agar bebas *data leakage* (tidak memakai `revenue` hari target), ditambah fitur kalender (`day_of_week`, `is_weekend`, `day_of_month`).
+  3. Penanganan `is_live_music = null` (pada mode DB aktual/demo DB) sebagai kategori eksplisit (`-1`) tanpa mengubahnya menjadi `0`.
+  4. Pemisahan data latih/uji kronologis (*time-based split*, bukan acak).
 
 | Model / Konfigurasi | MAE (Porsi) | RMSE (Porsi) | WAPE (%) | Catatan |
 |---|---:|---:|---:|---|
-| Baseline (*7-day Moving Average*) | *TBD (AE-1)* | *TBD* | *TBD* | Pembanding sederhana |
-| Model 1 (mis. *Ridge Regression*) | *TBD (AE-1)* | *TBD* | *TBD* | Ringan & ramah kuota Vercel |
-| Model 2 (mis. *Random Forest*) | *TBD (AE-1)* | *TBD* | *TBD* | Evaluasi non-linear |
+| Baseline (*7-Day Moving Average*) | `2.2188` | `2.8477` | `42.93%` | Patokan rata-rata 7 hari terakhir |
+| *Ridge Regression* (`alpha=50.0`) | `2.0287` | `2.6079` | `39.26%` | Model linear ter-tuning L2 |
+| *XGBoost* (`n=100, depth=3, lr=0.03`) | `2.0347` | `2.6188` | `39.37%` | *Gradient boosted trees* |
+| ***Random Forest* (`n=200, depth=4`) — Terpilih** | **`1.9944`** | **`2.5834`** | **`38.59%`** | **WAPE, MAE, & RMSE terbaik** |
+
+- **Alasan Pemilihan Model Terbaik:** **Random Forest (`n=200, depth=4`, versi `v1.0-rf`)** menghasilkan error terendah pada ketiga metrik evaluasi (unggul `4.34` poin persen WAPE dibanding *baseline*). Artefak model disimpan di `models/best_forecast_model.joblib`, sementara keluaran prediksi 14 hari ke depan diekspor ke `models/forecast_latest.json` agar *serving* di Vercel tetap ringan tanpa menyertakan library training berat.
 
 ---
 
@@ -54,7 +57,7 @@ Mengacu pada [PRD_AE.md](../PRD_AE.md):
 - Diskon bundling maksimal **`15%`** dari harga normal dan maksimal **`Rp4.000`** per paket.
 - Batas bawah harga paket: **`promo_price_idr >= harga_hot_item_idr + Rp5.000`**.
 - Seluruh kalkulasi harga dilakukan secara deterministik di Python (`bundling_guardrail.py`) dan teks bebas kata terlarang (`HPP`, `COGS`, `margin`, `laba bersih`).
-- Topik *Tunai vs QRIS* dan *selisih kas* tidak diproses oleh LLM; sistem mengarahkan Owner langsung ke Kartu Ringkasan / Rekap Shift di halaman Laporan.
+- Pertanyaan mengenai *Tunai vs QRIS* dilayani dengan data `payments` / `payment_reference` dari DS, sedangkan topik *selisih kas* dan *tutup shift* diarahkan langsung ke Rekap Shift di halaman Laporan Owner (`redirected_to_dashboard`, tanpa memanggil Gemini).
 
 ### 5.2 Uji Penolakan Pertanyaan di Luar Konteks (*Out-of-Context Guardrail*)
 Endpoint `POST /ai/ask` menolak pertanyaan di luar operasional laporan Hiroo secara deterministik **sebelum memanggil Gemini** (`llm_called = false`, `status = "rejected_out_of_scope"`):

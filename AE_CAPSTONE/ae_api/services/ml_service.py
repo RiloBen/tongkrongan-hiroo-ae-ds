@@ -9,6 +9,7 @@ from fastapi import HTTPException
 from ae_api.core.config import AE_ROOT, get_settings
 
 _MODEL_STATE: dict[str, Any] = {
+    "initialized": False,
     "loaded": False,
     "mode": "contract_stub",
     "artifact": None,
@@ -35,10 +36,22 @@ def startup_load_model() -> dict[str, Any]:
         _MODEL_STATE["loaded"] = False
         _MODEL_STATE["mode"] = "contract_stub"
         _MODEL_STATE["artifact"] = None
-    return get_model_status()
+
+    _MODEL_STATE["initialized"] = True
+    return {
+        "model_loaded": bool(_MODEL_STATE["loaded"]),
+        "model_mode": _MODEL_STATE["mode"],
+    }
+
+
+def _ensure_model_loaded() -> None:
+    """Memuat artefak model secara otomatis jika belum diinisialisasi oleh lifespan."""
+    if not _MODEL_STATE["initialized"]:
+        startup_load_model()
 
 
 def get_model_status() -> dict[str, Any]:
+    _ensure_model_loaded()
     return {
         "model_loaded": bool(_MODEL_STATE["loaded"]),
         "model_mode": _MODEL_STATE["mode"],
@@ -75,6 +88,7 @@ def get_forecast(horizon_days: int = 7, menu_id: Optional[int] = None) -> dict[s
         if isinstance(menu_id, bool) or not isinstance(menu_id, int) or menu_id <= 0:
             raise HTTPException(status_code=422, detail="'menu_id' harus integer positif dan bukan boolean.")
 
+    _ensure_model_loaded()
     artifact = _MODEL_STATE.get("artifact")
     if isinstance(artifact, dict) and callable(artifact.get("predict_contract")):
         return artifact["predict_contract"](horizon_days=horizon_days, menu_id=menu_id)
