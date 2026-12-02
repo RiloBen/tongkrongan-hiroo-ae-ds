@@ -9,7 +9,7 @@ Layanan kecerdasan buatan (Predictive AI & Generative AI) untuk **Sistem Manajem
 ## 1. Permasalahan yang Diselesaikan
 Pada jam ramai (khususnya malam akhir pekan dengan *live music*), pencatatan manual rentan tertinggal dan Owner kesulitan memantau tren penjualan tanpa merekap tabel secara manual. Modul **AI Engineering (`AE_CAPSTONE`)** membantu Owner melalui:
 1. **Predictive AI (`AE-1`):** Memperkirakan kebutuhan porsi per menu untuk `1–14` hari ke depan guna membantu persiapan stok.
-2. **Generative AI (`AE-2`):** Menyediakan asisten tanya-jawab *single-turn* (`/ai/ask`), ringkasan tren (`/ai/insights`), dan rekomendasi paket promo *bundling* (`/ai/bundling`) berbasis **Google Gemini API** dengan *guardrail* angka, aturan diskon ketat, *caching*, *cooldown*, dan *fallback template* otomatis.
+2. **Generative AI (`AE-2`):** Menyediakan asisten tanya-jawab *single-turn* stateless (`/ai/ask`), ringkasan tren (`/ai/insights`), dan rekomendasi paket promo *bundling* (`/ai/bundling`) berbasis **Google Gemini API** dengan *guardrail* angka, aturan diskon ketat, dan *fallback template* otomatis.
 
 ---
 
