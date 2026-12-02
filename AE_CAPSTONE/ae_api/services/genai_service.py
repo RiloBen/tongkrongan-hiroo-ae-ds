@@ -1,7 +1,5 @@
-"""Orkestrator fitur Generative AI (/ai/insights, /ai/bundling, /ai/ask) dengan cache, cooldown, & fallback."""
-import copy
+"""Orkestrator fitur Generative AI stateless (/ai/insights, /ai/bundling, /ai/ask) dengan guardrail & fallback."""
 import json
-import time
 from datetime import date, datetime
 from typing import Any, Optional
 from zoneinfo import ZoneInfo
@@ -21,12 +19,6 @@ from ae_api.services.llm_client import generate_structured_json
 from ae_api.services.topic_guardrail import classify_topic
 
 WIB_TZ = ZoneInfo("Asia/Jakarta")
-_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
-
-
-def clear_cache() -> None:
-    """Membersihkan cache in-memory (berguna untuk isolasi unit test)."""
-    _CACHE.clear()
 
 
 def _now_iso() -> str:
@@ -79,43 +71,6 @@ def _busiest_and_quietest_days(daily_rows: list[dict[str, Any]]) -> tuple[list[s
     quietest = avgs[-1][0]
     target_days = [quietest, busiest] if quietest != busiest else [busiest]
     return target_days, f"{busiest} (rata-rata {avgs[0][1]:.1f} porsi/hari)", f"{quietest} (rata-rata {avgs[-1][1]:.1f} porsi/hari)"
-
-
-def _get_cached_entry(cache_key: tuple[Any, ...], force_refresh: bool) -> tuple[Optional[dict[str, Any]], int]:
-    settings = get_settings()
-    entry = _CACHE.get(cache_key)
-    if not entry:
-        return None, 0
-
-    elapsed = time.monotonic() - entry["ts"]
-    ttl_sec = entry["ttl_sec"] if entry.get("ttl_sec") is not None else settings.cache_ttl_sec
-    if elapsed > ttl_sec:
-        _CACHE.pop(cache_key, None)
-        return None, 0
-
-    cooldown_remaining = max(0, settings.cooldown_sec - int(elapsed))
-    if not force_refresh or cooldown_remaining > 0:
-        payload = copy.deepcopy(entry["payload"])
-        payload["cached"] = True
-        payload["cooldown_seconds_remaining"] = cooldown_remaining
-        return payload, cooldown_remaining
-
-    return None, 0
-
-
-def _save_cache_entry(
-    cache_key: tuple[Any, ...],
-    payload: dict[str, Any],
-    ttl_sec: Optional[int] = None,
-) -> None:
-    if ttl_sec is not None and ttl_sec <= 0:
-        _CACHE.pop(cache_key, None)
-        return
-    _CACHE[cache_key] = {
-        "ts": time.monotonic(),
-        "ttl_sec": ttl_sec,
-        "payload": copy.deepcopy(payload),
-    }
 
 
 def _build_insights_highlights(analytics: dict[str, Any], forecast_payload: dict[str, Any]) -> dict[str, Any]:
@@ -191,22 +146,10 @@ def _fallback_insights_text(analytics: dict[str, Any], highlights: dict[str, Any
 def run_insights(req: InsightsRequest) -> dict[str, Any]:
     analytics = fetch_analytics_dashboard(req.start_date, req.end_date, req.analytics_payload)
     forecast = ml_service.get_forecast(horizon_days=7)
-    model_ver = forecast["model_meta"]["model_version"]
-    cache_key = (
-        "insights",
-        req.start_date.isoformat(),
-        req.end_date.isoformat(),
-        analytics["data_source"],
-        model_ver,
-    )
-
-    cached_resp, _ = _get_cached_entry(cache_key, req.force_refresh)
-    if cached_resp is not None:
-        return cached_resp
 
     highlights = _build_insights_highlights(analytics, forecast)
     if not analytics["has_data"]:
-        resp = {
+        return {
             "contract_version": "1.0",
             "generated_at": _now_iso(),
             "period": analytics["period"],
@@ -214,8 +157,6 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
             "is_synthetic": analytics["is_synthetic"],
             "has_data": False,
             "generation_mode": "no_data",
-            "cached": False,
-            "cooldown_seconds_remaining": 0,
             "data_disclaimer": _disclaimer(analytics["is_synthetic"]),
             "executive_summary": f"Belum ada transaksi valid pada periode {req.start_date.isoformat()} s/d {req.end_date.isoformat()}.",
             "highlights": highlights,
@@ -224,13 +165,12 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
             "operational_notes": ["Pastikan periode tanggal memiliki transaksi berstatus paid sebelum membuat analisis."],
             "fallback_reason": None,
         }
-        _save_cache_entry(cache_key, resp)
-        return resp
 
     _, busiest_desc, quietest_desc = _busiest_and_quietest_days(analytics.get("daily", []))
     fb_summary, fb_notes = _fallback_insights_text(analytics, highlights, busiest_desc, quietest_desc)
     payments = analytics.get("payments", [])
     payment_reference = analytics.get("payment_reference")
+    focus_text = (req.question_focus or "").strip()
 
     llm_ctx: dict[str, Any] = {
         "period": analytics["period"],
@@ -240,6 +180,8 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
         "quietest_day": quietest_desc,
         "highlights": highlights,
     }
+    if focus_text:
+        llm_ctx["owner_question"] = focus_text
     if payments:
         llm_ctx["payments"] = payments
     elif payment_reference:
@@ -248,10 +190,11 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
     sys_prompt = (
         "Kamu adalah asisten analitik bisnis untuk Owner kafe Tongkrongan Hiroo. "
         "Buat JSON dengan kunci 'executive_summary' (string 2-3 kalimat) dan 'operational_notes' (array 2-3 string singkat). "
+        "Jika 'owner_question' tersedia pada input JSON, fokuskan jawaban untuk menjawab pertanyaan tersebut secara langsung dan ringkas. "
         "ATURAN KETAT: (1) Gunakan hanya angka persis dari input JSON (termasuk kpi, highlights, dan payments/payment_reference cash vs qris beserta periode cakupannya), dilarang mengarang angka. "
         "(2) Dilarang menyebut HPP, COGS, margin, atau laba bersih. "
         "(3) Jika is_synthetic=true, sampaikan secara natural bahwa data tersebut masih berupa data simulasi demo "
-        "(dilarang menyebut nama field/variabel teknis seperti 'is_synthetic', 'payments', atau 'payment_reference' dalam teks)."
+        "(dilarang menyebut nama field/variabel teknis seperti 'is_synthetic', 'payments', 'payment_reference', atau 'owner_question' dalam teks)."
     )
     llm_out, err_reason = generate_structured_json(sys_prompt, json.dumps(llm_ctx, ensure_ascii=False))
 
@@ -273,7 +216,7 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
         gen_mode = "fallback_template"
         fb_reason = err_reason
 
-    resp = {
+    return {
         "contract_version": "1.0",
         "generated_at": _now_iso(),
         "period": analytics["period"],
@@ -281,8 +224,6 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
         "is_synthetic": analytics["is_synthetic"],
         "has_data": True,
         "generation_mode": gen_mode,
-        "cached": False,
-        "cooldown_seconds_remaining": 0,
         "data_disclaimer": _disclaimer(analytics["is_synthetic"]),
         "executive_summary": summary,
         "highlights": highlights,
@@ -291,53 +232,38 @@ def run_insights(req: InsightsRequest) -> dict[str, Any]:
         "operational_notes": notes,
         "fallback_reason": fb_reason,
     }
-    cache_ttl = get_settings().cooldown_sec if gen_mode == "fallback_template" else None
-    _save_cache_entry(cache_key, resp, ttl_sec=cache_ttl)
-    return resp
 
 
 def run_bundling(req: BundlingRequest) -> dict[str, Any]:
     analytics = fetch_analytics_dashboard(req.start_date, req.end_date, req.analytics_payload)
-    cache_key = (
-        "bundling",
-        req.start_date.isoformat(),
-        req.end_date.isoformat(),
-        analytics["data_source"],
-        req.max_bundles,
-    )
-
-    cached_resp, _ = _get_cached_entry(cache_key, req.force_refresh)
-    if cached_resp is not None:
-        return cached_resp
 
     if not analytics["has_data"]:
-        resp = {
+        return {
             "contract_version": "1.0",
             "generated_at": _now_iso(),
             "data_source": analytics["data_source"],
             "is_synthetic": analytics["is_synthetic"],
             "generation_mode": "no_data",
-            "cached": False,
-            "cooldown_seconds_remaining": 0,
             "data_disclaimer": _disclaimer(analytics["is_synthetic"], bundling=True),
             "promo_bundling_recommendations": [],
             "payments": analytics.get("payments", []),
             "payment_reference": analytics.get("payment_reference"),
             "fallback_reason": "Belum ada transaksi valid pada periode terpilih untuk menyusun bundling.",
         }
-        _save_cache_entry(cache_key, resp)
-        return resp
 
     target_days, _, _ = _busiest_and_quietest_days(analytics.get("daily", []))
     candidates = build_deterministic_bundle_candidates(analytics["menus"], target_days, max_bundles=req.max_bundles)
     payments = analytics.get("payments", [])
     payment_reference = analytics.get("payment_reference")
+    focus_text = (req.question_focus or "").strip()
 
     llm_ctx: dict[str, Any] = {
         "period": analytics["period"],
         "is_synthetic": analytics["is_synthetic"],
         "candidates": candidates,
     }
+    if focus_text:
+        llm_ctx["owner_question"] = focus_text
     if payments:
         llm_ctx["payments"] = payments
     elif payment_reference:
@@ -347,8 +273,8 @@ def run_bundling(req: BundlingRequest) -> dict[str, Any]:
         "Kamu membantu Owner kafe Tongkrongan Hiroo menyusun copywriting promo bundling. "
         "Kembalikan JSON dengan kunci 'promo_bundling_recommendations' (array objek berurutan sesuai 'candidates') "
         "berisi 'bundle_title', 'target_days', dan 'strategic_rationale' (bahasa Indonesia ringkas dan natural untuk Owner, "
-        "dapat memanfaatkan konteks metode pembayaran Tunai/QRIS tanpa menyebut nama field/variabel teknis "
-        "seperti 'is_synthetic', 'payments', 'payment_reference', atau 'candidates'). "
+        "sesuaikan penekanan narasi dengan 'owner_question' bila tersedia dan manfaatkan konteks metode pembayaran Tunai/QRIS tanpa menyebut nama field/variabel teknis "
+        "seperti 'is_synthetic', 'payments', 'payment_reference', 'owner_question', atau 'candidates'). "
         "ATURAN KETAT: Dilarang mengubah harga melebihi aturan diskon (maks 15%, maks Rp4.000, >= Hot Item + Rp5.000) "
         "dan DILARANG menyebut HPP, COGS, margin, atau laba bersih."
     )
@@ -358,27 +284,22 @@ def run_bundling(req: BundlingRequest) -> dict[str, Any]:
     gen_mode = "llm_gemini" if llm_used else "fallback_template"
     fb_reason = None if llm_used else (err_reason or "Menampilkan rekomendasi bundling deterministik berbasis aturan guardrail.")
 
-    resp = {
+    return {
         "contract_version": "1.0",
         "generated_at": _now_iso(),
         "data_source": analytics["data_source"],
         "is_synthetic": analytics["is_synthetic"],
         "generation_mode": gen_mode,
-        "cached": False,
-        "cooldown_seconds_remaining": 0,
         "data_disclaimer": _disclaimer(analytics["is_synthetic"], bundling=True),
         "promo_bundling_recommendations": final_bundles,
         "payments": payments,
         "payment_reference": payment_reference,
         "fallback_reason": fb_reason,
     }
-    cache_ttl = get_settings().cooldown_sec if gen_mode == "fallback_template" else None
-    _save_cache_entry(cache_key, resp, ttl_sec=cache_ttl)
-    return resp
 
 
 def run_ask(req: AskRequest) -> dict[str, Any]:
-    """Menangani endpoint single-turn chat /ai/ask sesuai Opsi A Terkurasi."""
+    """Menangani endpoint single-turn chat /ai/ask secara stateless dengan guardrail topik."""
     settings = get_settings()
     ref_date = get_reference_date()
     is_synth_default = settings.runtime_mode.startswith("synthetic") or settings.runtime_mode == "demo_csv"
@@ -405,8 +326,6 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "has_data": False,
             "llm_called": False,
             "generation_mode": "validation_error",
-            "cached": False,
-            "cooldown_seconds_remaining": 0,
             "answer_paragraphs": [
                 date_preview.error_message or "Tanggal kalender pada pertanyaan tidak valid."
             ],
@@ -431,8 +350,6 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "has_data": True,
             "llm_called": False,
             "generation_mode": "deterministic_redirect",
-            "cached": False,
-            "cooldown_seconds_remaining": 0,
             "answer_paragraphs": [
                 "Rekonsiliasi selisih kas dan rekap tutup shift tidak diproses di chat AI. "
                 "Silakan lihat langsung Rekap Shift di halaman Laporan Owner."
@@ -467,8 +384,6 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "has_data": False,
             "llm_called": False,
             "generation_mode": "topic_guardrail",
-            "cached": False,
-            "cooldown_seconds_remaining": 0,
             "answer_paragraphs": [msg],
             "structured_data": None,
             "source_label": "Aturan topik laporan Hiroo",
@@ -486,21 +401,11 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
     )
     assert date_res.start_date is not None and date_res.end_date is not None
 
-    # 4. Jalankan handler per-topik (cache terpisah per intent & skill)
+    # 4. Jalankan handler per-topik secara stateless
     if topic.intent == "omzet_harian":
         analytics = fetch_analytics_dashboard(date_res.start_date, date_res.end_date, req.analytics_payload)
         q_lower = (req.question or "").lower()
         asks_payment = any(k in q_lower for k in ("qris", "tunai", "cash", "bayar", "pembayaran"))
-        cache_key = (
-            "ask_omzet",
-            date_res.start_date.isoformat(),
-            date_res.end_date.isoformat(),
-            analytics["data_source"],
-            asks_payment,
-        )
-        cached_resp, _ = _get_cached_entry(cache_key, req.force_refresh)
-        if cached_resp is not None:
-            return cached_resp
 
         kpi = analytics["kpi"]
         payments = analytics.get("payments", [])
@@ -526,7 +431,7 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
                 if analytics["is_synthetic"]
                 else "Angka dihitung dari transaksi POS berstatus lunas (paid).",
             ]
-        resp = {
+        return {
             "contract_version": "1.0",
             "generated_at": _now_iso(),
             "status": "answered",
@@ -538,8 +443,6 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "has_data": analytics["has_data"],
             "llm_called": False,
             "generation_mode": "deterministic_data",
-            "cached": False,
-            "cooldown_seconds_remaining": 0,
             "answer_paragraphs": paragraphs,
             "structured_data": {
                 "kpi": kpi,
@@ -550,15 +453,15 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "data_disclaimer": _disclaimer(analytics["is_synthetic"]),
             "fallback_reason": None,
         }
-        _save_cache_entry(cache_key, resp)
-        return resp
+
+    focus_text = (req.question or "").strip() or None
 
     if topic.intent == "saran_promo":
         b_req = BundlingRequest(
             start_date=date_res.start_date,
             end_date=date_res.end_date,
             max_bundles=2,
-            force_refresh=req.force_refresh,
+            question_focus=focus_text,
             analytics_payload=req.analytics_payload,
         )
         b_res = run_bundling(b_req)
@@ -592,8 +495,6 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             "has_data": bool(recs),
             "llm_called": llm_used,
             "generation_mode": b_res["generation_mode"],
-            "cached": b_res["cached"],
-            "cooldown_seconds_remaining": b_res["cooldown_seconds_remaining"],
             "answer_paragraphs": paragraphs,
             "structured_data": {
                 "promo_bundling_recommendations": recs,
@@ -601,7 +502,7 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
                 **({"payment_reference": b_res["payment_reference"]} if b_res.get("payment_reference") else {}),
             },
             "source_label": f"{'Data sintetis' if b_res['is_synthetic'] else 'Data POS'} - "
-            + ("Cache" if b_res["cached"] else ("AI" if llm_used else "Template")),
+            + ("AI" if llm_used else "Template"),
             "data_disclaimer": b_res["data_disclaimer"],
             "fallback_reason": b_res["fallback_reason"],
         }
@@ -610,7 +511,7 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
     i_req = InsightsRequest(
         start_date=date_res.start_date,
         end_date=date_res.end_date,
-        force_refresh=req.force_refresh,
+        question_focus=focus_text,
         analytics_payload=req.analytics_payload,
     )
     i_res = run_insights(i_req)
@@ -628,8 +529,6 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
         "has_data": i_res["has_data"],
         "llm_called": llm_used,
         "generation_mode": i_res["generation_mode"],
-        "cached": i_res["cached"],
-        "cooldown_seconds_remaining": i_res["cooldown_seconds_remaining"],
         "answer_paragraphs": paragraphs,
         "structured_data": {
             "highlights": i_res["highlights"],
@@ -637,7 +536,7 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
             **({"payment_reference": i_res["payment_reference"]} if i_res.get("payment_reference") else {}),
         },
         "source_label": f"{'Data sintetis' if i_res['is_synthetic'] else 'Data POS'} - "
-        + ("Cache" if i_res["cached"] else ("AI" if llm_used else "Template")),
+        + ("AI" if llm_used else "Template"),
         "data_disclaimer": i_res["data_disclaimer"],
         "fallback_reason": i_res["fallback_reason"],
     }

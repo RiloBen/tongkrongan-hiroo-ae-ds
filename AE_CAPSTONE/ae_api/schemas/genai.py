@@ -17,7 +17,7 @@ class PeriodRange(BaseModel):
 class InsightsRequest(BaseModel):
     start_date: date
     end_date: date
-    force_refresh: bool = False
+    question_focus: Optional[str] = Field(default=None, max_length=300)
     analytics_payload: Optional[dict[str, Any]] = None
 
     @model_validator(mode="after")
@@ -65,8 +65,6 @@ class InsightsResponse(BaseModel):
     is_synthetic: bool
     has_data: bool
     generation_mode: str
-    cached: bool = False
-    cooldown_seconds_remaining: int = 0
     data_disclaimer: str
     executive_summary: str
     highlights: InsightsHighlights
@@ -80,7 +78,7 @@ class BundlingRequest(BaseModel):
     start_date: date
     end_date: date
     max_bundles: int = Field(default=2, ge=1, le=3)
-    force_refresh: bool = False
+    question_focus: Optional[str] = Field(default=None, max_length=300)
     analytics_payload: Optional[dict[str, Any]] = None
 
     @model_validator(mode="after")
@@ -114,8 +112,6 @@ class BundlingResponse(BaseModel):
     data_source: str
     is_synthetic: bool
     generation_mode: str
-    cached: bool = False
-    cooldown_seconds_remaining: int = 0
     data_disclaimer: str
     promo_bundling_recommendations: list[BundleRecommendation] = Field(default_factory=list)
     payments: list[PaymentMethodItem] = Field(default_factory=list)
@@ -128,7 +124,6 @@ class AskRequest(BaseModel):
     skill: Optional[Literal["ringkasan_tren", "saran_promo"]] = None
     start_date: Optional[date] = None
     end_date: Optional[date] = None
-    force_refresh: bool = False
     analytics_payload: Optional[dict[str, Any]] = None
 
     @model_validator(mode="after")
@@ -160,8 +155,6 @@ class AskResponse(BaseModel):
     has_data: bool
     llm_called: bool
     generation_mode: str
-    cached: bool = False
-    cooldown_seconds_remaining: int = 0
     answer_paragraphs: list[str]
     structured_data: Optional[dict[str, Any]] = None
     source_label: str
