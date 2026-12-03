@@ -56,7 +56,7 @@ def get_settings() -> Settings:
         runtime_mode=os.getenv("AE_RUNTIME_MODE", "demo_csv").strip().lower(),
         gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
-        gemini_timeout_sec=min(float(os.getenv("GEMINI_TIMEOUT_SEC", "6.0")), 8.0),
+        gemini_timeout_sec=float((os.getenv("GEMINI_TIMEOUT_SEC") or "").strip() or "6.0"),
         ds_api_url=os.getenv("DS_API_URL", "").strip().rstrip("/"),
         ds_api_key=os.getenv("DS_API_KEY", "").strip(),
         demo_dir=_resolve_existing_dir("AE_DEMO_DIR", [ds_outputs_sibling, local_snapshot]),
