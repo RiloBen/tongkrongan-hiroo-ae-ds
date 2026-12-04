@@ -14,7 +14,11 @@ from ae_api.services.bundling_guardrail import (
     sanitize_forbidden_text,
 )
 from ae_api.services.date_parser import resolve_period_from_question
-from ae_api.services.ds_client import fetch_analytics_dashboard, get_reference_date
+from ae_api.services.ds_client import (
+    ServiceUnavailableError,
+    fetch_analytics_dashboard,
+    get_reference_date,
+)
 from ae_api.services.llm_client import generate_structured_json
 from ae_api.services.topic_guardrail import classify_topic
 
@@ -145,7 +149,12 @@ def _fallback_insights_text(analytics: dict[str, Any], highlights: dict[str, Any
 
 def run_insights(req: InsightsRequest) -> dict[str, Any]:
     analytics = fetch_analytics_dashboard(req.start_date, req.end_date, req.analytics_payload)
-    forecast = ml_service.get_forecast(horizon_days=7)
+    try:
+        forecast = ml_service.get_forecast(horizon_days=7)
+    except ServiceUnavailableError:
+        if req.analytics_payload is None:
+            raise
+        forecast = {"menu_forecasts": []}
 
     highlights = _build_insights_highlights(analytics, forecast)
     if not analytics["has_data"]:

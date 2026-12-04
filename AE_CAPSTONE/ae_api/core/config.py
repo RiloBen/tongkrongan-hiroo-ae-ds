@@ -59,8 +59,8 @@ def get_settings() -> Settings:
         gemini_timeout_sec=float((os.getenv("GEMINI_TIMEOUT_SEC") or "").strip() or "6.0"),
         ds_api_url=os.getenv("DS_API_URL", "").strip().rstrip("/"),
         ds_api_key=os.getenv("DS_API_KEY", "").strip(),
-        demo_dir=_resolve_existing_dir("AE_DEMO_DIR", [ds_outputs_sibling, local_snapshot]),
-        catalog_csv=_resolve_file("AE_CATALOG_CSV", [ds_catalog_sibling, local_snapshot / "menus.csv"]),
-        model_path=_resolve_file("AE_MODEL_PATH", [AE_ROOT / "models" / "sales_forecaster.joblib"]),
+        demo_dir=_resolve_existing_dir("AE_DEMO_DIR", [local_snapshot, ds_outputs_sibling]),
+        catalog_csv=_resolve_file("AE_CATALOG_CSV", [local_snapshot / "menus.csv", ds_catalog_sibling]),
+        model_path=_resolve_file("AE_MODEL_PATH", [AE_ROOT / "models" / "best_forecast_model.joblib"]),
         contract_stub_path=AE_ROOT / "contracts" / "sample_forecast_output.json",
     )

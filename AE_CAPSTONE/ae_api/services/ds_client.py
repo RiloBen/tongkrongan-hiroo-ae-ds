@@ -1,7 +1,7 @@
 """Konektor sumber data DS (analytics_payload body, DS FastAPI, atau demo CSV snapshot)."""
 import csv
 import json
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Optional
 from zoneinfo import ZoneInfo
@@ -301,3 +301,41 @@ def fetch_analytics_dashboard(
         )
 
     return _load_demo_csv_dashboard(start_date, end_date, settings.demo_dir, catalog)
+
+
+def fetch_menu_daily_history(end_date: date, lookback_days: int = 28) -> dict[str, Any]:
+    """Mengambil historis harian per menu dari DS API untuk inferensi .joblib mode production."""
+    settings = get_settings()
+    if settings.runtime_mode == "demo_csv":
+        raise ServiceUnavailableError("fetch_menu_daily_history hanya dipakai pada mode production (non-demo_csv).")
+    if not settings.ds_api_url:
+        raise ServiceUnavailableError(
+            f"AE_RUNTIME_MODE='{settings.runtime_mode}' memerlukan DS_API_URL untuk inferensi .joblib."
+        )
+    if not settings.ds_api_key:
+        raise ServiceUnavailableError("DS_API_KEY belum dikonfigurasi untuk memanggil DS_API_URL.")
+
+    start_date = end_date - timedelta(days=max(1, lookback_days) - 1)
+    try:
+        resp = httpx.get(
+            f"{settings.ds_api_url}/analytics/menu-daily",
+            params={"start_date": start_date.isoformat(), "end_date": end_date.isoformat()},
+            headers={"x-service-key": settings.ds_api_key},
+            timeout=5.0,
+        )
+    except httpx.HTTPError as exc:
+        raise ServiceUnavailableError(f"Koneksi ke DS API (/analytics/menu-daily) gagal: {exc}") from exc
+
+    if resp.status_code != 200:
+        raise ServiceUnavailableError(f"DS API (/analytics/menu-daily) mengembalikan HTTP {resp.status_code}.")
+
+    payload = resp.json()
+    data_source = str(payload.get("data_source") or "hiroo_actual_db")
+    is_synthetic = bool(payload.get("is_synthetic", data_source.startswith("synthetic")))
+    return {
+        "data_source": data_source,
+        "is_synthetic": is_synthetic,
+        "end_date": end_date,
+        "catalog": load_catalog_map(),
+        "rows": list(payload.get("rows", [])),
+    }

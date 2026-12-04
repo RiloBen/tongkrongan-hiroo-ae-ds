@@ -1,0 +1,7 @@
+# Runtime Production Mode .joblib (non-Vercel / Render / Railway / HF Spaces / Lokal)
+-r requirements.txt
+scikit-learn>=1.5,<2
+pandas>=2.2,<3.1
+numpy>=1.26,<3
+joblib>=1.4,<2
+uvicorn[standard]>=0.30,<1
