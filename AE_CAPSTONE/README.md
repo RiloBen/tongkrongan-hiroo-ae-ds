@@ -24,10 +24,11 @@ Mengacu pada [PRD_AE.md](../PRD_AE.md):
 ---
 
 ## 3. Sumber Data, API, & Library yang Digunakan
-- **Dataset & Kontrak DS:** `DS_CAPSTONE/outputs/demo/{kpi_reference.json, daily_reference.csv, menu_reference.csv, menu_daily_reference.csv}`, `DS_CAPSTONE/data/catalog/menus.csv` (13 menu POS dalam IDR, `data_source="synthetic_csv"`).
-- **API LLM Proprietary:** Google Gemini API (`google-genai`, model default `gemini-2.5-flash`, timeout `6.0` detik).
-- **Library Runtime (`requirements.txt`, terukur `37.82 MB` *unzipped* — lolos `< 250 MB` Vercel):** `fastapi`, `pydantic`, `httpx`, `python-dotenv`, `google-genai`.
-- **Library Training/Uji Lokal (`requirements-train.txt`):** `scikit-learn`, `pandas`, `numpy`, `joblib`, `uvicorn`, `matplotlib`, `jupyterlab`, `ipykernel`, `pytest` *(dipisahkan karena `scikit-learn + scipy + pandas + numpy` melebihi batas `250 MB` Vercel; model diekspor ke `models/forecast_latest.json` untuk serving ringan di Vercel)*.
+- **Dataset & Kontrak DS:** `AE_CAPSTONE/data/demo_snapshot/` (snapshot portabel; fallback ke `DS_CAPSTONE/outputs/demo/` bila tidak ada), berisi 13 menu POS dalam IDR (`data_source="synthetic_csv"`).
+- **API LLM Proprietary:** Google Gemini API (`google-genai`, model default `gemini-3-flash-preview`, timeout default `6.0` detik — dapat disesuaikan lewat `GEMINI_TIMEOUT_SEC`).
+- **Library Runtime Mode 1 Vercel-Safe (`requirements.txt`, terukur `37.82 MB` *unzipped* — lolos `< 250 MB` Vercel):** `fastapi`, `pydantic`, `httpx`, `python-dotenv`, `google-genai`.
+- **Library Runtime Mode 2 Production `.joblib` (`requirements-ml.txt`, server Python/Docker non-Vercel):** mewarisi `requirements.txt` + `scikit-learn`, `pandas`, `numpy`, `joblib`, `uvicorn[standard]` (di-import *lazy* khusus saat `AE_RUNTIME_MODE=actual_db`).
+- **Library Training/Uji Lokal (`requirements-train.txt`):** seluruh dependensi ML + `xgboost`, `matplotlib`, `jupyterlab`, `ipykernel`, `pytest`.
 
 ---
 
@@ -47,7 +48,7 @@ Mengacu pada [PRD_AE.md](../PRD_AE.md):
 | *XGBoost* (`n=100, depth=3, lr=0.03`) | `2.0347` | `2.6188` | `39.37%` | *Gradient boosted trees* |
 | ***Random Forest* (`n=200, depth=4`) — Terpilih** | **`1.9944`** | **`2.5834`** | **`38.59%`** | **WAPE, MAE, & RMSE terbaik** |
 
-- **Alasan Pemilihan Model Terbaik:** **Random Forest (`n=200, depth=4`, versi `v1.0-rf`)** menghasilkan error terendah pada ketiga metrik evaluasi (unggul `4.34` poin persen WAPE dibanding *baseline*). Artefak model disimpan di `models/best_forecast_model.joblib`, sementara keluaran prediksi 14 hari ke depan diekspor ke `models/forecast_latest.json` agar *serving* di Vercel tetap ringan tanpa menyertakan library training berat.
+- **Alasan Pemilihan Model Terbaik:** **Random Forest (`n=200, depth=4`, versi `v1.0-rf`)** menghasilkan error terendah pada ketiga metrik evaluasi (unggul `4.34` poin persen WAPE dibanding *baseline*). Artefak model disimpan di `models/best_forecast_model.joblib` (untuk inferensi live Mode 2 `actual_db` via `GET /analytics/menu-daily`), sementara keluaran prediksi 14 hari diekspor ke `models/forecast_latest.json` agar Mode 1 `demo_csv` di Vercel tetap ringan tanpa menyertakan library ML berat.
 
 ---
 
@@ -97,7 +98,39 @@ Buka dokumentasi interaktif Swagger: `http://127.0.0.1:8001/docs` (isi header `x
 
 ---
 
-## 7. Deploy ke Vercel
-- Atur **Root Directory** Project Vercel ke `AE_CAPSTONE/`.
-- File `vercel.json` dan `api/index.py` sudah dikonfigurasi untuk menjalankan `ae_api.main:app` tanpa memanggil `uvicorn.run()`.
-- Tambahkan Environment Variables di Vercel: `AE_API_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_SEC=6.0`, `AE_RUNTIME_MODE` (`demo_csv` atau `actual_db`), serta `DS_API_URL` & `DS_API_KEY`.
+## 7. Arsitektur 2-Mode Deployment (`demo_csv` Vercel vs `actual_db` Production)
+- **Mode 1 — Demo Statis (`AE_RUNTIME_MODE=demo_csv`, Vercel-Safe `< 250 MB`):**
+  - Atur **Root Directory** Project Vercel ke `AE_CAPSTONE/` (memakai `requirements.txt`, `vercel.json`, dan `api/index.py`).
+  - Memakai `AE_CAPSTONE/data/demo_snapshot/` + `models/forecast_latest.json` (`model_mode: "json_artifact"`, tanpa import library ML).
+- **Mode 2 — Production (`AE_RUNTIME_MODE=actual_db`, inferensi `.joblib` live):**
+  - Deploy di server Python/Docker yang memasang `requirements-ml.txt` (karena `scikit-learn` + `pandas` + `numpy` + `joblib` melebihi batas `250 MB` Vercel).
+  - Wajib menyetel `DS_API_URL` & `DS_API_KEY`: AE-1 memuat `models/best_forecast_model.joblib` (`model_mode: "joblib"`) memakai historis dari `GET /analytics/menu-daily`, sedangkan AE-2 memakai `GET /analytics/dashboard` (`HTTP 503` jika DS mati).
+- **Environment Variables:** Lihat tabel referensi di bawah untuk opsi `AE_API_KEY`, `AE_RUNTIME_MODE`, `GEMINI_*`, `DS_API_*`, dan override path opsional.
+
+### Referensi Konfigurasi Environment Variables (`.env`)
+
+* **`AE_API_KEY`** *(string acak, wajib)*: Kunci rahasia untuk memvalidasi header `x-service-key` dari Backend Express POS atau pemanggil resmi.
+* **`AE_RUNTIME_MODE`** *(pilih salah satu)*:
+  * `demo_csv` *(default)*: Menjalankan mode demo statis memakai data `AE_CAPSTONE/data/demo_snapshot/` dan prediksi `models/forecast_latest.json` (aman untuk Vercel).
+  * `actual_db`: Menjalankan mode production yang mengambil data transaksi riil dari `DS_API_URL` dan menjalankan inferensi live `models/best_forecast_model.joblib`.
+  * `demo_db`: Menjalankan alur live DS API + `.joblib` seperti `actual_db` menggunakan database demo pada sisi server DS.
+* **`GEMINI_API_KEY`** *(opsional)*: API key Google AI Studio untuk fitur Gen AI; jika dikosongkan, sistem tetap berjalan menggunakan ringkasan `fallback_template`.
+* **`GEMINI_MODEL`** *(pilih seri model)*:
+  * `gemini-2.5-flash` *(default)*: Menggunakan model Gemini 2.5 Flash dengan `thinking_budget=0` agar respons cepat dan hemat latensi.
+  * Seri `gemini-3*` / `3.8*`: Menggunakan seri model Gemini 3 dengan konfigurasi *thinking* minimal/rendah yang didukung `llm_client.py`.
+* **`GEMINI_TIMEOUT_SEC`** *(angka dalam detik)*:
+  * `6.0` *(default)*: Menjaga panggilan Gemini tetap aman di bawah batas timeout serverless Vercel 10 detik sebelum turun ke *fallback*.
+  * `10.0` – `15.0`: Cocok untuk server non-Vercel (VPS/Docker/lokal) jika membutuhkan toleransi waktu tunggu respons LLM yang lebih longgar.
+* **`DS_API_URL`** *(URL server DS)*:
+  * `""` / kosong *(default di `demo_csv`)*: Menonaktifkan koneksi ke server DS karena data dibaca langsung dari folder demo snapshot lokal.
+  * `http://127.0.0.1:8000` atau URL HTTPS: Mengarahkan `ae_api` mengambil analitik dashboard dan historis harian menu dari DS API pada mode `actual_db` / `demo_db`.
+* **`DS_API_KEY`** *(wajib di `actual_db` / `demo_db`)*: Token header `x-service-key` yang harus sama dengan `DS_API_KEY` di konfigurasi server `DS_CAPSTONE/ds_api`.
+* **`AE_DEMO_DIR`** *(opsional, override path demo)*:
+  * `data/demo_snapshot` *(prioritas default)*: Menggunakan snapshot CSV/JSON mandiri yang tersimpan di dalam `AE_CAPSTONE`.
+  * `../DS_CAPSTONE/outputs/demo`: Menggunakan langsung folder keluaran pipeline tim DS jika dijalankan di workspace lokal yang sama.
+* **`AE_CATALOG_CSV`** *(opsional, override katalog menu)*:
+  * `data/demo_snapshot/menus.csv` *(prioritas default)*: Menggunakan salinan katalog menu resmi beserta harga jual IDR dari snapshot lokal AE.
+  * `../DS_CAPSTONE/data/catalog/menus.csv`: Mengambil katalog menu langsung dari folder `DS_CAPSTONE` sebagai acuan harga resmi.
+* **`AE_MODEL_PATH`** *(opsional, override model `.joblib`)*:
+  * `models/best_forecast_model.joblib` *(default)*: Memuat artefak model Random Forest terbaik hasil training untuk inferensi live mode production.
+  * `/path/ke/model_lain.joblib`: Memuat file model `.joblib` kustom lain yang memiliki struktur kontrak pipeline AE-1 yang sama.
