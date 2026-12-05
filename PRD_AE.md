@@ -2,7 +2,7 @@
 
 **ID Tim Capstone:** A26-CS011 (Asah 2026 led by Dicoding supported by GoTo)  
 **Mitra UMKM:** Tongkrongan Hiroo (Kuliner F&B — Owner: Faiz)  
-**Dokumen Acuan Tim:** [team_project_plan.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/context/team_project_plan.md) & [checklist_tech_stack_worksheet_capstone.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/context/checklist_tech_stack_worksheet_capstone.md)  
+**Dokumen Acuan Tim:** [team_project_plan.md]tongkrongan-hiroo/context/team_project_plan.md & [checklist_tech_stack_worksheet_capstone.md]tongkrongan-hiroo/context/checklist_tech_stack_worksheet_capstone.md  
 **Versi:** 1.0 (Selaras Serah Terima Data `DS_CAPSTONE` & Codebase `tongkrongan-hiroo-pos`)  
 **Tanggal:** 30 November 2026  
 
@@ -10,7 +10,7 @@
 
 ## 1. Ringkasan Eksekutif & Batasan Ruang Lingkup
 
-Dokumen ini adalah **Product Requirements Document (PRD) khusus jalur AI Engineering (AE)** untuk proyek *Sistem Manajemen Pesanan, Keuangan, dan Stok Barang Berbasis Web pada Tongkrongan Hiroo*. Sesuai instruksi pada [team_project_plan.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/context/team_project_plan.md), dokumen ini hanya mengatur **fitur yang dibangun oleh AI Engineer** — mencakup pengembangan **Model Prediksi ML (Predictive AI)**, **Fitur Generative AI (Insight & Rekomendasi Bundling)**, **REST API Serving (FastAPI)**, serta **kontrak integrasinya ke Backend Express & Dashboard Owner**.
+Dokumen ini adalah **Product Requirements Document (PRD) khusus jalur AI Engineering (AE)** untuk proyek *Sistem Manajemen Pesanan, Keuangan, dan Stok Barang Berbasis Web pada Tongkrongan Hiroo*. Sesuai instruksi pada [team_project_plan.md]tongkrongan-hiroo/context/team_project_plan.md, dokumen ini hanya mengatur **fitur yang dibangun oleh AI Engineer** — mencakup pengembangan **Model Prediksi ML (Predictive AI)**, **Fitur Generative AI (Insight & Rekomendasi Bundling)**, **REST API Serving (FastAPI)**, serta **kontrak integrasinya ke Backend Express & Dashboard Owner**.
 
 ### 1.1 Masalah yang Diselesaikan oleh Fitur AI
 Berdasarkan wawancara pemilik UMKM, pencatatan transaksi manual Tongkrongan Hiroo rawan tercecer pada jam ramai (terutama malam minggu *live music*, dengan selisih kas lisan sekitar Rp600.000/malam yang belum terverifikasi data). Setelah transaksi mulai tercatat rapi oleh sistem POS dan diolah oleh Data Science (DS), Owner membutuhkan dukungan keputusan cepat di luar jam operasional kasir untuk:
@@ -35,7 +35,7 @@ Berdasarkan wawancara pemilik UMKM, pencatatan transaksi manual Tongkrongan Hiro
 
 ## 2. Ringkasan Sumber Data & Tata Kelola Data (`DS_CAPSTONE`)
 
-Berdasarkan serah terima di [DS_CAPSTONE/README.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/DS_CAPSTONE/README.md), tim DS menyediakan **dataset sintetis POS-native** yang strukturnya selaras dengan database `tongkrongan_hiroo_pos` untuk fase demo, serta layanan DS API untuk data operasional riil:
+Berdasarkan serah terima di [DS_CAPSTONE/README.md] tongkrongan-hiroo/DS_CAPSTONE/README.md, tim DS menyediakan **dataset sintetis POS-native** yang strukturnya selaras dengan database `tongkrongan_hiroo_pos` untuk fase demo, serta layanan DS API untuk data operasional riil:
 
 - **Statistik Acuan Demo (`2026-08-01` s/d `2026-11-29`, 121 hari):** `13` menu awal (`Kopi`, `Non-Kopi`, `Cemilan`, `Makanan`; harga `Rp5.000`–`Rp25.000`), `4.304` order valid terbayar (`Rp127.112.000`, `8.012` unit, `AOV = Rp29.533,46`; Tunai `Rp70.285.000` & QRIS `Rp56.827.000`). Menu terlaris demo: *Es Kopi Susu Hiroo* (`1.314` unit); volume terendah: *Nasi Ayam Katsu Sambal* (`333` unit) & *Mie Goreng Spesial Hiroo* (`371` unit).
 - **Prinsip Tata Kelola Data (Wajib Dipatuhi):**
@@ -44,7 +44,7 @@ Berdasarkan serah terima di [DS_CAPSTONE/README.md](file:///c:/Users/rilob/BELAJ
   3. **Bebas Kebocoran Data Masa Depan (*Anti-Leakage*):** Prediksi hari target dilarang memakai informasi penjualan/pendapatan hari yang sama atau masa depan.
   4. **Penanganan Kegagalan Tegas:** Jika tidak ada transaksi valid (`has_data = false`), sistem tidak mengarang angka; jika koneksi sumber data production terputus, sistem wajib gagal eksplisit tanpa diam-diam kembali ke data demo.
 
-*(Rincian daftar file CSV/JSON, definisi field teknis, dan aturan preprocessing berada di [SRS.md §3.2](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/SRS.md) dan [AE_CAPSTONE/README.md §3–4](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/AE_CAPSTONE/README.md).)*
+*(Rincian daftar file CSV/JSON, definisi field teknis, dan aturan preprocessing berada di [SRS.md §3.2] tongkrongan-hiroo/SRS.md dan [AE_CAPSTONE/README.md §3–4] tongkrongan-hiroo/AE_CAPSTONE/README.md)*
 
 ---
 
@@ -58,7 +58,7 @@ Untuk menjaga stabilitas kasir dan kemudahan integrasi tim DS, AE, dan Fullstack
    - **Mode 1 — Demo Statis:** Memakai snapshot demo mandiri & artefak prediksi ringan agar tetap kompatibel di platform serverless berbatas ukuran (`< 250 MB`).
    - **Mode 2 — Production Live:** Terhubung *read-only* ke database POS melalui layanan DS dan menjalankan inferensi live model `.joblib` terbaru.
 
-*(Topologi port, struktur folder kode `AE_CAPSTONE/`, pemisahan dependensi `requirements.txt` vs `requirements-ml.txt`, dan diagram C4/Sequence dijelaskan lengkap di [SRS.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/SRS.md) dan [AE_CAPSTONE/README.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/AE_CAPSTONE/README.md).)*
+*(Topologi port, struktur folder kode `AE_CAPSTONE/`, pemisahan dependensi `requirements.txt` vs `requirements-ml.txt`, dan diagram C4/Sequence dijelaskan lengkap di [SRS.md] tongkrongan-hiroo/SRS.md dan [AE_CAPSTONE/README.md] tongkrongan-hiroo/AE_CAPSTONE/README.md)*
 
 ---
 
@@ -123,7 +123,7 @@ Berdasarkan lingkup `team_project_plan.md` dan checklist Side Quest di worksheet
 
 ## 6. Ringkasan Antarmuka Layanan & Kontrak API
 
-Seluruh skema payload JSON lengkap (`snake_case`), contoh request/response per endpoint, dan matriks kode status HTTP kini dikelola terpusat di **[SRS.md Bagian 4](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/SRS.md)**. Ringkasan fungsi endpoint utama:
+Seluruh skema payload JSON lengkap (`snake_case`), contoh request/response per endpoint, dan matriks kode status HTTP kini dikelola terpusat di **[SRS.md Bagian 4] tongkrongan-hiroo/SRS.md**. Ringkasan fungsi endpoint utama:
 
 | Endpoint | Peran & Kegunaan Utama | Akses |
 |---|---|---|
@@ -140,7 +140,7 @@ Seluruh skema payload JSON lengkap (`snake_case`), contoh request/response per e
 1. **Keamanan Kredensial:** Seluruh API key layanan dan LLM disimpan di environment backend, tidak pernah dikirim ke browser, dan dilarang masuk log/repositori.
 2. **Privasi Data Pelanggan & Kasir:** Data yang dikirim ke model LLM hanya berupa agregat penjualan dan komposisi metode bayar — dilarang memuat nama pelanggan, kredensial kasir, atau identitas rekening QRIS.
 3. **Kinerja & Keandalan *Fallback*:** Prediksi permintaan merespons `< 1` detik, sementara layanan tanya-jawab & ringkasan AI wajib menyediakan batas timeout cepat + *fallback* deterministik yang sesuai topik sehingga fitur kasir tidak pernah terganggu.
-4. **Dukungan 2-Mode Operasi (Demo Ringan vs Production Live):** Mendukung Mode Demo ringan yang kompatibel di serverless (`< 250 MB` tanpa library ML berat) maupun Mode Production dengan inferensi model `.joblib` live di server Python/Docker (rincian teknis paket ada di [AE_CAPSTONE/README.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/AE_CAPSTONE/README.md) & [SRS.md](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/SRS.md)).
+4. **Dukungan 2-Mode Operasi (Demo Ringan vs Production Live):** Mendukung Mode Demo ringan yang kompatibel di serverless (`< 250 MB` tanpa library ML berat) maupun Mode Production dengan inferensi model `.joblib` live di server Python/Docker (rincian teknis paket ada di [AE_CAPSTONE/README.md] tongkrongan-hiroo/AE_CAPSTONE/README.md & [SRS.md] tongkrongan-hiroo/SRS.md).
 5. **Pengalaman Pengguna Owner:** Menyajikan antarmuka percakapan *single-turn* yang ringkas, menyediakan pintasan topik utama tanpa kotak kalender terpisah, menampilkan penanda kejujuran sumber data (*sintetis vs aktual*) & periode data yang terbaca, menolak sopan topik di luar cakupan, dan menjaga bagian AI tidak ikut tercetak saat Owner mencetak laporan keuangan.
 
 ---
@@ -162,4 +162,4 @@ Seluruh skema payload JSON lengkap (`snake_case`), contoh request/response per e
 4. **Ketepatan Pembatasan Topik:** Minimal `10` pertanyaan di luar konteks bisnis ditolak sopan tanpa memanggil LLM; pertanyaan Tunai/QRIS dijawab dari data pembayaran; topik selisih kas/tutup shift diarahkan ke Rekap Shift Laporan Owner.
 5. **Ketahanan *Fallback* & Isolasi Kasir:** Saat LLM gagal/timeout atau API key kosong, sistem tetap merespons terstruktur sesuai topik, akun kasir ditolak mengakses fitur AI, dan transaksi kasir POS berjalan normal tanpa gangguan.
 
-*(Rincian verifikasi kode status HTTP dan batas ukuran bundle teknis tercantum pada [SRS.md §3.5](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo/SRS.md).)*
+*(Rincian verifikasi kode status HTTP dan batas ukuran bundle teknis tercantum pada [SRS.md §3.5]tongkrongan-hiroo/SRS.md)*

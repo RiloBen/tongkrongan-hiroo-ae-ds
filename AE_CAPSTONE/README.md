@@ -80,6 +80,22 @@ AE_CAPSTONE/
 
 - **Alasan Pemilihan Model Terbaik:** **Random Forest (`n=200, depth=4`, versi `v1.0-rf`)** menghasilkan error terendah pada ketiga metrik evaluasi (unggul `4.34` poin persen WAPE dibanding *baseline*). Artefak model disimpan di `models/best_forecast_model.joblib` (untuk inferensi live Mode 2 `actual_db` via `GET /analytics/menu-daily`), sementara keluaran prediksi 14 hari diekspor ke `models/forecast_latest.json` agar Mode 1 `demo_csv` di Vercel tetap ringan tanpa menyertakan library ML berat.
 
+### 4.1 Dampak *Hyperparameter Tuning* (Sebelum vs Sesudah Tuning)
+Evaluasi pada pembagian kronologis yang sama di [01_forecast_eda_modeling.ipynb](training/01_forecast_eda_modeling.ipynb) (`1.105` baris latih `2026-08-15`–`2026-11-07`, `286` baris uji `2026-11-08`–`2026-11-29`) menunjukkan bahwa pencarian *grid hyperparameter* (*5* nilai `alpha` Ridge, *6* kombinasi Random Forest, dan *8* kombinasi XGBoost) menurunkan error prediksi pada ketiga keluarga model dibanding konfigurasi bawaan (*default*):
+
+| Keluarga Model | Konfigurasi Default (Sebelum Tuning) | Skor Sebelum Tuning (MAE / RMSE / WAPE) | Konfigurasi Terbaik (Sesudah Tuning) | Skor Sesudah Tuning (MAE / RMSE / WAPE) | Penurunan WAPE |
+|---|---|---:|---|---:|---:|
+| *Ridge Regression* | `alpha=1.0` | `2.0533` / `2.6161` / `39.73%` | `alpha=50.0` *(uji `0.1, 1, 10, 50, 100`)* | `2.0287` / `2.6079` / `39.26%` | **`-0.47` pp** |
+| ***Random Forest* (Terpilih)** | `n=100, max_depth=None, min_samples_leaf=1` | `2.0570` / `2.6726` / `39.80%` | `n=200, max_depth=4, min_samples_leaf=2` *(uji `n∈{100,200}`, `depth∈{4,6,10}`)* | **`1.9944` / `2.5834` / `38.59%`** | **`-1.21` pp** |
+| *XGBoost Regressor* | `n=100, depth=6, lr=0.3, subsample=1.0` | `2.2755` / `2.8999` / `44.03%` | `n=100, depth=3, lr=0.03, subsample=0.85, colsample=0.85` *(uji 8 kombinasi)* | `2.0347` / `2.6188` / `39.37%`\* | **`-4.66` pp** |
+
+*\*Catatan: angka XGBoost sesudah tuning mengacu pada output notebook [01_forecast_eda_modeling.ipynb](training/01_forecast_eda_modeling.ipynb) (`MAE=2.0322, RMSE=2.6182, WAPE=39.32%` pada rerun `.venv` lokal).*
+
+- **Pengaruh Utama Tuning terhadap Perilaku Model:**
+  1. **Mencegah *overfitting* pada dataset berukuran kecil (`1.105` baris latih):** Tanpa tuning, `XGBoost` bawaan (`depth=6, lr=0.3`) mengalami *overfitting* sehingga WAPE-nya (`44.03%`) lebih buruk dari *baseline* (`42.93%`). Menurunkan `max_depth=3`, mengecilkan `learning_rate=0.03`, dan menambah *subsampling* (`0.85`) menurunkan WAPE sebesar `4.66` poin persen hingga mengungguli *baseline*.
+  2. **Pembatasan kedalaman pohon konsisten lebih akurat pada Random Forest:** Memperdalam pohon memperburuk error pada uji (`depth=4` memberi WAPE `38.59%` untuk `n=200` / `38.64%` untuk `n=100`, dibanding `depth=6` `38.97%`, `depth=10` `39.36%`, dan default tanpa batas `39.80%`).
+  3. **Regularisasi L2 yang lebih kuat menstabilkan Ridge:** Menaikkan penalti dari `alpha=1.0` ke `alpha=50.0` meredam bobot fitur *one-hot* dan historis sehingga menurunkan WAPE dari `39.73%` ke `39.26%` (sedangkan `alpha=100.0` sedikit naik kembali ke `39.43%`).
+
 ---
 
 ## 5. Aturan Guardrail Gen AI & Hasil Uji 10 Pertanyaan *Out-of-Context*
