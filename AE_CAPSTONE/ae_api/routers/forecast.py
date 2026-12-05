@@ -1,10 +1,11 @@
 """Router Predictive AI (AE-1): GET /ai/forecast."""
 from typing import Optional
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from ae_api.core.security import authorize
 from ae_api.schemas.forecast import ForecastResponse
 from ae_api.services import ml_service
+from ae_api.services.ds_client import ServiceUnavailableError
 
 router = APIRouter(prefix="/ai", tags=["Predictive AI (AE-1)"])
 
@@ -15,4 +16,7 @@ def forecast(
     menu_id: Optional[int] = Query(default=None, gt=0, description="Filter opsional menu_id positif"),
 ) -> dict:
     """Mengembalikan prediksi permintaan porsi per menu untuk N hari ke depan."""
-    return ml_service.get_forecast(horizon_days=horizon_days, menu_id=menu_id)
+    try:
+        return ml_service.get_forecast(horizon_days=horizon_days, menu_id=menu_id)
+    except ServiceUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc

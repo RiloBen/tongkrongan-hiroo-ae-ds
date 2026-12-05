@@ -77,14 +77,22 @@ def test_forbidden_hpp_terms_detection():
 
 def test_topic_redirect_payment_and_shift():
     for q in [
-        "Rincian tunai dan QRIS hari ini",
-        "Berapa pembayaran qris minggu ini?",
         "Kenapa ada selisih kas Sabtu lalu?",
         "Cek tutup shift kasir kemarin",
     ]:
         c = classify_topic(q)
         assert c.status == "redirected_to_dashboard"
         assert c.intent == "redirect_payment_or_shift"
+
+
+def test_topic_payment_method_answered():
+    for q in [
+        "Rincian tunai dan QRIS hari ini",
+        "Berapa pembayaran qris minggu ini?",
+    ]:
+        c = classify_topic(q)
+        assert c.status == "answered"
+        assert c.intent == "omzet_harian"
 
 
 @pytest.mark.parametrize(
