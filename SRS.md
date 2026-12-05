@@ -403,9 +403,29 @@ Saat pindah dari laptop (`demo_csv`) ke kondisi Production (`actual_db`), ada be
 
 ---
 
-## Bagian 3: Ringkasan Spesifikasi Teknis (Checklist SRS)
+## Bagian 3: Integrasi Codebase, Kontrak API, & Spesifikasi Teknis
 
-### 3.1 Kebutuhan Fungsional (`Functional Requirements`)
+### 3.1 Keselarasan Codebase `tongkrongan-hiroo-pos` & Topologi Layanan
+- **Stack Aplikasi POS (`tongkrongan-hiroo-pos`):**
+  - **Frontend (`client/`):** React `19` + Vite `8` + TypeScript + Tailwind CSS `4` (`:3000`); proxy Vite meneruskan `/api` dan `/uploads` ke Express (`:4000`). Tab AI berada di [OwnerAiAssistant.tsx](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo-pos/client/src/components/OwnerAiAssistant.tsx) (memakai komponen gaya `.hiroo-card` + kelas `no-print`) melalui klien API [aiApi.ts](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo-pos/client/src/lib/aiApi.ts).
+  - **Backend (`server/`):** Node.js ESM + Express `4.21` (`:4000`), autentikasi JWT `httpOnly` cookie (`hiroo_token`, 12 jam) dengan `requireAuth` & `requireRole('owner')` di [auth.js](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo-pos/server/src/middleware/auth.js), membungkus respons menjadi `{ "success": true, "data": ... }` atau `{ "success": false, "message": "..." }` melalui [aiProxyService.js](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo-pos/server/src/services/aiProxyService.js) & [ai.js](file:///c:/Users/rilob/BELAJAR%20PROGRAMMING/Asah%20Dicoding%202026/tongkrongan-hiroo-pos/server/src/routes/ai.js).
+  - **Database (`database/`):** MySQL 8 (`tongkrongan_hiroo_pos`) dengan 7 tabel inti (`roles`, `users`, `menus`, `shifts`, `orders`, `order_items`, `payments`). `menus.category` memakai `ENUM('Kopi', 'Non-Kopi', 'Makanan', 'Cemilan')`.
+- **Topologi Pemisahan Layanan (`DS` vs `AE` vs `POS`):**
+  - `ds_api` (`:8000`) dan `ae_api` (`:8001`) dipisah demi isolasi kegagalan dan dependensi; di dalam `ae_api`, modul ML (`AE-1`) dan Gen AI (`AE-2`) digabung sebagai *modular monolith* (`app.include_router`) agar integrasi Express hanya memerlukan satu `AE_API_URL` dan `AE_API_KEY`.
+  - Frontend React tidak pernah menghubungi `ds_api`, `ae_api`, atau Gemini API secara langsung (*API Gateway / BFF pattern* lewat Express).
+
+### 3.2 Aturan Teknis Data DS & Antarmuka UI Owner
+1. **Aturan Metodologi Data DS:**
+   - Gunakan `menu_id` sebagai kunci stabil (jangan hardcode jumlah menu `13` dan jangan menjadikan nama menu sebagai primary key).
+   - Nilai `is_live_music = null` (ketika tabel `events` tidak tersedia di DB POS) diperlakukan eksplisit sebagai `"tidak diketahui"` (`-1` di fitur ML), bukan `0`.
+   - *Zero-fill* (`units_sold = 0`) hanya menandakan tidak ada order valid; pengecekan DB nyata memperhatikan `menus.is_active = 1`, `menus.is_available = 1`, dan `shifts.business_date`.
+   - *Anti-leakage*: fitur historis dihitung memakai `shift(1)` sebelum cutoff (dilarang memakai `revenue` hari target).
+2. **Spesifikasi Teknis UI Owner (`OwnerAiAssistant.tsx`):**
+   - Antarmuka chat *single-turn* menyimpan maks `30` riwayat percakapan terakhir di `localStorage` browser (`hiroo_ai_chat_history_{userId}`), tanpa `input[type="date"]`, menonaktifkan tombol kirim saat *loading*, dan tidak mengirim riwayat chat ke backend.
+   - Menyediakan 2 *skill chips* (`ringkasan_tren`, `saran_promo`) dan tidak menampilkan tombol contoh topik selisih kas atau tutup shift.
+   - Merender `period_resolution_note` di awal balasan bot dan label metadata `DD-MM-YYYY - {source_label}` (beserta kontrol prediksi permintaan per menu & rentang `7`/`14` hari).
+
+### 3.3 Kebutuhan Fungsional (`Functional Requirements`)
 
 | Kode | Endpoint / Komponen | Perilaku yang Diwajibkan (Mode Demo & Production) |
 | :--- | :--- | :--- |
@@ -417,7 +437,7 @@ Saat pindah dari laptop (`demo_csv`) ke kondisi Production (`actual_db`), ada be
 | **SRS-F06** | `topic_guardrail.py` | Pertanyaan di luar cakupan kafe ditolak (`rejected_out_of_scope`); pertanyaan `selisih kas`, `tutup shift`, `tekor`, `uang laci` dialihkan ke Dashboard (`redirected_to_dashboard`, `llm_called: false`). |
 | **SRS-F07** | `bundling_guardrail.py` | Diskon paket promo wajib `<= 15%`, potongan maksimal `<= Rp4.000`, harga promo `>= (Harga Hero + Rp5.000)`, kategori valid 4 enum (`Kopi`, `Non-Kopi`, `Makanan`, `Cemilan`), serta dilarang menyebut klaim HPP/margin/laba bersih. |
 
-### 3.2 Kebutuhan Non-Fungsional (`Non-Functional Requirements`)
+### 3.4 Kebutuhan Non-Fungsional (`Non-Functional Requirements`)
 
 | Aspek | Batasan & Aturan Wajib |
 | :--- | :--- |
@@ -427,6 +447,151 @@ Saat pindah dari laptop (`demo_csv`) ke kondisi Production (`actual_db`), ada be
 | **Timeout & Ketahanan** | Pemanggilan Gemini memakai default `GEMINI_TIMEOUT_SEC=6.0` detik (dapat diatur lewat `.env` sesuai environment; disarankan `<= 6` detik di Vercel Mode 1 agar aman di bawah batas `10` detik); jika gagal, wajib turun ke `fallback_template` per topik. |
 | **Sifat Stateless & Riwayat Chat** | `ae_api` memproses setiap request secara *stateless* tanpa cache/cooldown di backend; proteksi klik ganda memakai *loading state* di UI, dan riwayat percakapan Owner disimpan di `localStorage` browser (siap migrasi ke DB POS). |
 | **Pemisahan Dependensi 2-Mode** | `AE_CAPSTONE/requirements.txt` dijaga ramping `< 250 MB` (*unzipped*) untuk Vercel Mode 1 (`demo_csv` + `forecast_latest.json`), sedangkan Mode 2 (`actual_db` + `.joblib`) memakai *lazy import* dengan dependensi di `requirements-ml.txt`. |
+
+### 3.5 Matriks Verifikasi Teknis & Error Code Baku
+- **Kode Error API:** `401` (`Invalid service key`), `422` (rentang tanggal > 367 hari / terbalik, `horizon_days` di luar `1..14`, `menu_id` bukan integer positif / `bool`, atau `question` & `skill` kosong di `/ai/ask`), `404` (`menu_id` tidak ditemukan), `503` (DS API / DB / `.joblib` tidak tersedia pada `actual_db`), `403` (akses `/api/ai/*` Express oleh role `cashier`).
+- **Uji Kepatuhan Teknis:** Ukuran bundle Mode 1 (`requirements.txt`) terukur `< 250 MB` *unzipped*; `ml_service.py` bebas top-level import `joblib`/`pandas`/`numpy`/`sklearn`.
+
+---
+
+## Bagian 4: Kontrak Data & Spesifikasi API (`snake_case` Standar)
+
+Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -> React`) wajib memakai kunci JSON **`snake_case` bahasa Inggris**.
+
+### 4.1 Kontrak Internal: Output AE-1 (ML) $\rightarrow$ Input AE-2 (Gen AI)
+```json
+{
+  "contract_version": "1.0",
+  "generated_at": "2026-11-30T00:30:00+07:00",
+  "data_source": "synthetic_csv",
+  "is_synthetic": true,
+  "model_meta": {
+    "model_name": "Random Forest (n=200, depth=4)",
+    "model_version": "v1.0-rf",
+    "forecast_horizon_days": 7,
+    "evaluation_metrics": {
+      "mae_units": 1.9944,
+      "rmse_units": 2.5834,
+      "wape_pct": 38.59
+    }
+  },
+  "menu_forecasts": [
+    {
+      "menu_id": 1,
+      "menu_code": "KOP-01",
+      "menu_name": "Es Kopi Susu Hiroo",
+      "category": "Kopi",
+      "official_price_idr": 18000,
+      "predicted_total_units": 77.1,
+      "daily_predictions": [
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 9.24
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 4.2 Kontrak Endpoint FastAPI AE (`ae_api`, Port `8001`)
+1. **`GET /health`** *(publik, tanpa service key)*
+   - Respons `200`: `{ "status": "ok", "model_loaded": true, "model_mode": "json_artifact", "llm_configured": true }` *(nilai `model_mode`: `"json_artifact"` pada Mode 1 `demo_csv`, `"joblib"` pada Mode 2 `actual_db`, atau `"contract_stub"` / `"joblib_unavailable"`)*
+2. **`GET /ai/forecast?horizon_days=7&menu_id=1`** *(header `x-service-key`)*
+   - Parameter opsional `menu_id` (integer positif, tolak `bool`) dan `horizon_days` (`1..14`, default `7`).
+   - Mengembalikan payload kontrak §4.1 yang difilter/disesuaikan.
+3. **`POST /ai/insights`** *(header `x-service-key`)*
+   - Body JSON: `{ "start_date": "2026-11-01", "end_date": "2026-11-29", "question_focus": null, "analytics_payload": null }` *(jika `analytics_payload` dikirim oleh Express dari hasil DS/DB, `ae_api` melewati panggilan HTTP ke `ds_api`)*
+   - Respons `200`:
+     ```json
+     {
+       "contract_version": "1.0",
+       "generated_at": "2026-11-30T00:35:00+07:00",
+       "period": { "start_date": "2026-11-01", "end_date": "2026-11-29" },
+       "data_source": "synthetic_csv",
+       "is_synthetic": true,
+       "has_data": true,
+       "generation_mode": "llm_gemini",
+       "data_disclaimer": "Analisis menggunakan data sintetis demo (bukan transaksi aktual Hiroo). Tanpa perhitungan HPP/margin.",
+       "executive_summary": "...",
+       "highlights": {
+         "top_menus": [{ "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "units_sold": 1314, "revenue_idr": 23652000 }],
+         "slow_menus": [{ "menu_id": 13, "menu_name": "Nasi Ayam Katsu Sambal", "units_sold": 333, "revenue_idr": 8325000 }],
+         "forecast_top_next_7d": [{ "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "predicted_units": 77.1 }]
+       },
+       "payments": [],
+       "payment_reference": {
+         "period": { "start_date": "2026-08-01", "end_date": "2026-11-29" },
+         "payments": [
+           { "method": "cash", "revenue": 70285000.0, "transactions": 2374, "data_source": "synthetic_csv" },
+           { "method": "qris", "revenue": 56827000.0, "transactions": 1930, "data_source": "synthetic_csv" }
+         ]
+       },
+       "operational_notes": ["..."],
+       "fallback_reason": null
+     }
+     ```
+4. **`POST /ai/bundling`** *(header `x-service-key`)*
+   - Body JSON: `{ "start_date": "2026-11-01", "end_date": "2026-11-29", "max_bundles": 2, "question_focus": null, "analytics_payload": null }`
+   - Respons `200`:
+     ```json
+     {
+       "contract_version": "1.0",
+       "generated_at": "2026-11-30T00:35:10+07:00",
+       "data_source": "synthetic_csv",
+       "is_synthetic": true,
+       "generation_mode": "llm_gemini",
+       "data_disclaimer": "Rekomendasi promo dihitung berdasarkan harga jual resmi dan data sintetis demo (bukan transaksi aktual Hiroo), tanpa klaim HPP/margin.",
+       "promo_bundling_recommendations": [
+         {
+           "bundle_title": "Paket Hemat Kopi & Katsu",
+           "target_days": ["Monday", "Wednesday"],
+           "paired_items": [
+             { "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "official_price_idr": 18000, "role": "hero" },
+             { "menu_id": 13, "menu_name": "Nasi Ayam Katsu Sambal", "official_price_idr": 25000, "role": "slow_moving" }
+           ],
+           "normal_price_idr": 43000,
+           "promo_price_idr": 39000,
+           "discount_amount_idr": 4000,
+           "discount_pct": 9.3,
+           "fs_category_4enum": "Makanan",
+           "strategic_rationale": "..."
+         }
+       ],
+       "payments": [],
+       "payment_reference": null,
+       "fallback_reason": null
+     }
+     ```
+5. **`POST /ai/ask`** *(header `x-service-key` — Endpoint Single-Turn Chat)*
+   - Body JSON: `{ "question": "Berapa omzet hari ini?", "skill": null, "start_date": null, "end_date": null, "analytics_payload": null }`
+     - `skill` opsional: `null | "ringkasan_tren" | "saran_promo"`
+   - Respons `200`:
+     ```json
+     {
+       "contract_version": "1.0",
+       "generated_at": "2026-11-30T11:00:00+07:00",
+       "status": "answered",
+       "intent": "omzet_harian",
+       "period": { "start_date": "2026-11-29", "end_date": "2026-11-29" },
+       "period_resolution_note": "Periode dibaca: 29-11-2026 (data acuan hari ini).",
+       "data_source": "synthetic_csv",
+       "is_synthetic": true,
+       "has_data": true,
+       "llm_called": false,
+       "generation_mode": "deterministic_data",
+       "answer_paragraphs": ["..."],
+       "structured_data": { "kpi": {}, "payments": [] },
+       "source_label": "Data sintetis - Template",
+       "data_disclaimer": "Analisis menggunakan data sintetis demo (bukan transaksi aktual Hiroo). Tanpa perhitungan HPP/margin.",
+       "fallback_reason": null
+     }
+     ```
+   - Nilai `status`: `"answered"` | `"redirected_to_dashboard"` | `"rejected_out_of_scope"`.
+   - Nilai `intent`: `"ringkasan_tren"` | `"saran_promo"` | `"omzet_harian"` | `"redirect_payment_or_shift"` | `"out_of_scope"`.
 
 ---
 

@@ -13,18 +13,48 @@ Pada jam ramai (khususnya malam akhir pekan dengan *live music*), pencatatan man
 
 ---
 
-## 2. Arsitektur & Pembagian Peran
-Mengacu pada [PRD_AE.md](../PRD_AE.md):
-- **Terpisah dari `DS_CAPSTONE` (`:8000`):** Folder `DS_CAPSTONE/` berstatus *read-only*. `ae_api` berjalan sebagai FastAPI tersendiri (`:8001` lokal / Project Vercel terpisah) dan berkomunikasi dengan Backend Express `tongkrongan-hiroo-pos` via header `x-service-key`.
+## 2. Arsitektur & Struktur Folder
+Mengacu pada [SRS.md](../SRS.md) dan [PRD_AE.md](../PRD_AE.md):
+- **Terpisah dari `DS_CAPSTONE` (`:8000`):** Folder `DS_CAPSTONE/` berstatus *read-only*. `ae_api` berjalan sebagai FastAPI tersendiri (`:8001` lokal / ter-deploy terpisah) dan berkomunikasi dengan Backend Express `tongkrongan-hiroo-pos` via header `x-service-key`.
 - **Modular Monolith (`AE-1` + `AE-2`):**
-  - `training/` & `models/` & `ae_api/routers/forecast.py` → wilayah **AE-1** (Model Prediksi ML).
+  - `training/`, `models/`, & `ae_api/routers/forecast.py` → wilayah **AE-1** (Model Prediksi ML).
   - `ae_api/routers/genai.py` & `ae_api/services/{genai_service,topic_guardrail,bundling_guardrail,date_parser,llm_client}.py` → wilayah **AE-2** (Generative AI).
   - `contracts/sample_forecast_output.json` → kontrak JSON `snake_case` antara AE-1 dan AE-2.
+
+```text
+AE_CAPSTONE/
+├── README.md                  # Panduan setup, preprocessing, evaluasi model, guardrail, & deployment
+├── vercel.json                # Konfigurasi routing Vercel Serverless ke api/index.py (Mode 1)
+├── requirements.txt           # Runtime Vercel RAMPING (<250 MB unzipped, Mode 1 demo_csv)
+├── requirements-ml.txt        # Runtime Server Python/Docker Mode 2 (.joblib live + scikit-learn)
+├── requirements-train.txt     # Library training/EDA lokal/Colab (matplotlib, jupyterlab, pytest, dll.)
+├── .env.example               # Template variabel environment ringkas
+├── api/
+│   └── index.py               # Entrypoint Vercel Serverless (ekspor `app` dari ae_api.main)
+├── data/demo_snapshot/        # Snapshot CSV/JSON demo mandiri AE (diprioritaskan pada Mode 1)
+├── contracts/                 # Contoh & validator JSON kontrak AE-1 -> AE-2
+├── training/                  # Wilayah AE-1: preprocessing, komparasi model, export .joblib & JSON
+├── models/                    # forecast_latest.json (Mode 1) & best_forecast_model.joblib (Mode 2)
+├── ae_api/
+│   ├── main.py                # Entrypoint FastAPI + load model sesuai AE_RUNTIME_MODE
+│   ├── core/
+│   │   ├── config.py          # Baca .env & mode runtime (demo_csv vs actual_db)
+│   │   └── security.py        # Validasi header x-service-key (secrets.compare_digest)
+│   ├── schemas/               # Kontrak input/output Pydantic (Swagger /docs otomatis)
+│   ├── routers/
+│   │   ├── forecast.py        # Router endpoint milik AE-1 (/ai/forecast)
+│   │   └── genai.py           # Router endpoint milik AE-2 (/ai/insights, /ai/bundling, /ai/ask)
+│   └── services/
+│       ├── ds_client.py       # Ambil data DS (payload body, ds_api /dashboard & /menu-daily, atau demo_snapshot)
+│       ├── ml_service.py      # Switch 2-mode: json_artifact (demo_csv) vs lazy-import .joblib (actual_db)
+│       └── genai_service.py   # Topic guardrail, date parser, Gemini, guardrail diskon, fallback (AE-2)
+└── tests/                     # Pengujian guardrail, fallback, & endpoint Mode 1 + Mode 2
+```
 
 ---
 
 ## 3. Sumber Data, API, & Library yang Digunakan
-- **Dataset & Kontrak DS:** `AE_CAPSTONE/data/demo_snapshot/` (snapshot portabel; fallback ke `DS_CAPSTONE/outputs/demo/` bila tidak ada), berisi 13 menu POS dalam IDR (`data_source="synthetic_csv"`).
+- **Dataset & Kontrak DS:** `AE_CAPSTONE/data/demo_snapshot/` (snapshot portabel: `kpi_reference.json`, `daily_reference.csv`, `menus.csv`, `menu_reference.csv`, `menu_daily_reference.csv` [1.573 baris], `payment_reference.csv`; fallback ke `DS_CAPSTONE/outputs/demo/` bila tidak ada) + `DS_CAPSTONE/data/demo/events.csv`, berisi 13 menu POS dalam IDR (`data_source="synthetic_csv"`). Mode production terhubung ke `GET /analytics/dashboard` dan `GET /analytics/menu-daily` pada `ds_api`.
 - **API LLM Proprietary:** Google Gemini API (`google-genai`, model default `gemini-3-flash-preview`, timeout default `6.0` detik — dapat disesuaikan lewat `GEMINI_TIMEOUT_SEC`).
 - **Library Runtime Mode 1 Vercel-Safe (`requirements.txt`, terukur `37.82 MB` *unzipped* — lolos `< 250 MB` Vercel):** `fastapi`, `pydantic`, `httpx`, `python-dotenv`, `google-genai`.
 - **Library Runtime Mode 2 Production `.joblib` (`requirements-ml.txt`, server Python/Docker non-Vercel):** mewarisi `requirements.txt` + `scikit-learn`, `pandas`, `numpy`, `joblib`, `uvicorn[standard]` (di-import *lazy* khusus saat `AE_RUNTIME_MODE=actual_db`).
@@ -38,7 +68,7 @@ Mengacu pada [PRD_AE.md](../PRD_AE.md):
 - **Tahapan Preprocessing Wajib:**
   1. Parsing `date` berurut secara kronologis per `menu_id` (menyaring menu aktif `is_active == 1`).
   2. Pembuatan fitur historis (`lag_1`, `lag_7`, `lag_14`, `rolling_mean_7`, `rolling_mean_14`, `rolling_std_7`) dengan `shift(1)` agar bebas *data leakage* (tidak memakai `revenue` hari target), ditambah fitur kalender (`day_of_week`, `is_weekend`, `day_of_month`).
-  3. Penanganan `is_live_music = null` (pada mode DB aktual/demo DB) sebagai kategori eksplisit (`-1`) tanpa mengubahnya menjadi `0`.
+  3. Penanganan `is_live_music = null` (pada mode DB aktual/demo DB) sebagai kategori eksplisit (`-1`) tanpa mengubahnya menjadi `0`, serta memperlakukan *zero-fill* (`units_sold = 0`) hanya sebagai penanda tidak adanya order valid (bukan bukti menu nonaktif).
   4. Pemisahan data latih/uji kronologis (*time-based split*, bukan acak).
 
 | Model / Konfigurasi | MAE (Porsi) | RMSE (Porsi) | WAPE (%) | Catatan |
@@ -105,7 +135,7 @@ Buka dokumentasi interaktif Swagger: `http://127.0.0.1:8001/docs` (isi header `x
 - **Mode 2 — Production (`AE_RUNTIME_MODE=actual_db`, inferensi `.joblib` live):**
   - Deploy di server Python/Docker yang memasang `requirements-ml.txt` (karena `scikit-learn` + `pandas` + `numpy` + `joblib` melebihi batas `250 MB` Vercel).
   - Wajib menyetel `DS_API_URL` & `DS_API_KEY`: AE-1 memuat `models/best_forecast_model.joblib` (`model_mode: "joblib"`) memakai historis dari `GET /analytics/menu-daily`, sedangkan AE-2 memakai `GET /analytics/dashboard` (`HTTP 503` jika DS mati).
-- **Environment Variables:** Lihat tabel referensi di bawah untuk opsi `AE_API_KEY`, `AE_RUNTIME_MODE`, `GEMINI_*`, `DS_API_*`, dan override path opsional.
+- **Kebijakan Repositori:** `AE_CAPSTONE/` berada di repo `tongkrongan-hiroo/` secara terpisah dari `tongkrongan-hiroo-pos/` untuk mencegah bentrok versi dependensi (`pandas`) dan menjaga isolasi kode kasir. Bila suatu saat digabung ke `tongkrongan-hiroo-pos/` (mis. di folder `services/ae_api/`), pastikan menggunakan Vercel Root Directory terpisah, *Ignored Build Step*, serta mengecualikan `.venv/`, `__pycache__/`, dan `.env` di `.gitignore`.
 
 ### Referensi Konfigurasi Environment Variables (`.env`)
 
