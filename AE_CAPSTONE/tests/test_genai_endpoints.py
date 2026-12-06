@@ -270,3 +270,104 @@ def test_demo_payments_match_payment_reference_csv(monkeypatch):
     assert by_method["cash"]["transactions"] == 2374
     assert by_method["qris"]["revenue"] == 56827000.0
     assert by_method["qris"]["transactions"] == 1930
+
+
+def test_llm_period_extraction_and_validation_fallback(monkeypatch):
+    _setup_env(monkeypatch)
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-live-key")
+    seen_calls: list[dict] = []
+
+    def fake_llm(sys_prompt, user_prompt, **_kwargs):
+        ctx = json.loads(user_prompt)
+        seen_calls.append({"sys": sys_prompt, "ctx": ctx})
+        if "parser periode tanggal" in sys_prompt:
+            if "agustus sampai september" in ctx.get("question", "").lower():
+                return {
+                    "date_mentioned": True,
+                    "start_date": "2026-08-01",
+                    "end_date": "2026-09-30",
+                }, None
+            return {
+                "date_mentioned": True,
+                "start_date": "2026-12-01",
+                "end_date": "2026-08-01",  # terbalik / invalid -> harus fallback
+            }, None
+        return {
+            "executive_summary": "Ringkasan periode Agustus hingga September selesai disusun.",
+            "operational_notes": [],
+        }, None
+
+    monkeypatch.setattr("ae_api.services.genai_service.generate_structured_json", fake_llm)
+
+    # 1. Frasa natural "agustus sampai september" -> dipakai valid dan all_menus ikut terkirim
+    r_ok = client.post(
+        "/ai/ask",
+        json={"question": "agustus sampai september", "skill": "ringkasan_tren"},
+        headers=HEADERS,
+    )
+    assert r_ok.status_code == 200
+    d_ok = r_ok.json()
+    assert d_ok["period"] == {"start_date": "2026-08-01", "end_date": "2026-09-30"}
+    assert "all_menus" in seen_calls[1]["ctx"]
+    assert len(seen_calls[1]["ctx"]["all_menus"]) == 13
+    # operational_notes kosong pada pertanyaan berfokus tidak ditimpa template fallback
+    assert d_ok["answer_paragraphs"] == ["Ringkasan periode Agustus hingga September selesai disusun."]
+
+    # 2. Keluaran tanggal LLM terbalik -> wajib fallback deterministik 30 hari terakhir (2026-10-31..2026-11-29)
+    r_fb = client.post(
+        "/ai/ask",
+        json={"question": "kuartal ketiga dong", "skill": "ringkasan_tren"},
+        headers=HEADERS,
+    )
+    assert r_fb.status_code == 200
+    assert r_fb.json()["period"] == {"start_date": "2026-10-31", "end_date": "2026-11-29"}
+
+
+def test_llm_bundling_catalog_selection_respects_guardrails(monkeypatch):
+    _setup_env(monkeypatch)
+    seen_bundling_ctx: dict = {}
+
+    def fake_llm(_sys_prompt, user_prompt, **_kwargs):
+        ctx = json.loads(user_prompt)
+        seen_bundling_ctx.update(ctx)
+        menus_by_name = {m["name"]: m["menu_id"] for m in ctx["menus"]}
+        return {
+            "promo_bundling_recommendations": [
+                {
+                    # Pasangan Cemilan valid, namun LLM mencoba harga terlalu murah -> dikoreksi Python
+                    "paired_menu_ids": [menus_by_name["Kentang Goreng"], menus_by_name["Roti Bakar Cokelat Keju"]],
+                    "bundle_title": "Paket Snak Sore Hiroo",
+                    "target_days": ["Friday", "Saturday"],
+                    "promo_price_idr": 20000,
+                    "strategic_rationale": "Cocok untuk pecinta cemilan sore di Tongkrongan Hiroo.",
+                },
+                {
+                    # Memasangkan Air Mineral (5.000) dengan Es Kopi Susu (18.000) -> harus ditolak guardrail Python!
+                    "paired_menu_ids": [menus_by_name["Es Kopi Susu Hiroo"], menus_by_name["Air Mineral 600ml"]],
+                    "bundle_title": "Paket Tidak Sah",
+                    "target_days": ["Monday"],
+                    "strategic_rationale": "Harus tertolak karena tidak bisa didiskon sesuai batas bawah.",
+                },
+            ]
+        }, None
+
+    monkeypatch.setattr("ae_api.services.genai_service.generate_structured_json", fake_llm)
+
+    resp = client.post(
+        "/ai/ask",
+        json={"question": "promo bundling khusus snak", "skill": "saran_promo"},
+        headers=HEADERS,
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert len(seen_bundling_ctx["menus"]) == 13
+    recs = data["structured_data"]["promo_bundling_recommendations"]
+    assert len(recs) == 1
+    assert recs[0]["bundle_title"] == "Paket Snak Sore Hiroo"
+    assert recs[0]["fs_category_4enum"] == "Cemilan"
+    names = {item["menu_name"] for item in recs[0]["paired_items"]}
+    assert names == {"Kentang Goreng", "Roti Bakar Cokelat Keju"}
+    hero_p = recs[0]["paired_items"][0]["official_price_idr"]
+    slow_p = recs[0]["paired_items"][1]["official_price_idr"]
+    ok, err = validate_bundle_pricing(hero_p, slow_p, recs[0]["promo_price_idr"])
+    assert ok, err
