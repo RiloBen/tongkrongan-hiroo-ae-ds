@@ -166,15 +166,159 @@ def build_deterministic_bundle_candidates(
     return bundles
 
 
+def _build_validated_bundle_from_pair(
+    menu_a: dict[str, Any],
+    menu_b: dict[str, Any],
+    target_days: list[str],
+    bundle_title: str = "",
+    rationale: str = "",
+    proposed_price: Any = None,
+    llm_days: Any = None,
+) -> Optional[dict[str, Any]]:
+    """Membangun dan memvalidasi 1 objek paket bundling dari 2 item katalog POS."""
+    id_a, id_b = int(menu_a["menu_id"]), int(menu_b["menu_id"])
+    if id_a == id_b:
+        return None
+
+    ordered_pair = sorted(
+        (menu_a, menu_b),
+        key=lambda m: (-int(m.get("units_sold", 0)), int(m["menu_id"])),
+    )
+    hero_m, slow_m = ordered_pair[0], ordered_pair[1]
+    hero_p = int(round(float(hero_m.get("price", 0))))
+    slow_p = int(round(float(slow_m.get("price", 0))))
+    if hero_p <= 0 or slow_p <= 0:
+        return None
+
+    safe_pricing = compute_safe_bundle_prices(hero_p, slow_p)
+    if safe_pricing is None:
+        return None
+
+    promo_p = safe_pricing["promo_price_idr"]
+    disc_amt = safe_pricing["discount_amount_idr"]
+    disc_pct = safe_pricing["discount_pct"]
+    normal_p = safe_pricing["normal_price_idr"]
+
+    if isinstance(proposed_price, (int, float)) and not isinstance(proposed_price, bool):
+        p_int = int(round(float(proposed_price)))
+        ok, _ = validate_bundle_pricing(hero_p, slow_p, p_int)
+        if ok:
+            promo_p = p_int
+            disc_amt = normal_p - p_int
+            disc_pct = round((disc_amt / normal_p) * 100.0, 1)
+
+    clean_title = bundle_title.strip()
+    if not clean_title or contains_forbidden_hpp_terms(clean_title):
+        clean_title = f"Paket Hemat {_short_label(hero_m['name'])} & {_short_label(slow_m['name'])}"
+
+    clean_rationale = rationale.strip()
+    if not clean_rationale or contains_forbidden_hpp_terms(clean_rationale):
+        clean_rationale = (
+            f"Memasangkan {hero_m['name']} dengan {slow_m['name']} dengan potongan "
+            f"Rp{disc_amt:,} ({disc_pct:.1f}%) berdasarkan harga jual resmi."
+        ).replace(",", ".")
+
+    chosen_days = (
+        [d for d in llm_days if isinstance(d, str) and d.strip()][:3]
+        if isinstance(llm_days, list)
+        else []
+    ) or (list(target_days[:2]) if target_days else ["Friday", "Saturday"])
+
+    slow_cat = str(slow_m.get("category", "Cemilan"))
+    fs_enum = slow_cat if slow_cat in VALID_FS_ENUMS else "Cemilan"
+
+    return {
+        "bundle_title": clean_title[:100],
+        "target_days": chosen_days,
+        "paired_items": [
+            {
+                "menu_id": int(hero_m["menu_id"]),
+                "menu_name": hero_m["name"],
+                "official_price_idr": hero_p,
+                "role": "hero",
+            },
+            {
+                "menu_id": int(slow_m["menu_id"]),
+                "menu_name": slow_m["name"],
+                "official_price_idr": slow_p,
+                "role": "slow_moving",
+            },
+        ],
+        "normal_price_idr": normal_p,
+        "promo_price_idr": promo_p,
+        "discount_amount_idr": disc_amt,
+        "discount_pct": disc_pct,
+        "fs_category_4enum": fs_enum,
+        "strategic_rationale": clean_rationale,
+    }
+
+
 def apply_llm_bundle_enhancements(
     candidates: list[dict[str, Any]],
     llm_payload: Optional[dict[str, Any]],
+    menus: Optional[list[dict[str, Any]]] = None,
+    target_days: Optional[list[str]] = None,
+    max_bundles: int = 2,
 ) -> tuple[list[dict[str, Any]], bool]:
-    """Mengambil judul, hari target, & narasi dari LLM sambil menjaga ketat angka guardrail Python."""
+    """Memvalidasi pasangan menu pilihan LLM & menjaga ketat guardrail harga Python."""
     if not llm_payload or not isinstance(llm_payload.get("promo_bundling_recommendations"), list):
         return candidates, False
 
     llm_items = llm_payload["promo_bundling_recommendations"]
+
+    # Mode adaptif: jika LLM memilih paired_menu_ids dari katalog, validasi katalog + guardrail harga Python
+    if menus:
+        menu_by_id: dict[int, dict[str, Any]] = {}
+        for m in menus:
+            mid = m.get("menu_id")
+            if isinstance(mid, int) and not isinstance(mid, bool) and int(round(float(m.get("price", 0)))) > 0:
+                menu_by_id[mid] = m
+
+        has_paired_ids = any(
+            isinstance(item, dict) and isinstance(item.get("paired_menu_ids"), list)
+            for item in llm_items
+        )
+        if has_paired_ids and menu_by_id:
+            built: list[dict[str, Any]] = []
+            seen_pairs: set[frozenset[int]] = set()
+            for cand_llm in llm_items:
+                if len(built) >= max_bundles:
+                    break
+                if not isinstance(cand_llm, dict):
+                    continue
+                raw_ids = cand_llm.get("paired_menu_ids")
+                if not isinstance(raw_ids, list) or len(raw_ids) != 2:
+                    continue
+                id_a, id_b = raw_ids[0], raw_ids[1]
+                if not (
+                    isinstance(id_a, int)
+                    and not isinstance(id_a, bool)
+                    and isinstance(id_b, int)
+                    and not isinstance(id_b, bool)
+                ):
+                    continue
+                if id_a not in menu_by_id or id_b not in menu_by_id or id_a == id_b:
+                    continue
+                pair_key = frozenset({id_a, id_b})
+                if pair_key in seen_pairs:
+                    continue
+
+                bundle_obj = _build_validated_bundle_from_pair(
+                    menu_by_id[id_a],
+                    menu_by_id[id_b],
+                    target_days=target_days or ["Friday", "Saturday"],
+                    bundle_title=str(cand_llm.get("bundle_title") or ""),
+                    rationale=str(cand_llm.get("strategic_rationale") or ""),
+                    proposed_price=cand_llm.get("promo_price_idr"),
+                    llm_days=cand_llm.get("target_days"),
+                )
+                if bundle_obj is not None:
+                    seen_pairs.add(pair_key)
+                    built.append(bundle_obj)
+
+            if built:
+                return built, True
+
     updated: list[dict[str, Any]] = []
     any_applied = False
 
