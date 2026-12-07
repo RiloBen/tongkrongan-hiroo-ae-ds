@@ -1,0 +1,3 @@
+method,revenue,transactions,data_source
+cash,75614000.0,2494,synthetic_csv
+qris,60305000.0,1976,synthetic_csv
