@@ -1,0 +1,14 @@
+id,code,name,category,price,serving_label,is_available,is_active
+1,KOP-01,Es Kopi Susu Hiroo,Kopi,18000.00,Gelas 250 ml · Gula Aren,1,1
+2,KOP-02,Americano Dingin,Kopi,15000.00,Gelas 12 oz · Double Shot,1,1
+3,KOP-03,Cafe Latte Hangat,Kopi,20000.00,Cangkir 8 oz · Susu Segar,1,1
+4,KOP-04,Kopi Tubruk Gula Aren,Kopi,12000.00,Cangkir Klasik · Robusta,1,1
+5,NON-01,Matcha Latte Hijau,Non-Kopi,22000.00,Gelas 12 oz · Matcha Susu,1,1
+6,NON-02,Es Lemon Tea Segar,Non-Kopi,12000.00,Gelas 12 oz · Irisan Lemon,1,1
+7,NON-03,Es Teh Manis,Non-Kopi,8000.00,Gelas 12 oz · Teh Melati,1,1
+8,NON-04,Air Mineral 600ml,Non-Kopi,5000.00,Botol Dingin / Biasa,1,1
+9,CEM-01,Pisang Goreng Aren,Cemilan,15000.00,Isi 4 Pcs · Wijen & Aren,1,1
+10,CEM-02,Kentang Goreng,Cemilan,16000.00,Porsi Sharing · Saus Sambal,1,1
+11,CEM-03,Roti Bakar Cokelat Keju,Cemilan,18000.00,2 Tangkup · Cokelat & Keju,1,1
+12,MAK-01,Mie Goreng Spesial Hiroo,Makanan,22000.00,Porsi Pas · Telur Mata Sapi,1,1
+13,MAK-02,Nasi Ayam Katsu Sambal,Makanan,25000.00,Nasi Hangat · Sambal Matah,1,1
