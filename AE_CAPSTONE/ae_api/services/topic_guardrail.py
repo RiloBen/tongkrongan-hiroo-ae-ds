@@ -25,12 +25,18 @@ _REDIRECT_PAYMENT_SHIFT_RE = re.compile(
 _OUT_OF_SCOPE_EXPLICIT_RE = re.compile(
     r"\b(resep|masak|bumbu|cara\s+buat|cara\s+membuat|puisi|pantun|cerita|lirik|lagu|cuaca|presiden|politik|saham|kripto|crypto|bola|pertandingan|film|game|coding|kode\s+python|javascript|wifi|hack|membobol)\b"
 )
-_PROMO_RE = re.compile(r"\b(promo|bundling|bundle|diskon|paket\s+hemat|kombo|potongan)\b")
+_PROMO_RE = re.compile(r"\b(promonya|promo|bundling|bundle|diskonnya|diskon|paket\s+hemat|kombo|potongan)\b")
 _TREND_MENU_RE = re.compile(
-    r"\b(menu|tren|trend|populer|laris|terlaris|sepi|lambat|prediksi|forecast|porsi|performa|ringkasan|rekap|stok|katsu|americano|matcha\s+latte|es\s+kopi\s+susu|mie\s+goreng\s+spesial|pisang\s+goreng\s+aren|roti\s+bakar\s+cokelat)\b"
+    r"\b(menunya|menu|tren|trend|populer|laris|terlaris|sepi|lambat|prediksi|forecast|porsi|performa|"
+    r"stoknya|stok|kategorinya|kategori|produk|item|cemilan|camilan|snack|minuman|makanan|"
+    r"dimsum|mentai|katsu|americano|matcha|latte|kopi|tubruk|es\s+teh|teh\s+manis|lemon\s+tea|"
+    r"air\s+mineral|mie\s+goreng|pisang\s+goreng|kentang\s+goreng|roti\s+bakar|sambal|roti|pisang|kentang)\b"
 )
+_REPORT_SUMMARY_RE = re.compile(r"\b(ringkasan|rekap)\b")
 _OMZET_RE = re.compile(
-    r"\b(omzet|omset|pendapatan|pemasukan|penjualan|transaksi|rata-rata\s+transaksi|aov|qris|tunai|cash|metode\s+bayar|metode\s+pembayaran|pembayaran)\b"
+    r"\b(omzetnya|omzet|omsetnya|omset|pendapatannya|pendapatan|pemasukannya|pemasukan|"
+    r"penjualannya|penjualan|transaksinya|transaksi|rata-rata\s+transaksi|aov|qris|tunai|cash|"
+    r"metode\s+bayar|metode\s+pembayaran|pembayarannya|pembayaran)\b"
 )
 _AMBIGUOUS_ONLY_RE = re.compile(
     r"^(kenapa|mengapa|yang\s+tadi|lanjut|lanjutkan|itu|kalau\s+kemarin|gimana|bagaimana|terus)\b"
@@ -49,11 +55,7 @@ def classify_topic(question: str, skill: Optional[str] = None) -> TopicClassific
             reason="Rekonsiliasi selisih kas dan rekap shift tersedia langsung di halaman Laporan Owner.",
         )
 
-    # Jika pengguna memilih skill chip eksplisit
-    if skill in ("ringkasan_tren", "saran_promo"):
-        return TopicClassification(status="answered", intent=skill)
-
-    # Pertanyaan jelas di luar operasional laporan Hiroo ditolak sebelum mencocokkan kata menu
+    # Pertanyaan jelas di luar operasional laporan Hiroo ditolak sebelum memeriksa skill maupun mencocokkan kata menu
     if _OUT_OF_SCOPE_EXPLICIT_RE.search(text):
         return TopicClassification(
             status="rejected_out_of_scope",
@@ -61,8 +63,17 @@ def classify_topic(question: str, skill: Optional[str] = None) -> TopicClassific
             reason="outside_hiroo_analytics",
         )
 
+    # Jika pengguna memilih skill chip eksplisit
+    if skill in ("ringkasan_tren", "saran_promo"):
+        return TopicClassification(status="answered", intent=skill)
+
     # Pertanyaan rujukan ambigu tanpa topik jelas pada mode single-turn
-    if _AMBIGUOUS_ONLY_RE.search(text) and not (_PROMO_RE.search(text) or _TREND_MENU_RE.search(text) or _OMZET_RE.search(text)):
+    if _AMBIGUOUS_ONLY_RE.search(text) and not (
+        _PROMO_RE.search(text)
+        or _TREND_MENU_RE.search(text)
+        or _OMZET_RE.search(text)
+        or _REPORT_SUMMARY_RE.search(text)
+    ):
         return TopicClassification(
             status="rejected_out_of_scope",
             intent="out_of_scope",
@@ -78,8 +89,11 @@ def classify_topic(question: str, skill: Optional[str] = None) -> TopicClassific
     if _OMZET_RE.search(text):
         return TopicClassification(status="answered", intent="omzet_harian")
 
+    if _REPORT_SUMMARY_RE.search(text):
+        return TopicClassification(status="answered", intent="ringkasan_tren")
+
     return TopicClassification(
         status="rejected_out_of_scope",
         intent="out_of_scope",
-        reason="outside_hiroo_analytics",
+        reason="needs_semantic_check",
     )

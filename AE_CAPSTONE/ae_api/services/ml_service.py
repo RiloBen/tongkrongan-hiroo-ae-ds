@@ -300,8 +300,8 @@ def _predict_from_joblib(
         "data_source": history_payload["data_source"],
         "is_synthetic": history_payload["is_synthetic"],
         "model_meta": {
-            "model_name": str(artifact.get("model_name") or "Random Forest"),
-            "model_version": str(artifact.get("model_version") or "v1.0-rf"),
+            "model_name": str(artifact.get("model_name") or "Ridge Regression (alpha=10.0)"),
+            "model_version": str(artifact.get("model_version") or "v1.0-ridge"),
             "forecast_horizon_days": horizon_days,
             "evaluation_metrics": {
                 "mae_units": float(eval_metrics.get("mae_units", 0.0)),

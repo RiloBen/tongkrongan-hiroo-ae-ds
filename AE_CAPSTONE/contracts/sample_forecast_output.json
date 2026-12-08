@@ -20,15 +20,57 @@
       "menu_name": "Es Kopi Susu Hiroo",
       "category": "Kopi",
       "official_price_idr": 18000,
-      "predicted_total_units": 78.6,
+      "predicted_total_units": 65.2,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 10.4 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 10.6 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 10.5 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 10.7 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 11.2 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 13.0 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 12.2 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 9.27
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 8.78
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 8.92
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 8.9
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 9.0
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 10.18
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 10.2
+        }
       ]
     },
     {
@@ -37,15 +79,57 @@
       "menu_name": "Americano Dingin",
       "category": "Kopi",
       "official_price_idr": 15000,
-      "predicted_total_units": 53.7,
+      "predicted_total_units": 45.5,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 7.1 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 7.2 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 7.2 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 7.3 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 7.6 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 8.9 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 8.4 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 6.74
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 6.21
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 6.17
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 6.24
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 6.04
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 7.13
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 7.01
+        }
       ]
     },
     {
@@ -54,15 +138,57 @@
       "menu_name": "Cafe Latte Hangat",
       "category": "Kopi",
       "official_price_idr": 20000,
-      "predicted_total_units": 43.6,
+      "predicted_total_units": 37.0,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.8 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.9 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.8 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.9 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 6.2 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 7.2 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 6.8 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 5.43
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 4.84
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 4.86
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 4.9
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 5.0
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 5.97
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 6.0
+        }
       ]
     },
     {
@@ -71,15 +197,57 @@
       "menu_name": "Kopi Tubruk Gula Aren",
       "category": "Kopi",
       "official_price_idr": 12000,
-      "predicted_total_units": 40.5,
+      "predicted_total_units": 31.7,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.4 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.4 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.4 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.5 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.8 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 6.7 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 6.3 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 4.65
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 4.06
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 4.23
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 4.23
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 4.23
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 5.18
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 5.07
+        }
       ]
     },
     {
@@ -88,15 +256,57 @@
       "menu_name": "Matcha Latte Hijau",
       "category": "Non-Kopi",
       "official_price_idr": 22000,
-      "predicted_total_units": 36.8,
+      "predicted_total_units": 24.0,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.9 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.0 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.9 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.0 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.2 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 6.1 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 5.7 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 3.61
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 3.05
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.98
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 3.04
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 3.05
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 4.16
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 4.15
+        }
       ]
     },
     {
@@ -105,15 +315,57 @@
       "menu_name": "Es Lemon Tea Segar",
       "category": "Non-Kopi",
       "official_price_idr": 12000,
-      "predicted_total_units": 35.1,
+      "predicted_total_units": 21.6,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.7 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.7 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.7 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.8 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 5.0 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 5.8 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 5.4 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 3.27
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.68
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.65
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.66
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.76
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 3.75
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 3.81
+        }
       ]
     },
     {
@@ -122,15 +374,57 @@
       "menu_name": "Es Teh Manis",
       "category": "Non-Kopi",
       "official_price_idr": 8000,
-      "predicted_total_units": 33.1,
+      "predicted_total_units": 22.7,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.4 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.5 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.4 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.5 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.7 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 5.5 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 5.1 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 3.28
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.74
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.83
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.9
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.92
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 4.02
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 4.0
+        }
       ]
     },
     {
@@ -139,15 +433,57 @@
       "menu_name": "Air Mineral 600ml",
       "category": "Non-Kopi",
       "official_price_idr": 5000,
-      "predicted_total_units": 30.6,
+      "predicted_total_units": 17.6,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.1 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.1 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.1 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.2 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.3 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 5.1 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 4.7 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.62
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.1
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.11
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.12
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.11
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 3.25
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 3.26
+        }
       ]
     },
     {
@@ -156,15 +492,57 @@
       "menu_name": "Pisang Goreng Aren",
       "category": "Cemilan",
       "official_price_idr": 15000,
-      "predicted_total_units": 28.6,
+      "predicted_total_units": 16.3,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.8 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.9 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.8 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.9 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.1 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 4.7 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 4.4 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.3
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.87
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.92
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.06
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.95
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 3.11
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 3.12
+        }
       ]
     },
     {
@@ -173,15 +551,57 @@
       "menu_name": "Kentang Goreng",
       "category": "Cemilan",
       "official_price_idr": 16000,
-      "predicted_total_units": 28.4,
+      "predicted_total_units": 19.1,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.8 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.8 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.8 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.9 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.0 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 4.7 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 4.4 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.86
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.33
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.33
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.39
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.37
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 3.51
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 3.35
+        }
       ]
     },
     {
@@ -190,15 +610,57 @@
       "menu_name": "Roti Bakar Cokelat Keju",
       "category": "Cemilan",
       "official_price_idr": 18000,
-      "predicted_total_units": 27.9,
+      "predicted_total_units": 12.1,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.7 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.8 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.7 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.8 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 4.0 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 4.6 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 4.3 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.83
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.35
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.36
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.36
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.35
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 2.43
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 2.4
+        }
       ]
     },
     {
@@ -207,15 +669,57 @@
       "menu_name": "Mie Goreng Spesial Hiroo",
       "category": "Makanan",
       "official_price_idr": 22000,
-      "predicted_total_units": 22.1,
+      "predicted_total_units": 13.9,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 2.9 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.0 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 2.9 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.0 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 3.2 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 3.7 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 3.4 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 2.09
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.54
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.53
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.63
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.68
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 2.74
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 2.68
+        }
       ]
     },
     {
@@ -224,15 +728,116 @@
       "menu_name": "Nasi Ayam Katsu Sambal",
       "category": "Makanan",
       "official_price_idr": 25000,
-      "predicted_total_units": 20.0,
+      "predicted_total_units": 13.0,
       "daily_predictions": [
-        { "date": "2026-11-30", "day_name": "Monday", "is_weekend": false, "is_live_music": null, "predicted_units": 2.7 },
-        { "date": "2026-12-01", "day_name": "Tuesday", "is_weekend": false, "is_live_music": null, "predicted_units": 2.7 },
-        { "date": "2026-12-02", "day_name": "Wednesday", "is_weekend": false, "is_live_music": null, "predicted_units": 2.7 },
-        { "date": "2026-12-03", "day_name": "Thursday", "is_weekend": false, "is_live_music": null, "predicted_units": 2.7 },
-        { "date": "2026-12-04", "day_name": "Friday", "is_weekend": false, "is_live_music": null, "predicted_units": 2.9 },
-        { "date": "2026-12-05", "day_name": "Saturday", "is_weekend": true, "is_live_music": null, "predicted_units": 3.3 },
-        { "date": "2026-12-06", "day_name": "Sunday", "is_weekend": true, "is_live_music": null, "predicted_units": 3.0 }
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.85
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.41
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.49
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.6
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.58
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 2.58
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 2.49
+        }
+      ]
+    },
+    {
+      "menu_id": 14,
+      "menu_code": "MAK-03",
+      "menu_name": "Dimsum Mentai",
+      "category": "Makanan",
+      "official_price_idr": 25000,
+      "predicted_total_units": 10.5,
+      "daily_predictions": [
+        {
+          "date": "2026-11-30",
+          "day_name": "Monday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.49
+        },
+        {
+          "date": "2026-12-01",
+          "day_name": "Tuesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.1
+        },
+        {
+          "date": "2026-12-02",
+          "day_name": "Wednesday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.09
+        },
+        {
+          "date": "2026-12-03",
+          "day_name": "Thursday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.16
+        },
+        {
+          "date": "2026-12-04",
+          "day_name": "Friday",
+          "is_weekend": false,
+          "is_live_music": null,
+          "predicted_units": 1.17
+        },
+        {
+          "date": "2026-12-05",
+          "day_name": "Saturday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 2.22
+        },
+        {
+          "date": "2026-12-06",
+          "day_name": "Sunday",
+          "is_weekend": true,
+          "is_live_music": null,
+          "predicted_units": 2.28
+        }
       ]
     }
   ]

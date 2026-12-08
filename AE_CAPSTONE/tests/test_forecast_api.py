@@ -38,9 +38,9 @@ def test_forecast_valid_and_contract(monkeypatch):
     assert resp.status_code == 200
     data = resp.json()
     assert validate_forecast_payload(data) == []
-    assert data["model_meta"]["model_version"] == "v1.0-rf"
-    assert data["model_meta"]["model_name"] == "Random Forest (n=200, depth=4)"
-    assert len(data["menu_forecasts"]) == 13
+    assert data["model_meta"]["model_version"] == "v1.0-ridge"
+    assert data["model_meta"]["model_name"] == "Ridge Regression (alpha=10.0)"
+    assert len(data["menu_forecasts"]) == 14
 
 
 def test_forecast_filter_menu_and_horizon_14(monkeypatch):
@@ -167,7 +167,7 @@ def test_forecast_actual_db_live_joblib_and_503_guard(monkeypatch):
     assert validate_forecast_payload(data) == []
     assert data["data_source"] == "hiroo_actual_db"
     assert data["is_synthetic"] is False
-    assert data["model_meta"]["model_version"] == "v1.0-rf"
+    assert data["model_meta"]["model_version"] == "v1.0-ridge"
     first_daily = data["menu_forecasts"][0]["daily_predictions"]
     assert len(first_daily) == 14
     assert first_daily[0]["date"] == (today_wib + timedelta(days=1)).isoformat()

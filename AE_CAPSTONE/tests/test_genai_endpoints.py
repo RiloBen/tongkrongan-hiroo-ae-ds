@@ -124,14 +124,14 @@ def test_bundling_endpoint_strict_guardrails(monkeypatch):
 def test_ask_endpoint_flows(monkeypatch):
     _setup_env(monkeypatch)
 
-    # 1. Omzet hari ini -> pakai max_date demo (2026-11-29): Rp900.000, 35 transaksi
+    # 1. Omzet hari ini -> pakai max_date demo (2026-11-29): Rp1.714.000, 53 transaksi
     r_omz = client.post("/ai/ask", json={"question": "Berapa omzet hari ini?"}, headers=HEADERS)
     assert r_omz.status_code == 200
     d_omz = r_omz.json()
     assert d_omz["status"] == "answered"
     assert d_omz["intent"] == "omzet_harian"
     assert d_omz["period"] == {"start_date": "2026-11-29", "end_date": "2026-11-29"}
-    assert "Rp900.000" in d_omz["answer_paragraphs"][0]
+    assert "Rp1.714.000" in d_omz["answer_paragraphs"][0]
     assert {p["method"] for p in d_omz["structured_data"]["payment_reference"]["payments"]} == {"cash", "qris"}
 
     # 2. Skill chip saran_promo tanpa teks bebas
@@ -266,10 +266,10 @@ def test_demo_payments_match_payment_reference_csv(monkeypatch):
     )
     assert resp.status_code == 200
     by_method = {p["method"]: p for p in resp.json()["payments"]}
-    assert by_method["cash"]["revenue"] == 70285000.0
-    assert by_method["cash"]["transactions"] == 2374
-    assert by_method["qris"]["revenue"] == 56827000.0
-    assert by_method["qris"]["transactions"] == 1930
+    assert by_method["cash"]["revenue"] == 75614000.0
+    assert by_method["cash"]["transactions"] == 2494
+    assert by_method["qris"]["revenue"] == 60305000.0
+    assert by_method["qris"]["transactions"] == 1976
 
 
 def test_llm_period_extraction_and_validation_fallback(monkeypatch):
@@ -283,11 +283,15 @@ def test_llm_period_extraction_and_validation_fallback(monkeypatch):
         if "parser periode tanggal" in sys_prompt:
             if "agustus sampai september" in ctx.get("question", "").lower():
                 return {
+                    "is_in_scope": True,
+                    "intent": "ringkasan_tren",
                     "date_mentioned": True,
                     "start_date": "2026-08-01",
                     "end_date": "2026-09-30",
                 }, None
             return {
+                "is_in_scope": True,
+                "intent": "ringkasan_tren",
                 "date_mentioned": True,
                 "start_date": "2026-12-01",
                 "end_date": "2026-08-01",  # terbalik / invalid -> harus fallback
@@ -309,7 +313,7 @@ def test_llm_period_extraction_and_validation_fallback(monkeypatch):
     d_ok = r_ok.json()
     assert d_ok["period"] == {"start_date": "2026-08-01", "end_date": "2026-09-30"}
     assert "all_menus" in seen_calls[1]["ctx"]
-    assert len(seen_calls[1]["ctx"]["all_menus"]) == 13
+    assert len(seen_calls[1]["ctx"]["all_menus"]) == 14
     # operational_notes kosong pada pertanyaan berfokus tidak ditimpa template fallback
     assert d_ok["answer_paragraphs"] == ["Ringkasan periode Agustus hingga September selesai disusun."]
 
@@ -321,6 +325,16 @@ def test_llm_period_extraction_and_validation_fallback(monkeypatch):
     )
     assert r_fb.status_code == 200
     assert r_fb.json()["period"] == {"start_date": "2026-10-31", "end_date": "2026-11-29"}
+
+    # 3. Query tanpa isyarat waktu (walau GEMINI_API_KEY aktif) tidak boleh memanggil date-parser LLM ganda
+    calls_before = len(seen_calls)
+    r_dateless = client.post(
+        "/ai/ask",
+        json={"question": "Fokus menu favorit saja", "skill": "ringkasan_tren"},
+        headers=HEADERS,
+    )
+    assert r_dateless.status_code == 200
+    assert len(seen_calls) - calls_before == 1
 
 
 def test_llm_bundling_catalog_selection_respects_guardrails(monkeypatch):
@@ -360,7 +374,7 @@ def test_llm_bundling_catalog_selection_respects_guardrails(monkeypatch):
     )
     assert resp.status_code == 200
     data = resp.json()
-    assert len(seen_bundling_ctx["menus"]) == 13
+    assert len(seen_bundling_ctx["menus"]) == 14
     recs = data["structured_data"]["promo_bundling_recommendations"]
     assert len(recs) == 1
     assert recs[0]["bundle_title"] == "Paket Snak Sore Hiroo"
@@ -371,3 +385,65 @@ def test_llm_bundling_catalog_selection_respects_guardrails(monkeypatch):
     slow_p = recs[0]["paired_items"][1]["official_price_idr"]
     ok, err = validate_bundle_pricing(hero_p, slow_p, recs[0]["promo_price_idr"])
     assert ok, err
+
+
+def test_hybrid_guardrail_nlu_fallback_english_and_out_of_scope(monkeypatch):
+    _setup_env(monkeypatch)
+    # 1. Offline tanpa GEMINI_API_KEY -> English question tetap ditolak deterministik (llm_called=False)
+    r_offline = client.post(
+        "/ai/ask",
+        json={"question": "What were our top selling snacks last week?"},
+        headers=HEADERS,
+    )
+    assert r_offline.status_code == 200
+    assert r_offline.json()["status"] == "rejected_out_of_scope"
+    assert r_offline.json()["llm_called"] is False
+
+    # 2. Dengan GEMINI_API_KEY -> English/parafrasa & out-of-scope terselubung diarahkan 1x via NLU
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-live-key")
+
+    def fake_nlu(sys_prompt, user_prompt, **_kwargs):
+        ctx = json.loads(user_prompt)
+        q = ctx.get("question", "").lower()
+        if "router topik dan parser periode" in sys_prompt:
+            if "top selling snacks" in q:
+                return {
+                    "is_in_scope": True,
+                    "intent": "ringkasan_tren",
+                    "date_mentioned": True,
+                    "start_date": "2026-11-23",
+                    "end_date": "2026-11-29",
+                }, None
+            return {
+                "is_in_scope": False,
+                "intent": "out_of_scope",
+                "date_mentioned": False,
+                "start_date": None,
+                "end_date": None,
+            }, None
+        return {
+            "executive_summary": "Cemilan terlaris minggu lalu adalah Pisang Goreng Aren dan Kentang Goreng.",
+            "operational_notes": [],
+        }, None
+
+    monkeypatch.setattr("ae_api.services.genai_service.generate_structured_json", fake_nlu)
+
+    r_en = client.post(
+        "/ai/ask",
+        json={"question": "What were our top selling snacks last week?"},
+        headers=HEADERS,
+    )
+    assert r_en.status_code == 200
+    assert r_en.json()["status"] == "answered"
+    assert r_en.json()["intent"] == "ringkasan_tren"
+    assert r_en.json()["period"] == {"start_date": "2026-11-23", "end_date": "2026-11-29"}
+    assert "Pisang Goreng Aren" in r_en.json()["answer_paragraphs"][0]
+
+    r_hidden_oos = client.post(
+        "/ai/ask",
+        json={"question": "Rekomendasi sewa ruko di daerah Tebet dong"},
+        headers=HEADERS,
+    )
+    assert r_hidden_oos.status_code == 200
+    assert r_hidden_oos.json()["status"] == "rejected_out_of_scope"
+    assert r_hidden_oos.json()["llm_called"] is True
