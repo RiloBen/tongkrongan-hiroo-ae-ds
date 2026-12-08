@@ -171,7 +171,7 @@ flowchart TD
 
 2. **Bahan Data yang Masuk:**
    Ada dua sumber bahan utama di mode ini:
-   - **Snapshot DS ([AE_CAPSTONE/data/demo_snapshot/] tongkrongan-hiroo/AE_CAPSTONE/data/demo_snapshot):** berisi data penjualan sintetis selama 121 hari (`2026-08-01` s/d `2026-11-29`), yaitu `kpi_reference.json`, `daily_reference.csv`, `menus.csv`, `menu_reference.csv`, `menu_daily_reference.csv`, dan `payment_reference.csv`. `config.py` memprioritaskan folder snapshot AE ini terlebih dahulu sebelum fallback ke `DS_CAPSTONE/outputs/demo` (tetap bisa di-override lewat `AE_DEMO_DIR`).
+   - **Snapshot DS ([AE_CAPSTONE/data/demo_snapshot/] tongkrongan-hiroo/AE_CAPSTONE/data/demo_snapshot):** berisi data penjualan sintetis selama 121 hari (`2026-08-01` s/d `2026-11-29`), yaitu `kpi_reference.json`, `daily_reference.csv`, `menus.csv`, `menu_daily_reference.csv`, dan `payment_reference.csv`. `config.py` memprioritaskan folder snapshot AE ini terlebih dahulu sebelum fallback ke `DS_CAPSTONE/outputs/demo` (tetap bisa di-override lewat `AE_DEMO_DIR`).
    - **Artefak Prediksi AE-1 (`ml_service.py`):** di Mode Demo, `ml_service` khusus membaca `models/forecast_latest.json` (`model_mode: "json_artifact"`, atau fallback `contracts/sample_forecast_output.json`) **tanpa mengimpor library ML berat** sehingga tetap lolos batas `< 250 MB` Vercel.
 
 3. **Kenapa Tanggal Acuan Terkunci di `2026-11-29`?**
@@ -434,7 +434,7 @@ Saat pindah dari laptop (`demo_csv`) ke kondisi Production (`actual_db`), ada be
 | **SRS-F03** | `POST /ai/insights` | Menghasilkan ringkasan eksekutif & catatan operasional berbasis data DS (`kpi`, `daily`, `menus`, `payments` / `payment_reference`) + proyeksi AE-1. |
 | **SRS-F04** | `POST /ai/bundling` | Menghasilkan maksimal `1..3` paket bundling (default `2`) pasangan menu `hero` + `slow_moving` yang lolos guardrail harga ketat. |
 | **SRS-F05** | `POST /ai/ask` | Chat **Single-Turn Stateless** (hemat token, meneruskan `owner_question` ke Gemini tanpa mengirim riwayat chat lama) untuk 3 intent analitik: `ringkasan_tren`, `saran_promo`, dan `omzet_harian` (termasuk pertanyaan **Tunai vs QRIS**). |
-| **SRS-F06** | `topic_guardrail.py` | Pertanyaan di luar cakupan kafe ditolak (`rejected_out_of_scope`); pertanyaan `selisih kas`, `tutup shift`, `tekor`, `uang laci` dialihkan ke Dashboard (`redirected_to_dashboard`, `llm_called: false`). |
+| **SRS-F06** | `topic_guardrail.py` & NLU fallback | Pertanyaan di luar cakupan kafe ditolak (`rejected_out_of_scope`; *fast-reject* untuk topik luar eksplisit dan fallback NLU ringan saat online untuk parafrasa/bahasa Inggris); pertanyaan `selisih kas`, `tutup shift`, `tekor`, `uang laci` dialihkan ke Dashboard (`redirected_to_dashboard`). |
 | **SRS-F07** | `bundling_guardrail.py` | Diskon paket promo wajib `<= 15%`, potongan maksimal `<= Rp4.000`, harga promo `>= (Harga Hero + Rp5.000)`, kategori valid 4 enum (`Kopi`, `Non-Kopi`, `Makanan`, `Cemilan`), serta dilarang menyebut klaim HPP/margin/laba bersih. |
 
 ### 3.4 Kebutuhan Non-Fungsional (`Non-Functional Requirements`)
@@ -466,13 +466,13 @@ Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -
   "data_source": "synthetic_csv",
   "is_synthetic": true,
   "model_meta": {
-    "model_name": "Random Forest (n=200, depth=4)",
-    "model_version": "v1.0-rf",
+    "model_name": "Ridge Regression (alpha=10.0)",
+    "model_version": "v1.0-ridge",
     "forecast_horizon_days": 7,
     "evaluation_metrics": {
-      "mae_units": 1.9944,
-      "rmse_units": 2.5834,
-      "wape_pct": 38.59
+      "mae_units": 2.1674,
+      "rmse_units": 2.9476,
+      "wape_pct": 42.25
     }
   },
   "menu_forecasts": [
@@ -482,14 +482,14 @@ Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -
       "menu_name": "Es Kopi Susu Hiroo",
       "category": "Kopi",
       "official_price_idr": 18000,
-      "predicted_total_units": 77.1,
+      "predicted_total_units": 65.2,
       "daily_predictions": [
         {
           "date": "2026-11-30",
           "day_name": "Monday",
           "is_weekend": false,
           "is_live_music": null,
-          "predicted_units": 9.24
+          "predicted_units": 9.27
         }
       ]
     }
@@ -518,16 +518,16 @@ Seluruh komunikasi internal (`AE-1 -> AE-2`) dan eksternal (`ae_api -> Express -
        "data_disclaimer": "Analisis menggunakan data sintetis demo (bukan transaksi aktual Hiroo). Tanpa perhitungan HPP/margin.",
        "executive_summary": "...",
        "highlights": {
-         "top_menus": [{ "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "units_sold": 1314, "revenue_idr": 23652000 }],
-         "slow_menus": [{ "menu_id": 13, "menu_name": "Nasi Ayam Katsu Sambal", "units_sold": 333, "revenue_idr": 8325000 }],
-         "forecast_top_next_7d": [{ "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "predicted_units": 77.1 }]
+         "top_menus": [{ "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "units_sold": 1296, "revenue_idr": 23328000 }],
+         "slow_menus": [{ "menu_id": 14, "menu_name": "Dimsum Mentai", "units_sold": 346, "revenue_idr": 8650000 }],
+         "forecast_top_next_7d": [{ "menu_id": 1, "menu_name": "Es Kopi Susu Hiroo", "predicted_units": 65.2 }]
        },
        "payments": [],
        "payment_reference": {
          "period": { "start_date": "2026-08-01", "end_date": "2026-11-29" },
          "payments": [
-           { "method": "cash", "revenue": 70285000.0, "transactions": 2374, "data_source": "synthetic_csv" },
-           { "method": "qris", "revenue": 56827000.0, "transactions": 1930, "data_source": "synthetic_csv" }
+           { "method": "cash", "revenue": 75614000.0, "transactions": 2494, "data_source": "synthetic_csv" },
+           { "method": "qris", "revenue": 60305000.0, "transactions": 1976, "data_source": "synthetic_csv" }
          ]
        },
        "operational_notes": ["..."],

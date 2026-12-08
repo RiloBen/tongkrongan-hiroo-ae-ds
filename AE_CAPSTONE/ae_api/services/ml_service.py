@@ -314,7 +314,7 @@ def _predict_from_joblib(
 
 
 def get_forecast(horizon_days: int = 7, menu_id: Optional[int] = None) -> dict[str, Any]:
-    """Mengembalikan prediksi permintaan sesuai kontrak JSON §6.1 dengan validasi ketat."""
+    """Mengembalikan prediksi permintaan sesuai kontrak JSON dengan validasi ketat."""
     if isinstance(horizon_days, bool) or not isinstance(horizon_days, int) or not (1 <= horizon_days <= 14):
         raise HTTPException(status_code=422, detail="'horizon_days' harus integer antara 1 dan 14.")
     if menu_id is not None:

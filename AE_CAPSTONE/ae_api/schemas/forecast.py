@@ -1,4 +1,4 @@
-"""Skema Pydantic untuk kontrak ML Forecast (§6.1 & GET /ai/forecast)."""
+"""Skema Pydantic untuk kontrak ML Forecast (GET /ai/forecast)."""
 from typing import Optional
 from pydantic import BaseModel, Field
 
