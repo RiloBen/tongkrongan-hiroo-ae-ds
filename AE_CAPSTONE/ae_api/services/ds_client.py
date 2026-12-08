@@ -1,7 +1,7 @@
 """Konektor sumber data DS (analytics_payload body, DS FastAPI, atau demo CSV snapshot)."""
 import csv
 import json
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Optional
 from zoneinfo import ZoneInfo
@@ -60,6 +60,69 @@ def get_reference_date() -> date:
             if end_str:
                 return date.fromisoformat(end_str)
     return datetime.now(WIB_TZ).date()
+
+
+def _normalize_payments(raw_payments: list[dict[str, Any]], default_source: str) -> list[dict[str, Any]]:
+    """Menormalisasi daftar ringkasan metode pembayaran (cash, qris, dll.) dalam urutan konsisten."""
+    by_method: dict[str, dict[str, Any]] = {}
+    for p in raw_payments:
+        method = str(p.get("method", "")).strip().lower()
+        if not method:
+            continue
+        by_method[method] = {
+            "method": method,
+            "revenue": round(float(p.get("revenue", 0.0)), 2),
+            "transactions": int(round(float(p.get("transactions", 0)))),
+            "data_source": str(p.get("data_source") or default_source),
+        }
+
+    ordered: list[dict[str, Any]] = []
+    for base_method in ("cash", "qris"):
+        ordered.append(
+            by_method.pop(
+                base_method,
+                {
+                    "method": base_method,
+                    "revenue": 0.0,
+                    "transactions": 0,
+                    "data_source": default_source,
+                },
+            )
+        )
+    for method in sorted(by_method):
+        ordered.append(by_method[method])
+    return ordered
+
+
+def _load_demo_payments(
+    s_str: str,
+    e_str: str,
+    demo_dir: Path,
+    source_name: str,
+) -> tuple[list[dict[str, Any]], Optional[dict[str, Any]]]:
+    """Membaca payment_reference.csv; mengisi payments langsung bila periode cocok, dan payment_reference penuh sebagai konteks."""
+    pay_csv = demo_dir / "payment_reference.csv"
+    if not pay_csv.exists():
+        return [], None
+
+    with pay_csv.open("r", encoding="utf-8", newline="") as f:
+        ref_payments = _normalize_payments(list(csv.DictReader(f)), source_name)
+
+    kpi_period: Optional[dict[str, str]] = None
+    kpi_json = demo_dir / "kpi_reference.json"
+    if kpi_json.exists():
+        kpi_data = json.loads(kpi_json.read_text(encoding="utf-8"))
+        raw_period = kpi_data.get("period")
+        if isinstance(raw_period, dict) and raw_period.get("start_date") and raw_period.get("end_date"):
+            kpi_period = {
+                "start_date": str(raw_period["start_date"]),
+                "end_date": str(raw_period["end_date"]),
+            }
+
+    ref_bundle = {"period": kpi_period, "payments": ref_payments}
+    if kpi_period and kpi_period["start_date"] == s_str and kpi_period["end_date"] == e_str:
+        return ref_payments, ref_bundle
+    return [], ref_bundle
 
 
 def _enrich_menus(menus_list: list[dict[str, Any]], catalog: dict[int, dict[str, Any]]) -> list[dict[str, Any]]:
@@ -157,6 +220,7 @@ def _load_demo_csv_dashboard(start_date: date, end_date: date, demo_dir: Path, c
             m["price"] = int(round(m["revenue"] / m["units_sold"]))
 
     menus_sorted = _enrich_menus(list(menu_agg.values()), catalog)
+    payments_sorted, payment_reference = _load_demo_payments(s_str, e_str, demo_dir, source_name)
     aov = round(total_revenue / total_transactions, 2) if total_transactions > 0 else 0.0
 
     return {
@@ -172,6 +236,8 @@ def _load_demo_csv_dashboard(start_date: date, end_date: date, demo_dir: Path, c
         },
         "daily": daily_rows,
         "menus": menus_sorted,
+        "payments": payments_sorted,
+        "payment_reference": payment_reference,
         "has_data": bool(total_transactions > 0),
     }
 
@@ -203,6 +269,7 @@ def fetch_analytics_dashboard(
             "kpi": kpi,
             "daily": list(analytics_payload.get("daily", [])),
             "menus": _enrich_menus(list(analytics_payload.get("menus", [])), catalog),
+            "payments": _normalize_payments(list(analytics_payload.get("payments", [])), data_source),
             "has_data": has_data,
         }
 
@@ -220,7 +287,9 @@ def fetch_analytics_dashboard(
             if resp.status_code != 200:
                 raise ServiceUnavailableError(f"DS API mengembalikan HTTP {resp.status_code}.")
             payload = resp.json()
+            data_source = str(payload.get("data_source", "hiroo_actual_db"))
             payload["menus"] = _enrich_menus(list(payload.get("menus", [])), catalog)
+            payload["payments"] = _normalize_payments(list(payload.get("payments", [])), data_source)
             return payload
         except httpx.HTTPError as exc:
             raise ServiceUnavailableError(f"Koneksi ke DS API gagal: {exc}") from exc
@@ -232,3 +301,41 @@ def fetch_analytics_dashboard(
         )
 
     return _load_demo_csv_dashboard(start_date, end_date, settings.demo_dir, catalog)
+
+
+def fetch_menu_daily_history(end_date: date, lookback_days: int = 28) -> dict[str, Any]:
+    """Mengambil historis harian per menu dari DS API untuk inferensi .joblib mode production."""
+    settings = get_settings()
+    if settings.runtime_mode == "demo_csv":
+        raise ServiceUnavailableError("fetch_menu_daily_history hanya dipakai pada mode production (non-demo_csv).")
+    if not settings.ds_api_url:
+        raise ServiceUnavailableError(
+            f"AE_RUNTIME_MODE='{settings.runtime_mode}' memerlukan DS_API_URL untuk inferensi .joblib."
+        )
+    if not settings.ds_api_key:
+        raise ServiceUnavailableError("DS_API_KEY belum dikonfigurasi untuk memanggil DS_API_URL.")
+
+    start_date = end_date - timedelta(days=max(1, lookback_days) - 1)
+    try:
+        resp = httpx.get(
+            f"{settings.ds_api_url}/analytics/menu-daily",
+            params={"start_date": start_date.isoformat(), "end_date": end_date.isoformat()},
+            headers={"x-service-key": settings.ds_api_key},
+            timeout=5.0,
+        )
+    except httpx.HTTPError as exc:
+        raise ServiceUnavailableError(f"Koneksi ke DS API (/analytics/menu-daily) gagal: {exc}") from exc
+
+    if resp.status_code != 200:
+        raise ServiceUnavailableError(f"DS API (/analytics/menu-daily) mengembalikan HTTP {resp.status_code}.")
+
+    payload = resp.json()
+    data_source = str(payload.get("data_source") or "hiroo_actual_db")
+    is_synthetic = bool(payload.get("is_synthetic", data_source.startswith("synthetic")))
+    return {
+        "data_source": data_source,
+        "is_synthetic": is_synthetic,
+        "end_date": end_date,
+        "catalog": load_catalog_map(),
+        "rows": list(payload.get("rows", [])),
+    }

@@ -1,6 +1,7 @@
 # Dependensi Training ML, EDA, & Testing Lokal / Colab (tidak di-deploy ke Vercel)
 -r requirements.txt
 scikit-learn>=1.5,<2
+xgboost>=2.0,<4
 pandas>=2.2,<3.1
 numpy>=1.26,<3
 joblib>=1.4,<2

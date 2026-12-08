@@ -17,7 +17,7 @@ class PeriodRange(BaseModel):
 class InsightsRequest(BaseModel):
     start_date: date
     end_date: date
-    force_refresh: bool = False
+    question_focus: Optional[str] = Field(default=None, max_length=300)
     analytics_payload: Optional[dict[str, Any]] = None
 
     @model_validator(mode="after")
@@ -39,6 +39,18 @@ class ForecastTopItem(BaseModel):
     predicted_units: float
 
 
+class PaymentMethodItem(BaseModel):
+    method: str
+    revenue: float
+    transactions: int
+    data_source: str = "synthetic_csv"
+
+
+class PaymentReferenceSummary(BaseModel):
+    period: Optional[PeriodRange] = None
+    payments: list[PaymentMethodItem] = Field(default_factory=list)
+
+
 class InsightsHighlights(BaseModel):
     top_menus: list[MenuMetricItem] = Field(default_factory=list)
     slow_menus: list[MenuMetricItem] = Field(default_factory=list)
@@ -53,11 +65,11 @@ class InsightsResponse(BaseModel):
     is_synthetic: bool
     has_data: bool
     generation_mode: str
-    cached: bool = False
-    cooldown_seconds_remaining: int = 0
     data_disclaimer: str
     executive_summary: str
     highlights: InsightsHighlights
+    payments: list[PaymentMethodItem] = Field(default_factory=list)
+    payment_reference: Optional[PaymentReferenceSummary] = None
     operational_notes: list[str] = Field(default_factory=list)
     fallback_reason: Optional[str] = None
 
@@ -66,7 +78,7 @@ class BundlingRequest(BaseModel):
     start_date: date
     end_date: date
     max_bundles: int = Field(default=2, ge=1, le=3)
-    force_refresh: bool = False
+    question_focus: Optional[str] = Field(default=None, max_length=300)
     analytics_payload: Optional[dict[str, Any]] = None
 
     @model_validator(mode="after")
@@ -100,10 +112,10 @@ class BundlingResponse(BaseModel):
     data_source: str
     is_synthetic: bool
     generation_mode: str
-    cached: bool = False
-    cooldown_seconds_remaining: int = 0
     data_disclaimer: str
     promo_bundling_recommendations: list[BundleRecommendation] = Field(default_factory=list)
+    payments: list[PaymentMethodItem] = Field(default_factory=list)
+    payment_reference: Optional[PaymentReferenceSummary] = None
     fallback_reason: Optional[str] = None
 
 
@@ -112,7 +124,6 @@ class AskRequest(BaseModel):
     skill: Optional[Literal["ringkasan_tren", "saran_promo"]] = None
     start_date: Optional[date] = None
     end_date: Optional[date] = None
-    force_refresh: bool = False
     analytics_payload: Optional[dict[str, Any]] = None
 
     @model_validator(mode="after")
@@ -144,8 +155,6 @@ class AskResponse(BaseModel):
     has_data: bool
     llm_called: bool
     generation_mode: str
-    cached: bool = False
-    cooldown_seconds_remaining: int = 0
     answer_paragraphs: list[str]
     structured_data: Optional[dict[str, Any]] = None
     source_label: str
