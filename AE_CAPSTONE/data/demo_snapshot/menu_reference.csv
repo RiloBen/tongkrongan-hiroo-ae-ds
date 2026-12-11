@@ -1,14 +1,15 @@
 menu_id,name,category,units_sold,revenue,data_source
-1,Es Kopi Susu Hiroo,Kopi,1314,23652000.0,synthetic_csv
-2,Americano Dingin,Kopi,898,13470000.0,synthetic_csv
-3,Cafe Latte Hangat,Kopi,730,14600000.0,synthetic_csv
-4,Kopi Tubruk Gula Aren,Kopi,677,8124000.0,synthetic_csv
-5,Matcha Latte Hijau,Non-Kopi,617,13574000.0,synthetic_csv
-6,Es Lemon Tea Segar,Non-Kopi,587,7044000.0,synthetic_csv
-7,Es Teh Manis,Non-Kopi,554,4432000.0,synthetic_csv
-8,Air Mineral 600ml,Non-Kopi,511,2555000.0,synthetic_csv
-9,Pisang Goreng Aren,Cemilan,478,7170000.0,synthetic_csv
-10,Kentang Goreng,Cemilan,476,7616000.0,synthetic_csv
-11,Roti Bakar Cokelat Keju,Cemilan,466,8388000.0,synthetic_csv
-12,Mie Goreng Spesial Hiroo,Makanan,371,8162000.0,synthetic_csv
-13,Nasi Ayam Katsu Sambal,Makanan,333,8325000.0,synthetic_csv
+1,Es Kopi Susu Hiroo,Kopi,1296,23328000.0,synthetic_csv
+2,Americano Dingin,Kopi,951,14265000.0,synthetic_csv
+3,Cafe Latte Hangat,Kopi,759,15180000.0,synthetic_csv
+4,Kopi Tubruk Gula Aren,Kopi,671,8052000.0,synthetic_csv
+5,Matcha Latte Hijau,Non-Kopi,602,13244000.0,synthetic_csv
+7,Es Teh Manis,Non-Kopi,576,4608000.0,synthetic_csv
+6,Es Lemon Tea Segar,Non-Kopi,537,6444000.0,synthetic_csv
+8,Air Mineral 600ml,Non-Kopi,505,2525000.0,synthetic_csv
+9,Pisang Goreng Aren,Cemilan,458,6870000.0,synthetic_csv
+10,Kentang Goreng,Cemilan,455,7280000.0,synthetic_csv
+11,Roti Bakar Cokelat Keju,Cemilan,435,7830000.0,synthetic_csv
+12,Mie Goreng Spesial Hiroo,Makanan,394,8668000.0,synthetic_csv
+13,Nasi Ayam Katsu Sambal,Makanan,359,8975000.0,synthetic_csv
+14,Dimsum Mentai,Makanan,346,8650000.0,synthetic_csv

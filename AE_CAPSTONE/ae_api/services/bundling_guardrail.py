@@ -318,6 +318,7 @@ def apply_llm_bundle_enhancements(
 
             if built:
                 return built, True
+            return candidates, False
 
     updated: list[dict[str, Any]] = []
     any_applied = False

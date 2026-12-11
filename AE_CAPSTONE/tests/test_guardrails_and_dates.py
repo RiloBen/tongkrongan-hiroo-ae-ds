@@ -114,3 +114,25 @@ def test_ten_out_of_context_questions_rejected(out_of_context_q):
     c = classify_topic(out_of_context_q)
     assert c.status == "rejected_out_of_scope"
     assert c.intent == "out_of_scope"
+
+
+def test_category_sales_not_misrouted_and_semantic_reason():
+    # "penjualan cemilan" & menu spesifik harus mengarah ke ringkasan_tren (rincian menu), bukan omzet_harian
+    for q in ("penjualan cemilan minggu ini", "Berapa penjualan es teh manis?", "Dimsum Mentai laku berapa?"):
+        c_menu = classify_topic(q)
+        assert c_menu.status == "answered" and c_menu.intent == "ringkasan_tren"
+
+    # "rekap/ringkasan omzet" & imbuhan "-nya" mengarah ke omzet_harian (bukan nyasar ke ringkasan_tren atau ambigu)
+    for q in ("Rekap omzet hari ini", "Bagaimana omzetnya hari ini?"):
+        c_omz = classify_topic(q)
+        assert c_omz.status == "answered" and c_omz.intent == "omzet_harian"
+
+    # Pertanyaan Inggris / parafrasa yang lolos filter cepat ditandai needs_semantic_check
+    c_en = classify_topic("What were our top selling snacks last week?")
+    assert c_en.status == "rejected_out_of_scope"
+    assert c_en.reason == "needs_semantic_check"
+
+    # Out-of-scope eksplisit (termasuk saat skill chip aktif) ditolak keras sebagai outside_hiroo_analytics
+    c_hard = classify_topic("Resep rahasia mie goreng?", skill="saran_promo")
+    assert c_hard.status == "rejected_out_of_scope"
+    assert c_hard.reason == "outside_hiroo_analytics"

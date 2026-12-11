@@ -6,858 +6,858 @@
     "end_date": "2026-11-29"
   },
   "kpi": {
-    "total_revenue": 127112000.0,
-    "total_transactions": 4304,
-    "average_order_value": 29533.46,
-    "units_sold": 8012,
+    "total_revenue": 135919000.0,
+    "total_transactions": 4470,
+    "average_order_value": 30406.94,
+    "units_sold": 8344,
     "currency": "IDR"
   },
   "daily": [
     {
       "date": "2026-08-01",
-      "revenue": 1163000.0,
+      "revenue": 1285000.0,
       "transactions": 39,
-      "units_sold": 74,
+      "units_sold": 75,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-02",
-      "revenue": 1133000.0,
-      "transactions": 37,
-      "units_sold": 70,
+      "revenue": 1305000.0,
+      "transactions": 42,
+      "units_sold": 80,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-03",
-      "revenue": 675000.0,
-      "transactions": 26,
-      "units_sold": 48,
+      "revenue": 657000.0,
+      "transactions": 24,
+      "units_sold": 42,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-04",
-      "revenue": 591000.0,
-      "transactions": 26,
-      "units_sold": 37,
+      "revenue": 1109000.0,
+      "transactions": 31,
+      "units_sold": 69,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-05",
-      "revenue": 738000.0,
-      "transactions": 26,
-      "units_sold": 44,
+      "revenue": 1238000.0,
+      "transactions": 42,
+      "units_sold": 75,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-06",
-      "revenue": 872000.0,
-      "transactions": 26,
-      "units_sold": 52,
+      "revenue": 1093000.0,
+      "transactions": 33,
+      "units_sold": 65,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-07",
-      "revenue": 1206000.0,
-      "transactions": 40,
-      "units_sold": 76,
+      "revenue": 992000.0,
+      "transactions": 32,
+      "units_sold": 61,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-08",
-      "revenue": 1128000.0,
-      "transactions": 37,
-      "units_sold": 72,
+      "revenue": 1302000.0,
+      "transactions": 47,
+      "units_sold": 80,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-09",
-      "revenue": 1217000.0,
-      "transactions": 44,
-      "units_sold": 79,
+      "revenue": 1196000.0,
+      "transactions": 39,
+      "units_sold": 69,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-10",
-      "revenue": 902000.0,
-      "transactions": 31,
-      "units_sold": 59,
+      "revenue": 894000.0,
+      "transactions": 35,
+      "units_sold": 58,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-11",
-      "revenue": 879000.0,
-      "transactions": 32,
-      "units_sold": 54,
+      "revenue": 680000.0,
+      "transactions": 28,
+      "units_sold": 43,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-12",
-      "revenue": 790000.0,
-      "transactions": 33,
-      "units_sold": 54,
+      "revenue": 872000.0,
+      "transactions": 30,
+      "units_sold": 56,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-13",
-      "revenue": 1336000.0,
+      "revenue": 1382000.0,
       "transactions": 42,
-      "units_sold": 84,
+      "units_sold": 85,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-14",
-      "revenue": 962000.0,
-      "transactions": 31,
-      "units_sold": 63,
+      "revenue": 536000.0,
+      "transactions": 22,
+      "units_sold": 33,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-15",
-      "revenue": 1322000.0,
-      "transactions": 46,
-      "units_sold": 84,
+      "revenue": 1607000.0,
+      "transactions": 48,
+      "units_sold": 94,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-16",
-      "revenue": 807000.0,
-      "transactions": 32,
-      "units_sold": 51,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-17",
-      "revenue": 737000.0,
-      "transactions": 28,
-      "units_sold": 45,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-18",
-      "revenue": 1006000.0,
-      "transactions": 36,
+      "revenue": 999000.0,
+      "transactions": 34,
       "units_sold": 60,
       "data_source": "synthetic_csv"
     },
     {
+      "date": "2026-08-17",
+      "revenue": 1195000.0,
+      "transactions": 48,
+      "units_sold": 72,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-08-18",
+      "revenue": 522000.0,
+      "transactions": 23,
+      "units_sold": 36,
+      "data_source": "synthetic_csv"
+    },
+    {
       "date": "2026-08-19",
-      "revenue": 847000.0,
+      "revenue": 871000.0,
       "transactions": 31,
       "units_sold": 54,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-20",
-      "revenue": 1258000.0,
-      "transactions": 42,
-      "units_sold": 78,
+      "revenue": 1087000.0,
+      "transactions": 33,
+      "units_sold": 67,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-08-21",
-      "revenue": 650000.0,
-      "transactions": 23,
-      "units_sold": 40,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-22",
-      "revenue": 1153000.0,
-      "transactions": 39,
-      "units_sold": 69,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-23",
-      "revenue": 1450000.0,
-      "transactions": 50,
-      "units_sold": 92,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-24",
-      "revenue": 1001000.0,
-      "transactions": 33,
-      "units_sold": 62,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-25",
-      "revenue": 662000.0,
-      "transactions": 27,
-      "units_sold": 45,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-26",
-      "revenue": 1202000.0,
-      "transactions": 37,
-      "units_sold": 74,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-27",
-      "revenue": 904000.0,
-      "transactions": 34,
-      "units_sold": 60,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-28",
-      "revenue": 1642000.0,
-      "transactions": 45,
-      "units_sold": 101,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-29",
-      "revenue": 1952000.0,
-      "transactions": 63,
-      "units_sold": 126,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-30",
-      "revenue": 1623000.0,
-      "transactions": 52,
-      "units_sold": 104,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-08-31",
-      "revenue": 677000.0,
-      "transactions": 26,
-      "units_sold": 41,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-01",
-      "revenue": 812000.0,
-      "transactions": 29,
-      "units_sold": 51,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-02",
-      "revenue": 807000.0,
-      "transactions": 31,
-      "units_sold": 50,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-03",
-      "revenue": 903000.0,
-      "transactions": 31,
+      "revenue": 935000.0,
+      "transactions": 30,
       "units_sold": 58,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-09-04",
-      "revenue": 1059000.0,
-      "transactions": 30,
-      "units_sold": 64,
+      "date": "2026-08-22",
+      "revenue": 1479000.0,
+      "transactions": 50,
+      "units_sold": 98,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-09-05",
-      "revenue": 1099000.0,
-      "transactions": 38,
+      "date": "2026-08-23",
+      "revenue": 1132000.0,
+      "transactions": 37,
       "units_sold": 71,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-09-06",
-      "revenue": 1286000.0,
-      "transactions": 39,
-      "units_sold": 78,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-07",
-      "revenue": 1065000.0,
-      "transactions": 39,
-      "units_sold": 64,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-08",
-      "revenue": 633000.0,
-      "transactions": 22,
-      "units_sold": 39,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-09",
-      "revenue": 812000.0,
-      "transactions": 28,
-      "units_sold": 54,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-10",
-      "revenue": 908000.0,
-      "transactions": 27,
-      "units_sold": 55,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-11",
-      "revenue": 851000.0,
-      "transactions": 24,
-      "units_sold": 51,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-12",
-      "revenue": 1282000.0,
-      "transactions": 52,
-      "units_sold": 81,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-13",
-      "revenue": 1544000.0,
-      "transactions": 45,
-      "units_sold": 92,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-14",
-      "revenue": 899000.0,
-      "transactions": 33,
-      "units_sold": 56,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-15",
-      "revenue": 914000.0,
-      "transactions": 31,
-      "units_sold": 56,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-16",
-      "revenue": 769000.0,
-      "transactions": 25,
-      "units_sold": 48,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-17",
-      "revenue": 1222000.0,
-      "transactions": 37,
-      "units_sold": 76,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-18",
-      "revenue": 931000.0,
+      "date": "2026-08-24",
+      "revenue": 730000.0,
       "transactions": 30,
-      "units_sold": 60,
+      "units_sold": 47,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-09-19",
-      "revenue": 1272000.0,
-      "transactions": 38,
-      "units_sold": 81,
+      "date": "2026-08-25",
+      "revenue": 1017000.0,
+      "transactions": 41,
+      "units_sold": 65,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-09-20",
-      "revenue": 1266000.0,
-      "transactions": 42,
-      "units_sold": 81,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-21",
-      "revenue": 941000.0,
-      "transactions": 31,
-      "units_sold": 61,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-22",
-      "revenue": 1236000.0,
-      "transactions": 35,
-      "units_sold": 79,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-23",
-      "revenue": 908000.0,
-      "transactions": 30,
-      "units_sold": 62,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-24",
-      "revenue": 1044000.0,
+      "date": "2026-08-26",
+      "revenue": 1155000.0,
       "transactions": 32,
-      "units_sold": 68,
+      "units_sold": 73,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-09-25",
-      "revenue": 999000.0,
-      "transactions": 36,
-      "units_sold": 64,
+      "date": "2026-08-27",
+      "revenue": 1343000.0,
+      "transactions": 43,
+      "units_sold": 85,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-09-26",
-      "revenue": 1218000.0,
-      "transactions": 47,
-      "units_sold": 82,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-27",
-      "revenue": 962000.0,
+      "date": "2026-08-28",
+      "revenue": 1049000.0,
       "transactions": 36,
       "units_sold": 66,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-09-28",
-      "revenue": 1055000.0,
-      "transactions": 33,
-      "units_sold": 64,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-29",
-      "revenue": 855000.0,
-      "transactions": 28,
-      "units_sold": 52,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-09-30",
-      "revenue": 994000.0,
-      "transactions": 32,
-      "units_sold": 60,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-10-01",
-      "revenue": 1063000.0,
+      "date": "2026-08-29",
+      "revenue": 1323000.0,
       "transactions": 41,
-      "units_sold": 67,
+      "units_sold": 84,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-02",
-      "revenue": 1212000.0,
-      "transactions": 45,
-      "units_sold": 78,
+      "date": "2026-08-30",
+      "revenue": 1453000.0,
+      "transactions": 46,
+      "units_sold": 91,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-03",
-      "revenue": 1355000.0,
-      "transactions": 45,
-      "units_sold": 88,
+      "date": "2026-08-31",
+      "revenue": 1288000.0,
+      "transactions": 39,
+      "units_sold": 79,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-04",
-      "revenue": 1205000.0,
-      "transactions": 35,
+      "date": "2026-09-01",
+      "revenue": 928000.0,
+      "transactions": 34,
+      "units_sold": 62,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-02",
+      "revenue": 1312000.0,
+      "transactions": 39,
       "units_sold": 76,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-05",
+      "date": "2026-09-03",
+      "revenue": 1046000.0,
+      "transactions": 30,
+      "units_sold": 66,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-04",
+      "revenue": 855000.0,
+      "transactions": 28,
+      "units_sold": 58,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-05",
+      "revenue": 1690000.0,
+      "transactions": 50,
+      "units_sold": 104,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-06",
       "revenue": 1164000.0,
+      "transactions": 40,
+      "units_sold": 76,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-07",
+      "revenue": 1279000.0,
+      "transactions": 38,
+      "units_sold": 80,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-08",
+      "revenue": 910000.0,
+      "transactions": 30,
+      "units_sold": 52,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-09",
+      "revenue": 861000.0,
+      "transactions": 27,
+      "units_sold": 51,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-10",
+      "revenue": 987000.0,
+      "transactions": 36,
+      "units_sold": 67,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-11",
+      "revenue": 1186000.0,
+      "transactions": 40,
+      "units_sold": 74,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-12",
+      "revenue": 1348000.0,
+      "transactions": 44,
+      "units_sold": 82,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-13",
+      "revenue": 1476000.0,
+      "transactions": 48,
+      "units_sold": 93,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-14",
+      "revenue": 1010000.0,
+      "transactions": 32,
+      "units_sold": 59,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-15",
+      "revenue": 871000.0,
+      "transactions": 29,
+      "units_sold": 55,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-16",
+      "revenue": 953000.0,
+      "transactions": 30,
+      "units_sold": 58,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-17",
+      "revenue": 817000.0,
+      "transactions": 23,
+      "units_sold": 52,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-18",
+      "revenue": 1184000.0,
+      "transactions": 40,
+      "units_sold": 77,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-19",
+      "revenue": 1274000.0,
       "transactions": 38,
       "units_sold": 74,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-06",
-      "revenue": 1262000.0,
-      "transactions": 43,
-      "units_sold": 80,
+      "date": "2026-09-20",
+      "revenue": 1441000.0,
+      "transactions": 49,
+      "units_sold": 90,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-07",
-      "revenue": 859000.0,
-      "transactions": 22,
+      "date": "2026-09-21",
+      "revenue": 809000.0,
+      "transactions": 24,
       "units_sold": 50,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-08",
-      "revenue": 749000.0,
+      "date": "2026-09-22",
+      "revenue": 1138000.0,
+      "transactions": 35,
+      "units_sold": 73,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-23",
+      "revenue": 1276000.0,
+      "transactions": 38,
+      "units_sold": 73,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-24",
+      "revenue": 1073000.0,
+      "transactions": 41,
+      "units_sold": 71,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-25",
+      "revenue": 846000.0,
+      "transactions": 29,
+      "units_sold": 54,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-26",
+      "revenue": 1241000.0,
+      "transactions": 44,
+      "units_sold": 78,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-27",
+      "revenue": 1649000.0,
+      "transactions": 49,
+      "units_sold": 93,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-28",
+      "revenue": 1047000.0,
+      "transactions": 36,
+      "units_sold": 63,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-29",
+      "revenue": 868000.0,
+      "transactions": 34,
+      "units_sold": 56,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-09-30",
+      "revenue": 1336000.0,
+      "transactions": 46,
+      "units_sold": 85,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-01",
+      "revenue": 1072000.0,
+      "transactions": 33,
+      "units_sold": 62,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-02",
+      "revenue": 1502000.0,
+      "transactions": 45,
+      "units_sold": 93,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-03",
+      "revenue": 1311000.0,
+      "transactions": 49,
+      "units_sold": 85,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-04",
+      "revenue": 928000.0,
+      "transactions": 34,
+      "units_sold": 57,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-05",
+      "revenue": 881000.0,
       "transactions": 28,
       "units_sold": 50,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-09",
-      "revenue": 985000.0,
-      "transactions": 32,
+      "date": "2026-10-06",
+      "revenue": 1050000.0,
+      "transactions": 31,
+      "units_sold": 67,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-07",
+      "revenue": 1079000.0,
+      "transactions": 35,
       "units_sold": 62,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-10",
-      "revenue": 1340000.0,
-      "transactions": 45,
-      "units_sold": 80,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-10-11",
-      "revenue": 1480000.0,
-      "transactions": 49,
-      "units_sold": 91,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-10-12",
-      "revenue": 1219000.0,
-      "transactions": 46,
-      "units_sold": 76,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-10-13",
-      "revenue": 932000.0,
-      "transactions": 33,
-      "units_sold": 60,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-10-14",
-      "revenue": 888000.0,
-      "transactions": 30,
-      "units_sold": 54,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-10-15",
-      "revenue": 959000.0,
-      "transactions": 39,
-      "units_sold": 64,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-10-16",
-      "revenue": 1026000.0,
-      "transactions": 34,
+      "date": "2026-10-08",
+      "revenue": 1283000.0,
+      "transactions": 35,
       "units_sold": 69,
       "data_source": "synthetic_csv"
     },
     {
+      "date": "2026-10-09",
+      "revenue": 901000.0,
+      "transactions": 27,
+      "units_sold": 52,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-10",
+      "revenue": 1494000.0,
+      "transactions": 46,
+      "units_sold": 87,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-11",
+      "revenue": 1703000.0,
+      "transactions": 50,
+      "units_sold": 102,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-12",
+      "revenue": 952000.0,
+      "transactions": 38,
+      "units_sold": 64,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-13",
+      "revenue": 1262000.0,
+      "transactions": 42,
+      "units_sold": 77,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-14",
+      "revenue": 1208000.0,
+      "transactions": 39,
+      "units_sold": 68,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-15",
+      "revenue": 1039000.0,
+      "transactions": 37,
+      "units_sold": 68,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-16",
+      "revenue": 898000.0,
+      "transactions": 33,
+      "units_sold": 55,
+      "data_source": "synthetic_csv"
+    },
+    {
       "date": "2026-10-17",
-      "revenue": 1101000.0,
-      "transactions": 41,
-      "units_sold": 73,
+      "revenue": 1620000.0,
+      "transactions": 55,
+      "units_sold": 102,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-10-18",
-      "revenue": 1439000.0,
-      "transactions": 49,
-      "units_sold": 92,
+      "revenue": 1187000.0,
+      "transactions": 39,
+      "units_sold": 69,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-10-19",
-      "revenue": 541000.0,
-      "transactions": 21,
-      "units_sold": 39,
+      "revenue": 1031000.0,
+      "transactions": 37,
+      "units_sold": 70,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-10-20",
-      "revenue": 1085000.0,
-      "transactions": 35,
-      "units_sold": 65,
+      "revenue": 1184000.0,
+      "transactions": 34,
+      "units_sold": 74,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-10-21",
-      "revenue": 1045000.0,
-      "transactions": 31,
+      "revenue": 1136000.0,
+      "transactions": 35,
       "units_sold": 65,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-10-22",
-      "revenue": 799000.0,
-      "transactions": 29,
-      "units_sold": 49,
+      "revenue": 958000.0,
+      "transactions": 28,
+      "units_sold": 53,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-10-23",
-      "revenue": 795000.0,
-      "transactions": 26,
-      "units_sold": 48,
+      "revenue": 923000.0,
+      "transactions": 34,
+      "units_sold": 58,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-10-24",
-      "revenue": 1208000.0,
+      "revenue": 1211000.0,
+      "transactions": 38,
+      "units_sold": 78,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-25",
+      "revenue": 936000.0,
+      "transactions": 33,
+      "units_sold": 59,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-26",
+      "revenue": 1027000.0,
+      "transactions": 34,
+      "units_sold": 62,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-27",
+      "revenue": 1159000.0,
+      "transactions": 38,
+      "units_sold": 67,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-28",
+      "revenue": 822000.0,
+      "transactions": 27,
+      "units_sold": 51,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-29",
+      "revenue": 752000.0,
+      "transactions": 28,
+      "units_sold": 48,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-30",
+      "revenue": 1144000.0,
+      "transactions": 36,
+      "units_sold": 73,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-10-31",
+      "revenue": 1441000.0,
+      "transactions": 48,
+      "units_sold": 87,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-01",
+      "revenue": 1047000.0,
+      "transactions": 32,
+      "units_sold": 60,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-02",
+      "revenue": 1296000.0,
+      "transactions": 37,
+      "units_sold": 76,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-03",
+      "revenue": 964000.0,
+      "transactions": 30,
+      "units_sold": 59,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-04",
+      "revenue": 1102000.0,
+      "transactions": 36,
+      "units_sold": 64,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-05",
+      "revenue": 867000.0,
+      "transactions": 30,
+      "units_sold": 55,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-06",
+      "revenue": 794000.0,
+      "transactions": 30,
+      "units_sold": 47,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-07",
+      "revenue": 1286000.0,
       "transactions": 42,
       "units_sold": 76,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-25",
-      "revenue": 1069000.0,
-      "transactions": 33,
-      "units_sold": 65,
+      "date": "2026-11-08",
+      "revenue": 1163000.0,
+      "transactions": 34,
+      "units_sold": 70,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-26",
-      "revenue": 642000.0,
+      "date": "2026-11-09",
+      "revenue": 983000.0,
+      "transactions": 36,
+      "units_sold": 60,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-10",
+      "revenue": 1126000.0,
+      "transactions": 34,
+      "units_sold": 63,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-11",
+      "revenue": 668000.0,
+      "transactions": 29,
+      "units_sold": 44,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-12",
+      "revenue": 1501000.0,
+      "transactions": 48,
+      "units_sold": 94,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-13",
+      "revenue": 697000.0,
       "transactions": 24,
       "units_sold": 42,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-27",
-      "revenue": 791000.0,
-      "transactions": 26,
-      "units_sold": 45,
+      "date": "2026-11-14",
+      "revenue": 1758000.0,
+      "transactions": 62,
+      "units_sold": 111,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-28",
-      "revenue": 1331000.0,
-      "transactions": 37,
-      "units_sold": 81,
+      "date": "2026-11-15",
+      "revenue": 1151000.0,
+      "transactions": 42,
+      "units_sold": 74,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-29",
-      "revenue": 865000.0,
+      "date": "2026-11-16",
+      "revenue": 835000.0,
+      "transactions": 31,
+      "units_sold": 53,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-17",
+      "revenue": 985000.0,
+      "transactions": 36,
+      "units_sold": 59,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-18",
+      "revenue": 848000.0,
       "transactions": 30,
-      "units_sold": 60,
+      "units_sold": 55,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-10-30",
-      "revenue": 888000.0,
-      "transactions": 29,
-      "units_sold": 57,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-10-31",
-      "revenue": 1123000.0,
-      "transactions": 43,
+      "date": "2026-11-19",
+      "revenue": 1154000.0,
+      "transactions": 34,
       "units_sold": 70,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-11-01",
-      "revenue": 1352000.0,
-      "transactions": 47,
-      "units_sold": 83,
+      "date": "2026-11-20",
+      "revenue": 964000.0,
+      "transactions": 32,
+      "units_sold": 59,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-11-02",
-      "revenue": 1234000.0,
+      "date": "2026-11-21",
+      "revenue": 1034000.0,
+      "transactions": 37,
+      "units_sold": 67,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-22",
+      "revenue": 996000.0,
+      "transactions": 36,
+      "units_sold": 59,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-23",
+      "revenue": 1129000.0,
+      "transactions": 35,
+      "units_sold": 66,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-24",
+      "revenue": 1187000.0,
+      "transactions": 37,
+      "units_sold": 72,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "date": "2026-11-25",
+      "revenue": 1242000.0,
       "transactions": 42,
       "units_sold": 79,
       "data_source": "synthetic_csv"
     },
     {
-      "date": "2026-11-03",
-      "revenue": 993000.0,
-      "transactions": 34,
-      "units_sold": 67,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-04",
-      "revenue": 1133000.0,
-      "transactions": 35,
-      "units_sold": 67,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-05",
-      "revenue": 1128000.0,
-      "transactions": 33,
-      "units_sold": 68,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-06",
-      "revenue": 1116000.0,
-      "transactions": 33,
-      "units_sold": 70,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-07",
-      "revenue": 1225000.0,
-      "transactions": 38,
-      "units_sold": 78,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-08",
-      "revenue": 1230000.0,
-      "transactions": 37,
-      "units_sold": 80,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-09",
-      "revenue": 851000.0,
-      "transactions": 33,
-      "units_sold": 51,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-10",
-      "revenue": 1092000.0,
-      "transactions": 30,
-      "units_sold": 66,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-11",
-      "revenue": 1454000.0,
-      "transactions": 44,
-      "units_sold": 90,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-12",
-      "revenue": 1212000.0,
-      "transactions": 39,
-      "units_sold": 78,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-13",
-      "revenue": 1037000.0,
-      "transactions": 36,
-      "units_sold": 66,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-14",
-      "revenue": 1283000.0,
-      "transactions": 44,
-      "units_sold": 80,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-15",
-      "revenue": 1165000.0,
-      "transactions": 45,
-      "units_sold": 75,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-16",
-      "revenue": 1514000.0,
-      "transactions": 51,
-      "units_sold": 99,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-17",
-      "revenue": 865000.0,
-      "transactions": 31,
-      "units_sold": 54,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-18",
-      "revenue": 978000.0,
-      "transactions": 33,
-      "units_sold": 62,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-19",
-      "revenue": 1059000.0,
-      "transactions": 46,
-      "units_sold": 72,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-20",
-      "revenue": 633000.0,
-      "transactions": 28,
-      "units_sold": 38,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-21",
-      "revenue": 1132000.0,
-      "transactions": 41,
-      "units_sold": 70,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-22",
-      "revenue": 1468000.0,
-      "transactions": 48,
-      "units_sold": 90,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-23",
-      "revenue": 956000.0,
-      "transactions": 34,
-      "units_sold": 64,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-24",
-      "revenue": 1055000.0,
-      "transactions": 38,
-      "units_sold": 65,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "date": "2026-11-25",
-      "revenue": 666000.0,
-      "transactions": 22,
-      "units_sold": 39,
-      "data_source": "synthetic_csv"
-    },
-    {
       "date": "2026-11-26",
-      "revenue": 876000.0,
-      "transactions": 28,
-      "units_sold": 55,
+      "revenue": 1158000.0,
+      "transactions": 39,
+      "units_sold": 69,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-11-27",
-      "revenue": 1010000.0,
-      "transactions": 37,
-      "units_sold": 63,
+      "revenue": 1337000.0,
+      "transactions": 43,
+      "units_sold": 79,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-11-28",
-      "revenue": 1044000.0,
-      "transactions": 36,
-      "units_sold": 63,
+      "revenue": 2238000.0,
+      "transactions": 64,
+      "units_sold": 128,
       "data_source": "synthetic_csv"
     },
     {
       "date": "2026-11-29",
-      "revenue": 900000.0,
-      "transactions": 35,
-      "units_sold": 58,
+      "revenue": 1714000.0,
+      "transactions": 53,
+      "units_sold": 107,
       "data_source": "synthetic_csv"
     }
   ],
@@ -866,127 +866,1398 @@
       "menu_id": 1,
       "name": "Es Kopi Susu Hiroo",
       "category": "Kopi",
-      "units_sold": 1314,
-      "revenue": 23652000.0,
+      "units_sold": 1296,
+      "revenue": 23328000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 2,
       "name": "Americano Dingin",
       "category": "Kopi",
-      "units_sold": 898,
-      "revenue": 13470000.0,
+      "units_sold": 951,
+      "revenue": 14265000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 3,
       "name": "Cafe Latte Hangat",
       "category": "Kopi",
-      "units_sold": 730,
-      "revenue": 14600000.0,
+      "units_sold": 759,
+      "revenue": 15180000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 4,
       "name": "Kopi Tubruk Gula Aren",
       "category": "Kopi",
-      "units_sold": 677,
-      "revenue": 8124000.0,
+      "units_sold": 671,
+      "revenue": 8052000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 5,
       "name": "Matcha Latte Hijau",
       "category": "Non-Kopi",
-      "units_sold": 617,
-      "revenue": 13574000.0,
-      "data_source": "synthetic_csv"
-    },
-    {
-      "menu_id": 6,
-      "name": "Es Lemon Tea Segar",
-      "category": "Non-Kopi",
-      "units_sold": 587,
-      "revenue": 7044000.0,
+      "units_sold": 602,
+      "revenue": 13244000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 7,
       "name": "Es Teh Manis",
       "category": "Non-Kopi",
-      "units_sold": 554,
-      "revenue": 4432000.0,
+      "units_sold": 576,
+      "revenue": 4608000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 6,
+      "name": "Es Lemon Tea Segar",
+      "category": "Non-Kopi",
+      "units_sold": 537,
+      "revenue": 6444000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 8,
       "name": "Air Mineral 600ml",
       "category": "Non-Kopi",
-      "units_sold": 511,
-      "revenue": 2555000.0,
+      "units_sold": 505,
+      "revenue": 2525000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 9,
       "name": "Pisang Goreng Aren",
       "category": "Cemilan",
-      "units_sold": 478,
-      "revenue": 7170000.0,
+      "units_sold": 458,
+      "revenue": 6870000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 10,
       "name": "Kentang Goreng",
       "category": "Cemilan",
-      "units_sold": 476,
-      "revenue": 7616000.0,
+      "units_sold": 455,
+      "revenue": 7280000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 11,
       "name": "Roti Bakar Cokelat Keju",
       "category": "Cemilan",
-      "units_sold": 466,
-      "revenue": 8388000.0,
+      "units_sold": 435,
+      "revenue": 7830000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 12,
       "name": "Mie Goreng Spesial Hiroo",
       "category": "Makanan",
-      "units_sold": 371,
-      "revenue": 8162000.0,
+      "units_sold": 394,
+      "revenue": 8668000.0,
       "data_source": "synthetic_csv"
     },
     {
       "menu_id": 13,
       "name": "Nasi Ayam Katsu Sambal",
       "category": "Makanan",
-      "units_sold": 333,
-      "revenue": 8325000.0,
+      "units_sold": 359,
+      "revenue": 8975000.0,
+      "data_source": "synthetic_csv"
+    },
+    {
+      "menu_id": 14,
+      "name": "Dimsum Mentai",
+      "category": "Makanan",
+      "units_sold": 346,
+      "revenue": 8650000.0,
       "data_source": "synthetic_csv"
     }
   ],
   "payments": [
     {
       "method": "cash",
-      "revenue": 70285000.0,
-      "transactions": 2374,
+      "revenue": 75614000.0,
+      "transactions": 2494,
       "data_source": "synthetic_csv"
     },
     {
       "method": "qris",
-      "revenue": 56827000.0,
-      "transactions": 1930,
+      "revenue": 60305000.0,
+      "transactions": 1976,
       "data_source": "synthetic_csv"
     }
   ],
   "quality": {
-    "input_orders": 4558,
-    "accepted_paid_orders": 4304,
-    "excluded_orders": 254,
+    "input_orders": 4713,
+    "accepted_paid_orders": 4470,
+    "excluded_orders": 243,
     "issues": 0,
     "scope": "loaded dataset; not necessarily selected period"
   },
-  "has_data": true
+  "has_data": true,
+  "sales_scope": "pos_orders_only",
+  "reservations": {
+    "data_source": "synthetic_csv",
+    "is_synthetic": true,
+    "period": {
+      "start_date": "2026-08-01",
+      "end_date": "2026-11-29"
+    },
+    "scope": "reservations_only; excluded from POS KPI",
+    "date_basis": {
+      "completed_sales": "reservation_date (current status and lifetime payment balance)",
+      "cash_flow": "transaction_at calendar date; confirm business-date/timezone policy with FS"
+    },
+    "kpi": {
+      "total_reservations": 225,
+      "completed_reservations": 175,
+      "completed_sales": 12301000.0,
+      "payments_received": 13434000.0,
+      "refunds": 723000.0,
+      "net_cash_flow": 12711000.0,
+      "currency": "IDR"
+    },
+    "daily": [
+      {
+        "date": "2026-08-01",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 44000.0,
+        "payments_received": 44000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 44000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-02",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 90000.0,
+        "payments_received": 90000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 90000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-03",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-04",
+        "reservations": 3,
+        "completed_reservations": 3,
+        "completed_sales": 158000.0,
+        "payments_received": 158000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 158000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-05",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 82000.0,
+        "payments_received": 82000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 82000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-06",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 54000.0,
+        "payments_received": 77500.0,
+        "refunds": 23500.0,
+        "net_cash_flow": 54000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-07",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-08",
+        "reservations": 3,
+        "completed_reservations": 1,
+        "completed_sales": 98000.0,
+        "payments_received": 153500.0,
+        "refunds": 55500.0,
+        "net_cash_flow": 98000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-09",
+        "reservations": 3,
+        "completed_reservations": 2,
+        "completed_sales": 187000.0,
+        "payments_received": 227500.0,
+        "refunds": 0.0,
+        "net_cash_flow": 227500.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-10",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 268000.0,
+        "payments_received": 268000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 268000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-11",
+        "reservations": 4,
+        "completed_reservations": 3,
+        "completed_sales": 172000.0,
+        "payments_received": 213000.0,
+        "refunds": 41000.0,
+        "net_cash_flow": 172000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-12",
+        "reservations": 4,
+        "completed_reservations": 3,
+        "completed_sales": 145000.0,
+        "payments_received": 174500.0,
+        "refunds": 29500.0,
+        "net_cash_flow": 145000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-13",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 111000.0,
+        "payments_received": 111000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 111000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-14",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-15",
+        "reservations": 4,
+        "completed_reservations": 3,
+        "completed_sales": 202000.0,
+        "payments_received": 236000.0,
+        "refunds": 34000.0,
+        "net_cash_flow": 202000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-16",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 168000.0,
+        "payments_received": 168000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 168000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-17",
+        "reservations": 5,
+        "completed_reservations": 4,
+        "completed_sales": 353000.0,
+        "payments_received": 364000.0,
+        "refunds": 11000.0,
+        "net_cash_flow": 353000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-18",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 75000.0,
+        "payments_received": 96000.0,
+        "refunds": 21000.0,
+        "net_cash_flow": 75000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-19",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-20",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-21",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 75000.0,
+        "payments_received": 143000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 143000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-22",
+        "reservations": 3,
+        "completed_reservations": 1,
+        "completed_sales": 74000.0,
+        "payments_received": 133500.0,
+        "refunds": 0.0,
+        "net_cash_flow": 133500.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-23",
+        "reservations": 4,
+        "completed_reservations": 4,
+        "completed_sales": 166000.0,
+        "payments_received": 166000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 166000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-24",
+        "reservations": 1,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-25",
+        "reservations": 2,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 35500.0,
+        "refunds": 35500.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-26",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 66000.0,
+        "payments_received": 66000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 66000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-27",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-28",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 30000.0,
+        "payments_received": 55000.0,
+        "refunds": 25000.0,
+        "net_cash_flow": 30000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-29",
+        "reservations": 1,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-30",
+        "reservations": 5,
+        "completed_reservations": 5,
+        "completed_sales": 270000.0,
+        "payments_received": 270000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 270000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-08-31",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 177000.0,
+        "payments_received": 177000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 177000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-01",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 92000.0,
+        "payments_received": 114500.0,
+        "refunds": 22500.0,
+        "net_cash_flow": 92000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-02",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 108000.0,
+        "payments_received": 108000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 108000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-03",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 158000.0,
+        "payments_received": 158000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 158000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-04",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 16000.0,
+        "payments_received": 16000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 16000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-05",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 48000.0,
+        "payments_received": 117000.0,
+        "refunds": 69000.0,
+        "net_cash_flow": 48000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-06",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 66000.0,
+        "payments_received": 66000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 66000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-07",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-08",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 126000.0,
+        "payments_received": 166000.0,
+        "refunds": 40000.0,
+        "net_cash_flow": 126000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-09",
+        "reservations": 4,
+        "completed_reservations": 3,
+        "completed_sales": 215000.0,
+        "payments_received": 215000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 215000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-10",
+        "reservations": 3,
+        "completed_reservations": 3,
+        "completed_sales": 197000.0,
+        "payments_received": 197000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 197000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-11",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 185000.0,
+        "payments_received": 185000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 185000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-12",
+        "reservations": 3,
+        "completed_reservations": 2,
+        "completed_sales": 216000.0,
+        "payments_received": 243000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 243000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-13",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 120000.0,
+        "payments_received": 120000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 120000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-14",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 50000.0,
+        "payments_received": 50000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 50000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-15",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 186000.0,
+        "payments_received": 186000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 186000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-16",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 50000.0,
+        "payments_received": 97000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 97000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-17",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 45000.0,
+        "payments_received": 45000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 45000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-18",
+        "reservations": 3,
+        "completed_reservations": 3,
+        "completed_sales": 264000.0,
+        "payments_received": 264000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 264000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-19",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 166000.0,
+        "payments_received": 166000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 166000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-20",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 180000.0,
+        "payments_received": 180000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 180000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-21",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 114000.0,
+        "payments_received": 114000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 114000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-22",
+        "reservations": 3,
+        "completed_reservations": 3,
+        "completed_sales": 162000.0,
+        "payments_received": 162000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 162000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-23",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 69000.0,
+        "payments_received": 69000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 69000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-24",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 114000.0,
+        "payments_received": 114000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 114000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-25",
+        "reservations": 5,
+        "completed_reservations": 5,
+        "completed_sales": 222000.0,
+        "payments_received": 222000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 222000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-26",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 8000.0,
+        "payments_received": 61000.0,
+        "refunds": 53000.0,
+        "net_cash_flow": 8000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-27",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 65000.0,
+        "payments_received": 65000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 65000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-28",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 97000.0,
+        "payments_received": 97000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 97000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-29",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 47000.0,
+        "payments_received": 47000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 47000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-09-30",
+        "reservations": 3,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-01",
+        "reservations": 1,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 68500.0,
+        "refunds": 68500.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-02",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 15000.0,
+        "payments_received": 15000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 15000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-03",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-04",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 59000.0,
+        "payments_received": 59000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 59000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-05",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 82000.0,
+        "payments_received": 82000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 82000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-06",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 113000.0,
+        "payments_received": 113000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 113000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-07",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-08",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-09",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 82000.0,
+        "payments_received": 82000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 82000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-10",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 255000.0,
+        "payments_received": 255000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 255000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-11",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 139000.0,
+        "payments_received": 139000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 139000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-12",
+        "reservations": 3,
+        "completed_reservations": 1,
+        "completed_sales": 36000.0,
+        "payments_received": 36000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 36000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-13",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 22000.0,
+        "payments_received": 22000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 22000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-14",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 116000.0,
+        "payments_received": 116000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 116000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-15",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 72000.0,
+        "payments_received": 72000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 72000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-16",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 84000.0,
+        "payments_received": 84000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 84000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-17",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 122000.0,
+        "payments_received": 122000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 122000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-18",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-19",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-20",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-21",
+        "reservations": 5,
+        "completed_reservations": 5,
+        "completed_sales": 335000.0,
+        "payments_received": 335000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 335000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-22",
+        "reservations": 1,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 12000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 12000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-23",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-24",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 56000.0,
+        "payments_received": 56000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 56000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-25",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 197000.0,
+        "payments_received": 197000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 197000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-26",
+        "reservations": 3,
+        "completed_reservations": 3,
+        "completed_sales": 252000.0,
+        "payments_received": 252000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 252000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-27",
+        "reservations": 5,
+        "completed_reservations": 4,
+        "completed_sales": 365000.0,
+        "payments_received": 377500.0,
+        "refunds": 12500.0,
+        "net_cash_flow": 365000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-28",
+        "reservations": 3,
+        "completed_reservations": 2,
+        "completed_sales": 110000.0,
+        "payments_received": 143500.0,
+        "refunds": 0.0,
+        "net_cash_flow": 143500.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-29",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 125000.0,
+        "payments_received": 162500.0,
+        "refunds": 0.0,
+        "net_cash_flow": 162500.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-30",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 146000.0,
+        "payments_received": 146000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 146000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-10-31",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 120000.0,
+        "payments_received": 120000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 120000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-01",
+        "reservations": 4,
+        "completed_reservations": 3,
+        "completed_sales": 268000.0,
+        "payments_received": 290500.0,
+        "refunds": 0.0,
+        "net_cash_flow": 290500.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-02",
+        "reservations": 5,
+        "completed_reservations": 3,
+        "completed_sales": 198000.0,
+        "payments_received": 232000.0,
+        "refunds": 9000.0,
+        "net_cash_flow": 223000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-03",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 155000.0,
+        "payments_received": 155000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 155000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-04",
+        "reservations": 1,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-05",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 12000.0,
+        "payments_received": 12000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 12000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-06",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 30000.0,
+        "payments_received": 67500.0,
+        "refunds": 0.0,
+        "net_cash_flow": 67500.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-07",
+        "reservations": 3,
+        "completed_reservations": 2,
+        "completed_sales": 148000.0,
+        "payments_received": 172000.0,
+        "refunds": 24000.0,
+        "net_cash_flow": 148000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-08",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 85000.0,
+        "payments_received": 85000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 85000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-09",
+        "reservations": 2,
+        "completed_reservations": 1,
+        "completed_sales": 108000.0,
+        "payments_received": 108000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 108000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-10",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-11",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 106000.0,
+        "payments_received": 106000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 106000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-12",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 36000.0,
+        "payments_received": 36000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 36000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-13",
+        "reservations": 3,
+        "completed_reservations": 3,
+        "completed_sales": 250000.0,
+        "payments_received": 250000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 250000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-14",
+        "reservations": 3,
+        "completed_reservations": 1,
+        "completed_sales": 75000.0,
+        "payments_received": 75000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 75000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-15",
+        "reservations": 2,
+        "completed_reservations": 2,
+        "completed_sales": 96000.0,
+        "payments_received": 96000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 96000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-16",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 77000.0,
+        "payments_received": 77000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 77000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-17",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 100000.0,
+        "payments_received": 100000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 100000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-18",
+        "reservations": 1,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 33000.0,
+        "refunds": 33000.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-19",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 70000.0,
+        "payments_received": 70000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 70000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-20",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 44000.0,
+        "payments_received": 44000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 44000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-21",
+        "reservations": 1,
+        "completed_reservations": 1,
+        "completed_sales": 30000.0,
+        "payments_received": 30000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 30000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-22",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-23",
+        "reservations": 4,
+        "completed_reservations": 4,
+        "completed_sales": 292000.0,
+        "payments_received": 292000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 292000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-24",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-25",
+        "reservations": 2,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 42500.0,
+        "refunds": 42500.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-26",
+        "reservations": 4,
+        "completed_reservations": 2,
+        "completed_sales": 145000.0,
+        "payments_received": 218000.0,
+        "refunds": 73000.0,
+        "net_cash_flow": 145000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-27",
+        "reservations": 4,
+        "completed_reservations": 4,
+        "completed_sales": 275000.0,
+        "payments_received": 275000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 275000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-28",
+        "reservations": 5,
+        "completed_reservations": 5,
+        "completed_sales": 347000.0,
+        "payments_received": 347000.0,
+        "refunds": 0.0,
+        "net_cash_flow": 347000.0,
+        "data_source": "synthetic_csv"
+      },
+      {
+        "date": "2026-11-29",
+        "reservations": 0,
+        "completed_reservations": 0,
+        "completed_sales": 0.0,
+        "payments_received": 0.0,
+        "refunds": 0.0,
+        "net_cash_flow": 0.0,
+        "data_source": "synthetic_csv"
+      }
+    ],
+    "payments": [
+      {
+        "method": "cash",
+        "payments_received": 7472000.0,
+        "refunds": 410500.0,
+        "net_cash_flow": 7061500.0
+      },
+      {
+        "method": "qris",
+        "payments_received": 5962000.0,
+        "refunds": 312500.0,
+        "net_cash_flow": 5649500.0
+      }
+    ],
+    "status_counts": {
+      "pending_confirmation": 0,
+      "confirmed": 11,
+      "arrived": 0,
+      "no_show": 19,
+      "cancelled": 20,
+      "completed": 175
+    },
+    "quality": {
+      "excluded_reservations": 0,
+      "issues": 0,
+      "scope": "loaded dataset"
+    },
+    "has_data": true
+  }
 }

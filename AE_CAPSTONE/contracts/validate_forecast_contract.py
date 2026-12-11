@@ -1,4 +1,4 @@
-"""Validator kontrak JSON output AE-1 -> AE-2 sesuai PRD_AE.md §6.1."""
+"""Validator kontrak JSON output AE-1 -> AE-2 sesuai PRD_AE.md."""
 import json
 import math
 import sys
@@ -9,7 +9,7 @@ VALID_DAYS = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 
 
 def validate_forecast_payload(payload: dict) -> list[str]:
-    """Kembalikan daftar pesan error (kosong jika payload memenuhi kontrak §6.1)."""
+    """Kembalikan daftar pesan error (kosong jika payload memenuhi kontrak)."""
     errors: list[str] = []
     required_top = ["contract_version", "generated_at", "data_source", "is_synthetic", "model_meta", "menu_forecasts"]
     for key in required_top:
