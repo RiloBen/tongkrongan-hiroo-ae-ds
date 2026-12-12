@@ -447,3 +447,46 @@ def test_hybrid_guardrail_nlu_fallback_english_and_out_of_scope(monkeypatch):
     assert r_hidden_oos.status_code == 200
     assert r_hidden_oos.json()["status"] == "rejected_out_of_scope"
     assert r_hidden_oos.json()["llm_called"] is True
+
+    # 3. Skill chip aktif + prompt luar topik terselubung ("siapa itu jokowi") -> harus ditolak rejected_out_of_scope
+    for bad_skill_q in ("siapa itu jokowi", "siapa itu jokowi kemarin"):
+        r_skill_oos = client.post(
+            "/ai/ask",
+            json={"question": bad_skill_q, "skill": "ringkasan_tren"},
+            headers=HEADERS,
+        )
+        assert r_skill_oos.status_code == 200
+        d_skill_oos = r_skill_oos.json()
+        assert d_skill_oos["status"] == "rejected_out_of_scope"
+        assert d_skill_oos["intent"] == "out_of_scope"
+        assert d_skill_oos["llm_called"] is True
+        assert "di luar cakupan analisis laporan Tongkrongan Hiroo" in d_skill_oos["answer_paragraphs"][0]
+
+    # 4. Offline dengan skill + periode ("7 hari terakhir") & skill + fokus ("untuk akhir pekan") tetap berjalan
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    r_off_date = client.post(
+        "/ai/ask",
+        json={"question": "7 hari terakhir", "skill": "ringkasan_tren"},
+        headers=HEADERS,
+    )
+    assert r_off_date.status_code == 200
+    assert r_off_date.json()["status"] == "answered"
+    assert r_off_date.json()["period"] == {"start_date": "2026-11-23", "end_date": "2026-11-29"}
+
+    r_off_focus = client.post(
+        "/ai/ask",
+        json={"question": "untuk akhir pekan", "skill": "saran_promo"},
+        headers=HEADERS,
+    )
+    assert r_off_focus.status_code == 200
+    assert r_off_focus.json()["status"] == "answered"
+    assert r_off_focus.json()["intent"] == "saran_promo"
+
+    r_off_pol = client.post(
+        "/ai/ask",
+        json={"question": "menu politik", "skill": "ringkasan_tren"},
+        headers=HEADERS,
+    )
+    assert r_off_pol.status_code == 200
+    assert r_off_pol.json()["status"] == "rejected_out_of_scope"
+    assert r_off_pol.json()["llm_called"] is False

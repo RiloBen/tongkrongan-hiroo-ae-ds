@@ -136,3 +136,24 @@ def test_category_sales_not_misrouted_and_semantic_reason():
     c_hard = classify_topic("Resep rahasia mie goreng?", skill="saran_promo")
     assert c_hard.status == "rejected_out_of_scope"
     assert c_hard.reason == "outside_hiroo_analytics"
+
+    # Prompt non-bisnis saat skill chip aktif (termasuk disisipi kata waktu) harus diteruskan ke pengecekan NLU
+    for bad_q in ("siapa itu jokowi", "siapa itu jokowi kemarin"):
+        c_skill_unk = classify_topic(bad_q, skill="ringkasan_tren")
+        assert c_skill_unk.status == "rejected_out_of_scope"
+        assert c_skill_unk.reason == "needs_semantic_check"
+
+    # Frasa tanggal murni & fokus kafe valid saat skill aktif tetap dijawab deterministik (0 ms, aman offline)
+    for valid_skill_q, sk in (
+        ("7 hari terakhir", "ringkasan_tren"),
+        ("kemarin", "ringkasan_tren"),
+        ("agustus sampai september", "ringkasan_tren"),
+        ("untuk akhir pekan", "saran_promo"),
+        ("pelanggan siang", "saran_promo"),
+    ):
+        c_ok = classify_topic(valid_skill_q, skill=sk)
+        assert c_ok.status == "answered" and c_ok.intent == sk
+
+    # Campuran kata bisnis + out-of-scope eksplisit saat skill aktif tetap ditolak deterministik
+    c_pol = classify_topic("menu politik", skill="ringkasan_tren")
+    assert c_pol.status == "rejected_out_of_scope" and c_pol.reason == "outside_hiroo_analytics"

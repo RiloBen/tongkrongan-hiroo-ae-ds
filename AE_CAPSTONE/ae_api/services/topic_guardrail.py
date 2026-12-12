@@ -41,6 +41,26 @@ _OMZET_RE = re.compile(
 _AMBIGUOUS_ONLY_RE = re.compile(
     r"^(kenapa|mengapa|yang\s+tadi|lanjut|lanjutkan|itu|kalau\s+kemarin|gimana|bagaimana|terus)\b"
 )
+_SKILL_FOCUS_RE = re.compile(
+    r"\b(pelanggan|customer|akhir\s+pekan|weekend|weekday|jam\s+(?:makan|ramai|sepi|sibuk)|favorit|unggulan|terjual|laku)\b"
+)
+_TEMPORAL_TOKENS_RE = re.compile(
+    r"\b(januari|jan|februari|feb|pebruari|maret|mar|april|apr|mei|juni|jun|juli|jul|"
+    r"agustus|agu|agt|aug|september|sep|sept|oktober|okt|oct|november|nov|desember|dec|"
+    r"senin|selasa|rabu|kamis|jumat|jum'at|sabtu|minggu|ahad|"
+    r"hari|seminggu|pekan|sebulan|bulan|tahun|terakhir|lalu|ini|kemarin|besok|lusa|"
+    r"kuartal|q[1-4]|semester|awal|tengah|pertengahan|akhir|weekend|weekday|yesterday|week|month|year|"
+    r"dari|sampai|hingga|ke|sd|s/d|pada|untuk|selama|dong|saja|ya|per|di|\d+)\b"
+)
+
+
+def _is_pure_period_phrase(text: str) -> bool:
+    """True hanya jika seluruh teks berisi penanda tanggal/periode tanpa topik lain."""
+    if not text:
+        return False
+    cleaned = _TEMPORAL_TOKENS_RE.sub(" ", text)
+    cleaned = re.sub(r"[\s/\-.,:?]+", "", cleaned)
+    return cleaned == ""
 
 
 def classify_topic(question: str, skill: Optional[str] = None) -> TopicClassification:
@@ -63,17 +83,31 @@ def classify_topic(question: str, skill: Optional[str] = None) -> TopicClassific
             reason="outside_hiroo_analytics",
         )
 
-    # Jika pengguna memilih skill chip eksplisit
-    if skill in ("ringkasan_tren", "saran_promo"):
-        return TopicClassification(status="answered", intent=skill)
-
-    # Pertanyaan rujukan ambigu tanpa topik jelas pada mode single-turn
-    if _AMBIGUOUS_ONLY_RE.search(text) and not (
+    has_business_kw = bool(
         _PROMO_RE.search(text)
         or _TREND_MENU_RE.search(text)
         or _OMZET_RE.search(text)
         or _REPORT_SUMMARY_RE.search(text)
-    ):
+    )
+
+    # Jika pengguna memilih skill chip eksplisit: loloskan bila kosong, punya kata kunci bisnis/fokus kafe, atau frasa periode murni.
+    # Teks non-bisnis/campuran tak dikenal (mis. 'siapa itu jokowi' atau 'siapa itu jokowi kemarin') tetap masuk ke NLU.
+    if skill in ("ringkasan_tren", "saran_promo"):
+        if (
+            not text
+            or has_business_kw
+            or _SKILL_FOCUS_RE.search(text)
+            or _is_pure_period_phrase(text)
+        ):
+            return TopicClassification(status="answered", intent=skill)
+        return TopicClassification(
+            status="rejected_out_of_scope",
+            intent="out_of_scope",
+            reason="needs_semantic_check",
+        )
+
+    # Pertanyaan rujukan ambigu tanpa topik jelas pada mode single-turn
+    if _AMBIGUOUS_ONLY_RE.search(text) and not has_business_kw:
         return TopicClassification(
             status="rejected_out_of_scope",
             intent="out_of_scope",

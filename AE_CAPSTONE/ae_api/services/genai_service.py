@@ -198,6 +198,7 @@ def _analyze_query_with_llm(
     ref_date: date,
     timeout_sec: float,
     locked_intent: Optional[str] = None,
+    active_skill: Optional[str] = None,
 ) -> Optional[tuple[TopicClassification, Optional[DateResolution]]]:
     """Klasifikator niat & parser periode tanggal ringan via LLM saat aturan cepat belum cukup."""
     if locked_intent:
@@ -220,17 +221,21 @@ def _analyze_query_with_llm(
             "ATURAN TOPIK: (1) Domain valid HANYA bisnis kafe Tongkrongan Hiroo (omzet/pendapatan/pembayaran Tunai vs QRIS -> 'omzet_harian', "
             "performa/penjualan/stok per menu atau kategori meski dalam bahasa Inggris/slang -> 'ringkasan_tren', "
             "saran promo/diskon/bundling -> 'saran_promo', selisih kas/tutup shift/laci kasir -> 'redirect_payment_or_shift'). "
-            "(2) Pertanyaan di luar bisnis kafe Tongkrongan Hiroo, SARA, politik, saham, cuaca, atau topik umum -> is_in_scope=false, intent='out_of_scope'. "
+            "Frasa periode tanggal saja (mis. 'agustus sampai september') atau preferensi operasional kafe (mis. 'fokus jam makan siang') tetap is_in_scope=true. "
+            "Jika 'active_skill' tersedia, fokus bisnis singkat untuk skill tersebut tetap valid is_in_scope=true, namun topik non-bisnis tetap ditolak. "
+            "(2) Pertanyaan di luar bisnis kafe Tongkrongan Hiroo—termasuk tokoh publik/politisi, SARA, politik, saham, cuaca, hiburan, atau pengetahuan umum—WAJIB is_in_scope=false dan intent='out_of_scope'. "
             "ATURAN TANGGAL: (3) Jika pertanyaan tidak menyebut waktu/tanggal/bulan/hari apa pun, set date_mentioned=false, start_date=null, end_date=null. "
             "(4) Jika menyebut nama bulan tanpa angka tanggal, pakai hari ke-1 bulan awal s/d hari terakhir bulan akhir "
             "dengan tahun reference_date (atau reference_date.year - 1 bila bulan akhir > bulan reference_date). "
             "(5) Hitung tanggal relatif terhadap reference_date, dengan start_date <= end_date."
         )
-    ctx = {
+    ctx: dict[str, Any] = {
         "question": question,
         "reference_date": ref_date.isoformat(),
         "reference_day": ref_date.strftime("%A"),
     }
+    if active_skill:
+        ctx["active_skill"] = active_skill
 
     out, _ = generate_structured_json(
         sys_prompt,
@@ -526,10 +531,17 @@ def run_ask(req: AskRequest) -> dict[str, Any]:
         and topic.reason == "needs_semantic_check"
         and settings.gemini_api_key
     ):
-        nlu = _analyze_query_with_llm(req.question, ref_date, settings.gemini_timeout_sec)
+        nlu = _analyze_query_with_llm(
+            req.question,
+            ref_date,
+            settings.gemini_timeout_sec,
+            active_skill=req.skill,
+        )
         if nlu is not None:
             nlu_llm_used = True
             topic, llm_date_override = nlu
+            if req.skill in ("ringkasan_tren", "saran_promo") and topic.status == "answered":
+                topic = TopicClassification(status="answered", intent=req.skill)
 
     if topic.status == "redirected_to_dashboard":
         return {
