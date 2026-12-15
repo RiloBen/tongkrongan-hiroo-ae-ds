@@ -75,7 +75,7 @@ AE_CAPSTONE/
 |---|---:|---:|---:|---|
 | Baseline (*7-Day Moving Average*) | `2.3112` | `3.1831` | `45.05%` | Patokan rata-rata 7 hari terakhir |
 | *Random Forest* (`n=200, depth=4`) | `2.2215` | `3.0492` | `43.31%` | *Ensemble* bagging pohon keputusan |
-| *XGBoost* (`n=100, depth=3, lr=0.03`) | `2.2149` | `3.0281` | `43.18%` | *Gradient boosted trees* |
+| *XGBoost* (`n=100, depth=3, lr=0.03`) | `2.2134` | `3.0243` | `43.15%` | *Gradient boosted trees* |
 | ***Ridge Regression* (`alpha=10.0`) — Terpilih** | **`2.1674`** | **`2.9476`** | **`42.25%`** | **WAPE, MAE, & RMSE terbaik** |
 
 - **Alasan Pemilihan Model Terbaik:** **Ridge Regression (`alpha=10.0`, versi `v1.0-ridge`)** menghasilkan error terendah pada ketiga metrik evaluasi (unggul `2.80` poin persen WAPE dibanding *baseline*). Artefak model disimpan di `models/best_forecast_model.joblib` (untuk inferensi live Mode 2 `actual_db` via `GET /analytics/menu-daily`), sementara keluaran prediksi 14 hari diekspor ke `models/forecast_latest.json` agar Mode 1 `demo_csv` di Vercel tetap ringan tanpa menyertakan library ML berat.
@@ -86,11 +86,11 @@ Evaluasi pada pembagian kronologis yang sama di [01_forecast_eda_modeling.ipynb]
 | Keluarga Model | Konfigurasi Default (Sebelum Tuning) | Skor Sebelum Tuning (MAE / RMSE / WAPE) | Konfigurasi Terbaik (Sesudah Tuning) | Skor Sesudah Tuning (MAE / RMSE / WAPE) | Penurunan WAPE |
 |---|---|---:|---|---:|---:|
 | ***Ridge Regression* (Terpilih)** | `alpha=1.0` | `2.1893` / `2.9626` / `42.68%` | `alpha=10.0` *(uji `0.1, 1, 10, 50, 100`)* | **`2.1674` / `2.9476` / `42.25%`** | **`-0.43` pp** |
-| *XGBoost Regressor* | `n=100, depth=6, lr=0.3, subsample=1.0` | `2.5207` / `3.3323` / `49.14%` | `n=100, depth=3, lr=0.03, subsample=0.85, colsample=0.85` *(uji 8 kombinasi)* | `2.2149` / `3.0281` / `43.18%` | **`-5.96` pp** |
+| *XGBoost Regressor* | `n=100, depth=6, lr=0.3, subsample=1.0` | `2.5207` / `3.3323` / `49.14%` | `n=100, depth=3, lr=0.03, subsample=0.85, colsample=0.85` *(uji 8 kombinasi)* | `2.2134` / `3.0243` / `43.15%` | **`-5.99` pp** |
 | *Random Forest* | `n=100, max_depth=None, min_samples_leaf=1` | `2.3349` / `3.1309` / `45.52%` | `n=200, max_depth=4, min_samples_leaf=2` *(uji `n∈{100,200}`, `depth∈{4,6,10}`)* | `2.2215` / `3.0492` / `43.31%` | **`-2.21` pp** |
 
 - **Pengaruh Utama Tuning terhadap Perilaku Model:**
-  1. **Mencegah *overfitting* pada dataset berukuran kecil (`1.190` baris latih):** Tanpa tuning, `XGBoost` bawaan (`depth=6, lr=0.3`) dan `Random Forest` bawaan (`max_depth=None`) mengalami *overfitting* sehingga WAPE-nya (`49.14%` & `45.52%`) lebih buruk dari *baseline* (`45.05%`). Menurunkan `max_depth=3`, mengecilkan `learning_rate=0.03`, dan menambah *subsampling* (`0.85`) menurunkan WAPE XGBoost sebesar `5.96` poin persen hingga mengungguli *baseline*.
+  1. **Mencegah *overfitting* pada dataset berukuran kecil (`1.190` baris latih):** Tanpa tuning, `XGBoost` bawaan (`depth=6, lr=0.3`) dan `Random Forest` bawaan (`max_depth=None`) mengalami *overfitting* sehingga WAPE-nya (`49.14%` & `45.52%`) lebih buruk dari *baseline* (`45.05%`). Menurunkan `max_depth=3`, mengecilkan `learning_rate=0.03`, dan menambah *subsampling* (`0.85`) menurunkan WAPE XGBoost sebesar `5.99` poin persen hingga mengungguli *baseline*.
   2. **Regularisasi L2 yang seimbang membuat Ridge unggul di katalog 14 menu:** Pada `alpha=10.0`, penalti L2 menjaga generalisasi fitur *one-hot* (`menu_id` + `category`) dan fitur historis secara stabil (`WAPE 42.25%`, mengungguli `alpha=1.0` `42.68%` maupun `alpha=50.0`/`100.0` `42.30%`/`42.43%`).
   3. **Pembatasan kedalaman pohon memperbaiki stabilitas Random Forest:** Memperdalam pohon memperburuk error pada uji (`depth=4` memberi WAPE `43.31%` untuk `n=200` / `43.35%` untuk `n=100`, dibanding `depth=6` `43.74%`, `depth=10` `44.51%`, dan default tanpa batas `45.52%`).
 
@@ -178,3 +178,4 @@ Buka dokumentasi interaktif Swagger: `http://127.0.0.1:8001/docs` (isi header `x
 * **`AE_MODEL_PATH`** *(opsional, override model `.joblib`)*:
   * `models/best_forecast_model.joblib` *(default)*: Memuat artefak model terbaik (`Ridge Regression alpha=10.0`) hasil training untuk inferensi live mode production.
   * `/path/ke/model_lain.joblib`: Memuat file model `.joblib` kustom lain yang memiliki struktur kontrak pipeline AE-1 yang sama.
+  
