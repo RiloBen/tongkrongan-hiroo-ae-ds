@@ -57,8 +57,8 @@ def _format_payments_summary(payments: list[dict[str, Any]], period: Optional[di
 def _disclaimer(is_synthetic: bool, bundling: bool = False) -> str:
     sumber = "data sintetis demo (bukan transaksi aktual Hiroo)" if is_synthetic else "data POS aktual Tongkrongan Hiroo"
     if bundling:
-        return f"Rekomendasi promo dihitung berdasarkan harga jual resmi dan {sumber}, tanpa klaim HPP/margin."
-    return f"Analisis menggunakan {sumber}. Tanpa perhitungan HPP/margin."
+        return f"Rekomendasi promo dihitung berdasarkan harga jual resmi dan {sumber}, tanpa klaim HPP/margin (karena tidak ada datanya)."
+    return f"Analisis menggunakan {sumber}. Tanpa perhitungan HPP/margin (karena tidak ada datanya)."
 
 
 def _busiest_and_quietest_days(daily_rows: list[dict[str, Any]]) -> tuple[list[str], str, str]:
@@ -147,7 +147,7 @@ def _fallback_insights_text(analytics: dict[str, Any], highlights: dict[str, Any
     notes = [
         top_fc_note,
         pay_note or f"Pola trafik harian: puncak di {busiest}, terendah di {quietest}.",
-        "Pertimbangkan promo bundling harga jual untuk mendorong menu yang lambat laku tanpa mengasumsikan HPP/margin.",
+        "Pertimbangkan promo bundling harga jual untuk mendorong menu yang lambat laku (tanpa perhitungan HPP/margin karena tidak ada datanya).",
     ]
     return summary, notes
 
