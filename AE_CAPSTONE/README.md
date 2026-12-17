@@ -180,5 +180,6 @@ Buka dokumentasi interaktif Swagger: `http://127.0.0.1:8001/docs` (isi header `x
   * `/path/ke/model_lain.joblib`: Memuat file model `.joblib` kustom lain yang memiliki struktur kontrak pipeline AE-1 yang sama.
   
 
-  LINK MODEL BERUPA JOBLIB
-  https://drive.google.com/drive/folders/1hwjkZA3i6IRycTOhXFwnq3fjdBX4zH7_?usp=sharing
+### 4.2 Tautan Unduhan Artefak Model AI (Google Drive)
+* **Model Utama (`best_forecast_model.joblib` — Ridge Regression `alpha=10.0`, `v1.0-ridge`):** [Unduh Model AI di Google Drive](https://drive.google.com/drive/folders/1hwjkZA3i6IRycTOhXFwnq3fjdBX4zH7_?usp=sharing)
+* **Akses:** Telah dibagikan dengan hak akses lihat & unduh ke `capstone@student.devacademy.id`.
