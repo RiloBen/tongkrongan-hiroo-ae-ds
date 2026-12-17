@@ -179,3 +179,6 @@ Buka dokumentasi interaktif Swagger: `http://127.0.0.1:8001/docs` (isi header `x
   * `models/best_forecast_model.joblib` *(default)*: Memuat artefak model terbaik (`Ridge Regression alpha=10.0`) hasil training untuk inferensi live mode production.
   * `/path/ke/model_lain.joblib`: Memuat file model `.joblib` kustom lain yang memiliki struktur kontrak pipeline AE-1 yang sama.
   
+
+  LINK MODEL BERUPA JOBLIB
+  https://drive.google.com/drive/folders/1hwjkZA3i6IRycTOhXFwnq3fjdBX4zH7_?usp=sharing
