@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanya Laporan — Dashboard Owner Tongkrongan Hiroo</title>
+<style>
+:root{
+  --bg:#FAF8F4;
+  --card:#FFFFFF;
+  --cream:#F6F2D4;
+  --accent:#A3431B;
+  --yellow:#F5E74B;
+  --olive:#EEF6E4;
+  --ink:#141414;
+  --mute:#5A554E;
+  --line:#141414;
+  --soft-line:rgba(20,20,20,.16);
+  --warn-bg:#FFF3D6;
+  --warn-ink:#7A4B00;
+  --err:#991B1B;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.5;
+}
+.wrap{
+  max-width:760px;
+  margin:0 auto;
+  padding:20px 16px 28px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.hiroo-card{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+}
+.head{
+  padding:14px 16px;
+  background:var(--cream);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.head h1{margin:0;font-size:18px;font-weight:800}
+.sub{margin:2px 0 0;font-size:12px;color:var(--mute)}
+button{font:inherit;cursor:pointer}
+.btn-outline{
+  min-height:36px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+}
+.btn-outline:hover{background:#f3f1eb}
+.btn-skill{
+  min-height:36px;
+  padding:0 13px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:var(--olive);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.btn-skill:hover{background:#e2eed3}
+.btn-skill.active{
+  background:var(--ink);
+  color:#fff;
+}
+.btn-skill .x-mark{
+  display:none;
+  font-size:11px;
+  opacity:.85;
+}
+.btn-skill.active .x-mark{display:inline}
+.btn-send{
+  min-height:40px;
+  padding:0 18px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:var(--ink);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  flex:none;
+}
+.btn-send:hover{background:#2c2c2c}
+.chat-log{
+  padding:16px;
+  min-height:280px;
+  max-height:440px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  background:#FCFBF8;
+}
+.empty{
+  margin:auto;
+  text-align:center;
+  color:var(--mute);
+  font-size:13px;
+  max-width:420px;
+}
+.bubble-row{display:flex;flex-direction:column;gap:4px}
+.bubble-row.user{align-items:flex-end}
+.bubble-row.bot{align-items:flex-start}
+.bubble{
+  max-width:86%;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1.5px solid var(--line);
+  font-size:13.5px;
+}
+.bubble.user{
+  background:var(--yellow);
+  color:var(--ink);
+  border-bottom-right-radius:4px;
+  font-weight:600;
+}
+.bubble.bot{
+  background:#fff;
+  color:var(--ink);
+  border-bottom-left-radius:4px;
+}
+.bubble p{margin:0 0 7px}
+.bubble p:last-child{margin:0}
+.period-note{
+  font-size:12px;
+  font-weight:700;
+  color:var(--accent);
+}
+.banner{
+  margin-bottom:6px;
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
+}
+.banner.cache{background:#E8F0FB;color:#173F7A}
+.banner.fallback{background:var(--warn-bg);color:var(--warn-ink)}
+.meta-tag{
+  font-size:11px;
+  color:var(--mute);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  padding:0 4px;
+}
+.composer{
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  min-height:34px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1px solid var(--soft-line);
+  background:#fff;
+  color:var(--ink);
+  font-size:12px;
+}
+.chip:hover{border-color:var(--line);background:#f7f5ef}
+.input-wrap{
+  display:flex;
+  gap:8px;
+  align-items:flex-end;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:8px 10px;
+  background:#fff;
+}
+textarea{
+  flex:1;
+  min-height:42px;
+  max-height:110px;
+  border:0;
+  resize:none;
+  font:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  outline:none;
+  background:transparent;
+}
+.hint{font-size:11.5px;color:var(--mute);margin:0}
+.err{font-size:12px;color:var(--err);font-weight:600;display:none;margin:0}
+.dev-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px dashed var(--soft-line);
+  font-size:11.5px;
+  color:var(--mute);
+}
+.dev-bar .chip{min-height:28px;padding:0 10px;font-size:11px}
+.dev-bar .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media print{.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap no-print">
+  <header class="hiroo-card head">
+    <div>
+      <h1>Tanya Laporan Hiroo</h1>
+      <p class="sub">Dashboard Owner · Tanya jawab single-turn (hemat token)</p>
+    </div>
+    <button class="btn-outline" id="clearChat" type="button">Bersihkan chat</button>
+  </header>
+
+  <section class="hiroo-card chat-log" id="chatLog" aria-live="polite" aria-label="Riwayat percakapan">
+    <p class="empty" id="emptyState">
+      Pilih tombol cepat di bawah atau ketik pertanyaan beserta periodenya.
+      Setiap pertanyaan diproses mandiri tanpa membawa riwayat chat sebelumnya.
+    </p>
+  </section>
+
+  <section class="hiroo-card composer" aria-label="Kirim pertanyaan">
+    <div class="row">
+      <div class="chips" role="group" aria-label="Skill AI">
+        <button class="btn-skill" id="sk-ring" type="button" aria-pressed="false">
+          <span>Ringkasan menu &amp; tren</span>
+          <span class="x-mark" aria-hidden="true">✕</span>
+        </button>
+        <button class="btn-skill" id="sk-promo" type="button" aria-pressed="false">
+          <span>Saran promo bundling</span>
+          <span class="x-mark" aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <span class="hint" id="skillHint">Pilih skill AI atau langsung tulis pertanyaan</span>
+    </div>
+
+    <div class="input-wrap">
+      <label for="p" style="position:absolute;width:1px;height:1px;overflow:hidden">Tulis pertanyaan</label>
+      <textarea id="p" placeholder="Tulis topik &amp; periode, mis. Berapa omzet hari ini?"></textarea>
+      <button class="btn-send" id="ask" type="button">Tanya</button>
+    </div>
+
+    <p class="err" id="err">Pilih skill AI atau tulis pertanyaan terlebih dahulu.</p>
+
+    <div class="chips" aria-label="Contoh pertanyaan">
+      <button class="chip" type="button" data-q="Berapa omzet hari ini?">Berapa omzet hari ini?</button>
+      <button class="chip" type="button" data-q="Rincian tunai dan QRIS hari ini">Rincian tunai dan QRIS?</button>
+      <button class="chip" type="button" data-q="Menu paling laris 30 hari terakhir?">Menu paling laris 30 hari terakhir?</button>
+      <button class="chip" type="button" data-q="Saran promo bundling minggu ini">Saran promo bundling minggu ini</button>
+      <button class="chip" type="button" data-q="Resep rahasia mie goreng?">Resep rahasia mie goreng?</button>
+    </div>
+
+    <p class="hint">
+      Tanpa menyebut periode, sistem memakai data terbaru (29-11-2026 untuk omzet; 30 hari terakhir untuk tren &amp; promo).
+    </p>
+  </section>
+
+  <aside class="dev-bar" aria-label="Simulasi kondisi prototipe">
+    <span>Preview prototipe (tidak tampil di produksi POS):</span>
+    <div class="chips">
+      <button class="chip on" type="button" data-s="normal">Normal (AI)</button>
+      <button class="chip" type="button" data-s="cache">Cache</button>
+      <button class="chip" type="button" data-s="fallback">AI lambat (Template)</button>
+    </div>
+  </aside>
+</main>
+
+<script>
+var REF_DATE_LABEL = '29-11-2026';
+
+var RESPONSES = {
+  omzet: {
+    periodNote: 'Periode dibaca: 29-11-2026 (data terakhir demo).',
+    defaultMode: 'Template',
+    text: [
+      'Total omzet tercatat sebesar Rp900.000 dari 35 transaksi (58 porsi terjual), dengan rata-rata nilai transaksi sekitar Rp25.714.',
+      'Catatan: data demo ini bersifat sintetis sehingga belum mencerminkan penjualan aktual kafe.'
+    ],
+    fallbackText: [
+      'Ringkasan otomatis: pada 29-11-2026 tercatat 35 transaksi senilai Rp900.000 (58 porsi).'
+    ]
+  },
+  pembayaran: {
+    periodNote: 'Periode dibaca: 29-11-2026 (data terakhir demo).',
+    defaultMode: 'Template',
+    text: [
+      'Total omzet tercatat pada 29-11-2026 sebesar Rp900.000 dari 35 transaksi (58 porsi terjual, rata-rata Rp25.714/transaksi).',
+      'Referensi pembayaran periode penuh demo (2026-08-01 s/d 2026-11-29): Tunai Rp70.285.000 (2.374 transaksi), QRIS Rp56.827.000 (1.930 transaksi). Rincian pembayaran per rentang tanggal spesifik tersedia saat terhubung ke DS API.',
+      'Catatan: data demo ini bersifat sintetis sehingga belum mencerminkan penjualan aktual kafe.'
+    ],
+    fallbackText: [
+      'Referensi pembayaran demo (2026-08-01 s/d 2026-11-29): Tunai Rp70.285.000 (2.374 transaksi) dan QRIS Rp56.827.000 (1.930 transaksi).'
+    ]
+  },
+  ringkasan: {
+    periodNote: 'Periode dibaca: 31-10-2026 s/d 29-11-2026 (30 hari terakhir).',
+    defaultMode: 'AI',
+    text: [
+      'Pada keseluruhan data demo (121 hari: Rp127.112.000 dari 4.304 transaksi; Tunai Rp70.285.000 dan QRIS Rp56.827.000), Es Kopi Susu Hiroo menjadi menu terlaris (1.314 porsi) disusul Americano Dingin (898 porsi).',
+      'Sebaliknya, Nasi Ayam Katsu Sambal (333 porsi) dan Mie Goreng Spesial Hiroo (371 porsi) termasuk menu dengan perputaran paling lambat.',
+      'Fokuskan kesiapan bahan minuman kopi utama menjelang akhir pekan sambil mendorong perputaran menu makanan lewat paket hemat.'
+    ],
+    fallbackText: [
+      'Ringkasan otomatis (data demo): terlaris Es Kopi Susu Hiroo (1.314 porsi) & Americano Dingin (898 porsi); lambat laku Nasi Ayam Katsu Sambal (333 porsi) & Mie Goreng Spesial Hiroo (371 porsi).'
+    ]
+  },
+  promo: {
+    periodNote: 'Periode acuan tren: 31-10-2026 s/d 29-11-2026 (30 hari terakhir).',
+    defaultMode: 'AI',
+    text: [
+      'Rekomendasi paket: "Paket Hemat Kopi & Katsu" — Es Kopi Susu Hiroo (Rp18.000) + Nasi Ayam Katsu Sambal (Rp25.000).',
+      'Harga normal Rp43.000, diskon Rp4.000 (9,3%), sehingga harga paket menjadi Rp39.000 (masuk kategori POS: Makanan).',
+      'Paket ini memasangkan penarik trafik utama dengan menu makanan paling lambat laku, tanpa asumsi HPP/margin.'
+    ],
+    fallbackText: [
+      'Saran paket otomatis: Es Kopi Susu Hiroo + Nasi Ayam Katsu Sambal. Normal Rp43.000 -> Promo Rp39.000 (hemat Rp4.000 / 9,3%, kategori: Makanan).'
+    ]
+  },
+  redirect: {
+    periodNote: 'Dialihkan ke dashboard utama.',
+    noMetaMode: true,
+    text: [
+      'Rekonsiliasi selisih kas dan rekap tutup shift tidak diproses di chat AI. Silakan lihat langsung Rekap Shift di halaman Laporan Owner.'
+    ]
+  },
+  ambiguous: {
+    periodNote: 'Pertanyaan perlu konteks lengkap.',
+    noMetaMode: true,
+    text: [
+      'Setiap pertanyaan diproses mandiri tanpa mengingat chat sebelumnya. Mohon sebutkan topik dan periodenya (mis. "Menu paling laris 30 hari terakhir?") atau klik salah satu tombol cepat di bawah.'
+    ]
+  },
+  invalidDate: {
+    periodNote: 'Tanggal pada pertanyaan tidak valid.',
+    noMetaMode: true,
+    text: [
+      'Tanggal kalender yang Anda masukkan tidak valid (contoh: 31 Februari). Periksa kembali tanggalnya dan ulangi pertanyaan.'
+    ]
+  },
+  outOfScope: {
+    periodNote: 'Topik di luar operasional laporan Hiroo.',
+    noMetaMode: true,
+    text: [
+      'Pertanyaan tersebut di luar cakupan analisis laporan Tongkrongan Hiroo. Silakan tanyakan seputar omzet, rincian tunai/QRIS, tren menu, atau saran promo bundling.'
+    ]
+  }
+};
+
+var simMode = 'normal';
+var activeSkill = null;
+var historyItems = [];
+var SKILL_LABELS = {
+  ringkasan: 'Ringkasan menu & tren',
+  promo: 'Saran promo bundling'
+};
+var $ = function(id){ return document.getElementById(id); };
+var chatLog = $('chatLog'), emptyState = $('emptyState'), err = $('err'), promptInput = $('p');
+var skRing = $('sk-ring'), skPromo = $('sk-promo'), skillHint = $('skillHint');
+
+function updateSkillUI(){
+  skRing.classList.toggle('active', activeSkill === 'ringkasan');
+  skRing.setAttribute('aria-pressed', String(activeSkill === 'ringkasan'));
+  skPromo.classList.toggle('active', activeSkill === 'promo');
+  skPromo.setAttribute('aria-pressed', String(activeSkill === 'promo'));
+
+  if (activeSkill) {
+    skillHint.textContent = 'Skill aktif — tambahkan catatan/periode opsional lalu klik Tanya';
+    promptInput.placeholder = 'Tambahkan periode/fokus opsional (mis. 7 hari terakhir), atau langsung klik Tanya';
+  } else {
+    skillHint.textContent = 'Pilih skill AI atau langsung tulis pertanyaan';
+    promptInput.placeholder = 'Tulis topik & periode, mis. Berapa omzet hari ini?';
+  }
+}
+
+function toggleSkill(skill){
+  activeSkill = (activeSkill === skill) ? null : skill;
+  err.style.display = 'none';
+  updateSkillUI();
+}
+
+function hasInvalidCalendarDate(txt){
+  var m = txt.match(/\b(\d{1,2})[-/](\d{1,2})[-/](\d{4})\b/);
+  if (!m) return false;
+  var d = parseInt(m[1], 10), mo = parseInt(m[2], 10), y = parseInt(m[3], 10);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return true;
+  var dt = new Date(y, mo - 1, d);
+  return dt.getFullYear() !== y || dt.getMonth() !== (mo - 1) || dt.getDate() !== d;
+}
+
+function detectIntent(raw){
+  var t = raw.toLowerCase().trim();
+  if (hasInvalidCalendarDate(t)) return 'invalidDate';
+  if (/\b(selisih\s+kas|tutup\s+kas|tutup\s+shift|tekor|uang\s+fisik|uang\s+laci|shift)\b/.test(t)) return 'redirect';
+  if (/^(kenapa|mengapa|yang tadi|lanjut|itu|kalau kemarin|gimana)\b/.test(t) && !/omzet|menu|tren|promo|bundling|qris|tunai|cash|pembayaran/.test(t)) return 'ambiguous';
+  if (/promo|bundling|diskon|paket/.test(t)) return 'promo';
+  if (/menu|tren|populer|laris|sepi|prediksi/.test(t)) return 'ringkasan';
+  if (/qris|tunai|cash|metode\s+bayar|metode\s+pembayaran|pembayaran/.test(t)) return 'pembayaran';
+  if (/omzet|pendapatan|pemasukan|transaksi/.test(t)) return 'omzet';
+  return 'outOfScope';
+}
+
+function renderHistory(){
+  chatLog.innerHTML = '';
+  if (historyItems.length === 0) {
+    chatLog.appendChild(emptyState);
+    emptyState.style.display = 'block';
+    return;
+  }
+  historyItems.forEach(function(item){
+    var uRow = document.createElement('div');
+    uRow.className = 'bubble-row user';
+    var uBub = document.createElement('div');
+    uBub.className = 'bubble user';
+    uBub.textContent = item.question;
+    uRow.appendChild(uBub);
+    chatLog.appendChild(uRow);
+
+    var bRow = document.createElement('div');
+    bRow.className = 'bubble-row bot';
+    var bBub = document.createElement('div');
+    bBub.className = 'bubble bot';
+
+    var html = '';
+    if (item.bannerType === 'cache') {
+      html += '<div class="banner cache">Menampilkan hasil tersimpan. Tanya ulang tersedia setelah 30 detik.</div>';
+    } else if (item.bannerType === 'fallback') {
+      html += '<div class="banner fallback">Layanan AI sedang lambat. Menampilkan ringkasan template otomatis.</div>';
+    }
+    html += '<p class="period-note">' + item.periodNote + '</p>';
+    item.paragraphs.forEach(function(p){ html += '<p>' + p + '</p>'; });
+    bBub.innerHTML = html;
+    bRow.appendChild(bBub);
+
+    if (item.metaLabel) {
+      var meta = document.createElement('span');
+      meta.className = 'meta-tag';
+      meta.textContent = item.metaLabel;
+      bRow.appendChild(meta);
+    }
+    chatLog.appendChild(bRow);
+  });
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+function submitQuestion(questionText, skill){
+  var rawText = (questionText || '').trim();
+  if (!skill && !rawText) { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+
+  var intent = hasInvalidCalendarDate(rawText)
+    ? 'invalidDate'
+    : (skill || detectIntent(rawText));
+
+  var displayQuestion = skill
+    ? (rawText ? '[' + SKILL_LABELS[skill] + '] ' + rawText : '[' + SKILL_LABELS[skill] + ']')
+    : rawText;
+
+  var spec = RESPONSES[intent];
+  var bannerType = null;
+  var paragraphs = spec.text;
+  var metaLabel = null;
+
+  if (!spec.noMetaMode) {
+    var modeLabel = spec.defaultMode;
+    if (simMode === 'cache') {
+      bannerType = 'cache';
+      modeLabel = 'Cache';
+    } else if (simMode === 'fallback') {
+      bannerType = 'fallback';
+      modeLabel = 'Template';
+      paragraphs = spec.fallbackText || spec.text;
+    }
+    metaLabel = REF_DATE_LABEL + ' - Data sintetis - ' + modeLabel;
+  }
+
+  historyItems.push({
+    question: displayQuestion,
+    periodNote: spec.periodNote,
+    paragraphs: paragraphs,
+    bannerType: bannerType,
+    metaLabel: metaLabel
+  });
+  if (historyItems.length > 25) historyItems.shift();
+
+  promptInput.value = '';
+  activeSkill = null;
+  updateSkillUI();
+  renderHistory();
+}
+
+skRing.addEventListener('click', function(){ toggleSkill('ringkasan'); });
+skPromo.addEventListener('click', function(){ toggleSkill('promo'); });
+$('ask').addEventListener('click', function(){
+  submitQuestion(promptInput.value, activeSkill);
+});
+$('clearChat').addEventListener('click', function(){
+  historyItems = [];
+  activeSkill = null;
+  err.style.display = 'none';
+  updateSkillUI();
+  renderHistory();
+});
+promptInput.addEventListener('input', function(){ err.style.display = 'none'; });
+promptInput.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    submitQuestion(promptInput.value, activeSkill);
+  }
+});
+document.querySelectorAll('[data-q]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    activeSkill = null;
+    updateSkillUI();
+    submitQuestion(btn.getAttribute('data-q'), null);
+  });
+});
+document.querySelectorAll('[data-s]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    simMode = btn.getAttribute('data-s');
+    document.querySelectorAll('[data-s]').forEach(function(x){
+      x.classList.toggle('on', x === btn);
+    });
+  });
+});
+</script>
+</body>
+</html>

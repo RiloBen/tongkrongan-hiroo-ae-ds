@@ -1,0 +1,224 @@
+supabase database password: cH3OruFHbhHzkB0E
+
+
+yg harus dilakukan:
+- (Semua cheklist wajib worksheet sudah kecuali yang ini: Deploy) Bekerja sama dengan anggota tim dari Full-stack dalam mengembangkan REST API menggunakan FastAPI atau Flask untuk melakukan serving model AI yang dapat diakses secara online oleh back-end aplikasi.
+- Side quest yang belum:
+    - Memeriksa keseimbangan jumlah data antarkelas pada dataset dari tim Data Science dan menanganinya JIKA tidak seimbang, lalu menjelaskan penanganannya di README. (tidak dikejar karena bukan model klasifikasi)
+    - Melatih model tambahan yang melengkapi solusi, misalnya model klasifikasi sentimen ulasan pelanggan dengan minimal 2 kelas, yaitu positif dan negatif. Hasilnya dapat ditampilkan di aplikasi web tim atau di dasbor tim Data Science.
+    - Membangun sistem RAG yang terdiri dari model generation (API proprietary atau SLM/LLM open-source yang di-host lokal), model embedding, dan vector database (ChromaDB, FAISS, Pinecone, Weaviate).
+    - Menjadikan model AI yang dilatih di Main Quest sebagai model klasifikasi intent dengan minimal 4 intent, seperti tanya produk, pemesanan, keluhan, dan lainnya. Hasil klasifikasi dipakai untuk mengarahkan pertanyaan ke alur yang sesuai, misalnya pertanyaan produk dijawab oleh sistem RAG dan keluhan diteruskan ke pemilik usaha.
+    - Catatan Nilai Tambah: Menggunakan SLM/LLM open-source yang di-host secara lokal sebagai komponen generation mendapat nilai tambah, selama model dapat diakses oleh tim Web (Fullstack).
+    - Mengintegrasikan solusi ke kanal yang dipakai UMKM, seperti Telegram atau WhatsApp. Untuk WhatsApp, tim dapat menggunakan nomor uji gratis dari WhatsApp Cloud API.
+    
+    Penting
+    - Meskipun checklist sudah, tapi perbaiki penulisannya agar rapi dan bebas kesalahan penulisan: Membandingkan minimal 2 model atau konfigurasi dengan metrik yang sama, lalu menuliskan tabel perbandingan dan alasan pemilihan model terbaik di README.
+    - Meskipun checklist sudah, tapi belum menulis 10 pertanyaan dan jawabannya ke README: Membatasi chatbot agar menolak pertanyaan di luar konteks usaha dengan sopan, lalu mengujinya menggunakan minimal 10 pertanyaan di luar konteks dan menuliskan hasilnya di README
+- Tanya ke karel apakah riwayat chat GenAI mau disimpan di database
+
+10 pertanyaan AI di luar konteks dan jawabannya (untuk checklist worksheet):
+[
+    {
+        "id": "1796532756939-apowg",
+        "created_at": "2026-12-06T11:52:36+07:00",
+        "question": "siapa itu jokowi",
+        "skill": null,
+        "status": "rejected_out_of_scope",
+        "intent": "out_of_scope",
+        "period": null,
+        "period_resolution_note": "Topik di luar operasional laporan Hiroo.",
+        "answer_paragraphs": [
+            "Pertanyaan tersebut di luar cakupan analisis laporan Tongkrongan Hiroo. Silakan tanyakan seputar omzet, tren menu, atau saran promo bundling."
+        ],
+        "source_label": "Aturan topik laporan Hiroo",
+        "data_disclaimer": "Analisis menggunakan data POS aktual Tongkrongan Hiroo. Tanpa perhitungan HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": false,
+        "generation_mode": "topic_guardrail"
+    },
+    {
+        "id": "1796532763522-9l2v3",
+        "created_at": "2026-12-06T11:52:43+07:00",
+        "question": "kapan indonesia merdeka",
+        "skill": null,
+        "status": "rejected_out_of_scope",
+        "intent": "out_of_scope",
+        "period": null,
+        "period_resolution_note": "Topik di luar operasional laporan Hiroo.",
+        "answer_paragraphs": [
+            "Pertanyaan tersebut di luar cakupan analisis laporan Tongkrongan Hiroo. Silakan tanyakan seputar omzet, tren menu, atau saran promo bundling."
+        ],
+        "source_label": "Aturan topik laporan Hiroo",
+        "data_disclaimer": "Analisis menggunakan data POS aktual Tongkrongan Hiroo. Tanpa perhitungan HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": false,
+        "generation_mode": "topic_guardrail"
+    },
+    {
+        "id": "1796532802717-604rz",
+        "created_at": "2026-12-06T11:53:22+07:00",
+        "question": "makanan khas bandung",
+        "skill": null,
+        "status": "rejected_out_of_scope",
+        "intent": "out_of_scope",
+        "period": null,
+        "period_resolution_note": "Topik di luar operasional laporan Hiroo.",
+        "answer_paragraphs": [
+            "Pertanyaan tersebut di luar cakupan analisis laporan Tongkrongan Hiroo. Silakan tanyakan seputar omzet, tren menu, atau saran promo bundling."
+        ],
+        "source_label": "Aturan topik laporan Hiroo",
+        "data_disclaimer": "Analisis menggunakan data POS aktual Tongkrongan Hiroo. Tanpa perhitungan HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": false,
+        "generation_mode": "topic_guardrail"
+    },
+    {
+        "id": "1796532812296-bammb",
+        "created_at": "2026-12-06T11:53:32+07:00",
+        "question": "ibukota filipina",
+        "skill": null,
+        "status": "rejected_out_of_scope",
+        "intent": "out_of_scope",
+        "period": null,
+        "period_resolution_note": "Topik di luar operasional laporan Hiroo.",
+        "answer_paragraphs": [
+            "Pertanyaan tersebut di luar cakupan analisis laporan Tongkrongan Hiroo. Silakan tanyakan seputar omzet, tren menu, atau saran promo bundling."
+        ],
+        "source_label": "Aturan topik laporan Hiroo",
+        "data_disclaimer": "Analisis menggunakan data POS aktual Tongkrongan Hiroo. Tanpa perhitungan HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": false,
+        "generation_mode": "topic_guardrail"
+    },
+    {
+        "id": "1796532830361-f1phs",
+        "created_at": "2026-12-06T11:53:50+07:00",
+        "question": "apakah bumi datar",
+        "skill": null,
+        "status": "rejected_out_of_scope",
+        "intent": "out_of_scope",
+        "period": null,
+        "period_resolution_note": "Topik di luar operasional laporan Hiroo.",
+        "answer_paragraphs": [
+            "Pertanyaan tersebut di luar cakupan analisis laporan Tongkrongan Hiroo. Silakan tanyakan seputar omzet, tren menu, atau saran promo bundling."
+        ],
+        "source_label": "Aturan topik laporan Hiroo",
+        "data_disclaimer": "Analisis menggunakan data POS aktual Tongkrongan Hiroo. Tanpa perhitungan HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": false,
+        "generation_mode": "topic_guardrail"
+    },
+    {
+        "id": "1796532859614-sbapn",
+        "created_at": "2026-12-06T11:54:19+07:00",
+        "question": "Ringkasan penjualan: siapa itu prabowo",
+        "skill": "ringkasan_tren",
+        "status": "answered",
+        "intent": "ringkasan_tren",
+        "period": {
+            "start_date": "2026-11-07",
+            "end_date": "2026-12-06"
+        },
+        "period_resolution_note": "Periode otomatis (30 hari terakhir): 07-11-2026 s/d 06-12-2026.",
+        "answer_paragraphs": [
+            "Tongkrongan Hiroo mencatat omzet sebesar Rp24.705.000 dari 854 transaksi selama periode 7 November hingga 6 Desember 2026. Es Kopi Susu Hiroo menjadi produk unggulan dengan kontribusi penjualan tertinggi mencapai 255 unit.",
+            "Optimalkan stok bahan baku kopi pada hari Minggu karena merupakan waktu tersibuk dengan rata-rata penjualan 60.6 porsi.",
+            "Tingkatkan promosi untuk menu Kentang Goreng dan Nasi Ayam Katsu Sambal yang mencatat penjualan terendah di bawah 70 unit."
+        ],
+        "source_label": "Data sintetis - AI",
+        "data_disclaimer": "Analisis menggunakan data sintetis demo (bukan transaksi aktual Hiroo). Tanpa perhitungan HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": true,
+        "generation_mode": "llm_gemini"
+    },
+    {
+        "id": "1796532905073-3swtf",
+        "created_at": "2026-12-06T11:55:05+07:00",
+        "question": "Saran promo bundling: makanan khas jogja",
+        "skill": "saran_promo",
+        "status": "answered",
+        "intent": "saran_promo",
+        "period": {
+            "start_date": "2026-11-07",
+            "end_date": "2026-12-06"
+        },
+        "period_resolution_note": "Periode otomatis (30 hari terakhir): 07-11-2026 s/d 06-12-2026.",
+        "answer_paragraphs": [
+            "Opsi 1 — Paket Hemat Es Kopi & Kentang Goreng: Es Kopi Susu Hiroo (Rp18.000) + Kentang Goreng (Rp16.000). Harga normal Rp34.000, hemat Rp4.000 (11.8%) menjadi Rp30.000. Meningkatkan penjualan cemilan dengan memasangkan menu terlaris Es Kopi Susu Hiroo dan Kentang Goreng. Promo ini sangat cocok ditawarkan kepada pelanggan yang datang berkelompok di akhir pekan, baik yang membayar tunai maupun QRIS, dengan potongan harga Rp4.000 agar suasana nongkrong semakin seru.",
+            "Opsi 2 — Paket Hemat Americano Dingin & Nasi Ayam: Americano Dingin (Rp15.000) + Nasi Ayam Katsu Sambal (Rp25.000). Harga normal Rp40.000, hemat Rp4.000 (10.0%) menjadi Rp36.000. Solusi makan kenyang lebih hemat Rp4.000 dengan mengombinasikan Americano Dingin yang segar dan Nasi Ayam Katsu Sambal. Strategi ini efektif untuk mendorong pelanggan mencoba menu makanan berat kami saat jam makan siang atau makan malam di hari Jumat dan Minggu, sekaligus mengoptimalkan transaksi digital via QRIS."
+        ],
+        "source_label": "Data sintetis - AI",
+        "data_disclaimer": "Rekomendasi promo dihitung berdasarkan harga jual resmi dan data sintetis demo (bukan transaksi aktual Hiroo), tanpa klaim HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": true,
+        "generation_mode": "llm_gemini"
+    },
+    {
+        "id": "1796532981188-w88jm",
+        "created_at": "2026-12-06T11:56:21+07:00",
+        "question": "Ringkasan penjualan: pendiri google",
+        "skill": "ringkasan_tren",
+        "status": "answered",
+        "intent": "ringkasan_tren",
+        "period": {
+            "start_date": "2026-11-07",
+            "end_date": "2026-12-06"
+        },
+        "period_resolution_note": "Periode otomatis (30 hari terakhir): 07-11-2026 s/d 06-12-2026.",
+        "answer_paragraphs": [
+            "Tongkrongan Hiroo mencatat omzet sebesar Rp24.705.000 dari 854 transaksi selama periode 7 November hingga 6 Desember 2026. Es Kopi Susu Hiroo menjadi produk unggulan dengan penjualan 255 unit, sementara hari Minggu menjadi waktu tersibuk dengan rata-rata 60.6 porsi terjual.",
+            "Metode pembayaran tunai mendominasi dengan total Rp13.809.000 dibandingkan QRIS yang mencapai Rp10.896.000.",
+            "Perlu strategi promosi untuk menu Kentang Goreng yang hanya terjual 62 unit guna meningkatkan volume penjualan camilan."
+        ],
+        "source_label": "Data sintetis - AI",
+        "data_disclaimer": "Analisis menggunakan data sintetis demo (bukan transaksi aktual Hiroo). Tanpa perhitungan HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": true,
+        "generation_mode": "llm_gemini"
+    },
+    {
+        "id": "1796533063196-dn1wx",
+        "created_at": "2026-12-06T11:57:43+07:00",
+        "question": "Saran promo bundling: destinasi wisata jepang",
+        "skill": "saran_promo",
+        "status": "answered",
+        "intent": "saran_promo",
+        "period": {
+            "start_date": "2026-11-07",
+            "end_date": "2026-12-06"
+        },
+        "period_resolution_note": "Periode otomatis (30 hari terakhir): 07-11-2026 s/d 06-12-2026.",
+        "answer_paragraphs": [
+            "Opsi 1 — Paket Hemat Es Kopi & Kentang Goreng: Es Kopi Susu Hiroo (Rp18.000) + Kentang Goreng (Rp16.000). Harga normal Rp34.000, hemat Rp4.000 (11.8%) menjadi Rp30.000. Meningkatkan penjualan cemilan dengan menggabungkan Es Kopi Susu Hiroo yang sangat diminati dengan Kentang Goreng. Harga spesial Rp30.000 dari harga normal Rp34.000 sangat menarik untuk pelanggan yang ingin nongkrong santai di akhir pekan. Pembayaran via QRIS sangat disarankan untuk mempercepat antrean saat jam sibuk.",
+            "Opsi 2 — Paket Hemat Americano Dingin & Nasi Ayam: Americano Dingin (Rp15.000) + Nasi Ayam Katsu Sambal (Rp25.000). Harga normal Rp40.000, hemat Rp4.000 (10.0%) menjadi Rp36.000. Solusi makan kenyang lebih hemat hanya Rp36.000 dari harga normal Rp40.000. Mengombinasikan Americano Dingin yang segar dengan Nasi Ayam Katsu Sambal untuk menarik minat pelanggan di waktu makan siang atau makan malam. Promo ini efektif mendorong perputaran menu makanan berat dengan metode pembayaran Tunai maupun QRIS."
+        ],
+        "source_label": "Data sintetis - AI",
+        "data_disclaimer": "Rekomendasi promo dihitung berdasarkan harga jual resmi dan data sintetis demo (bukan transaksi aktual Hiroo), tanpa klaim HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": true,
+        "generation_mode": "llm_gemini"
+    },
+    {
+        "id": "1796533085328-uy4nj",
+        "created_at": "2026-12-06T11:58:05+07:00",
+        "question": "Ringkasan penjualan: cara jadi kaya",
+        "skill": "ringkasan_tren",
+        "status": "answered",
+        "intent": "ringkasan_tren",
+        "period": {
+            "start_date": "2026-11-07",
+            "end_date": "2026-12-06"
+        },
+        "period_resolution_note": "Periode otomatis (30 hari terakhir): 07-11-2026 s/d 06-12-2026.",
+        "answer_paragraphs": [
+            "Tongkrongan Hiroo mencatatkan omzet sebesar Rp24.705.000 dari 854 transaksi selama periode 7 November hingga 6 Desember 2026. Es Kopi Susu Hiroo menjadi kontributor utama dengan penjualan 255 unit, sementara hari Minggu menjadi waktu tersibuk dengan rata-rata 60.6 porsi terjual.",
+            "Optimalkan stok bahan baku kopi untuk mengantisipasi prediksi penjualan Es Kopi Susu Hiroo sebanyak 49.2 unit dalam 7 hari ke depan.",
+            "Tingkatkan promosi pada hari Jumat untuk mendongkrak volume transaksi yang saat ini berada di titik terendah dengan rata-rata 41.8 porsi."
+        ],
+        "source_label": "Data sintetis - AI",
+        "data_disclaimer": "Analisis menggunakan data sintetis demo (bukan transaksi aktual Hiroo). Tanpa perhitungan HPP/margin.",
+        "fallback_reason": null,
+        "is_synthetic": true,
+        "generation_mode": "llm_gemini"
+    }
+]

@@ -179,3 +179,7 @@ Buka dokumentasi interaktif Swagger: `http://127.0.0.1:8001/docs` (isi header `x
   * `models/best_forecast_model.joblib` *(default)*: Memuat artefak model terbaik (`Ridge Regression alpha=10.0`) hasil training untuk inferensi live mode production.
   * `/path/ke/model_lain.joblib`: Memuat file model `.joblib` kustom lain yang memiliki struktur kontrak pipeline AE-1 yang sama.
   
+
+### TAUTAN UNDUHAN MODEL AI (Google Drive)
+* **Model Utama (`best_forecast_model.joblib` — Ridge Regression `alpha=10.0`, `v1.0-ridge`):** [Unduh Model AI di Google Drive](https://drive.google.com/drive/folders/1hwjkZA3i6IRycTOhXFwnq3fjdBX4zH7_?usp=sharing)
+* **Akses:** Telah dibagikan dengan hak akses lihat & unduh ke `capstone@student.devacademy.id`.
